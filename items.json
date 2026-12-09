@@ -35,6 +35,18 @@
       "category": "游戏",
       "tags": ["动作", "单机"],
       "date": "2024-11-15"
+    },
+    {
+      "id": "004",
+      "title": "AKSUN",
+      "intro": "这是一款深植于韩国传统巫术民俗的砍杀类 Roguelite 游戏。降临《恶仙》的黑暗深渊，将数百种元素鬼物与技能连锁发动，触发震撼全场的毁灭性连环效果，打破这宿命的诅咒轮回。",
+      "thumb": "thumbs/AKSUN.png",
+      "image": "images/AKSUN.png",
+      "link": "https://fitgirl-repacks.site/aksun/",
+      "category": "游戏",
+      "tags": ["动作", "单机"],
+      "date": "2026-12-09"
     }
+    
   ]
 }
