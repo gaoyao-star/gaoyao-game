@@ -46,7 +46,17 @@
       "category": "游戏",
       "tags": ["动作", "单机"],
       "date": "2026-12-09"
-    }
-    
+    },
+    {
+      "id": "005",
+      "title": "歧路旅人 II",
+      "intro": "《八方旅人2/歧路旅人2》为“歧路旅人”系列的新作RPG，内容全新。 在本作中，像素风格与3DCG所融合的“HD-2D”画面表现会全面升级。",
+      "thumb": "thumbs/qilulvren.png",
+      "image": "images/qilulvren.png",
+      "link": "https://fitgirl-repacks.site/octopath-traveler-2-pc/",
+      "category": "游戏",
+      "tags": ["动作", "单机"],
+      "date": "2026-12-09"
+    }    
   ]
 }
