@@ -1,0 +1,29 @@
+{
+  "title": "高尧的游戏库",
+  "subtitle": "个人收藏 · 扫码查看",
+  "categories": ["全部", "游戏", "文档", "图片"],
+  "items": [
+    {
+      "id": "jr",
+      "title": "阿尼玛",
+      "intro": "《Anima》是一款第三人稱動作 RPG，講述了兩個交織的命運：一位神秘的少女與傳說中的怪物，以及一個被詛咒、永遠流浪的永生靈魂。",
+      "thumb": "thumbs/anima.png",
+      "image": "images/anima.png",
+      "link": "https://playzip.com/game/2184",
+      "category": "游戏",
+      "tags": ["动作", "单机"],
+      "date": "2024-10-01"
+    },
+    {
+      "id": "002",
+      "title": "暗使/Dark Envoy",
+      "intro": "在一个充满枪械和魔法冲突的世界中，带领一个文物猎人小队进行史诗般的冒险。要想克服阻碍你们前进的困难，请进行实验并跳出思维框框。",
+      "thumb": "thumbs/anshi.png",
+      "image": "images/anshi.png",
+      "link": "https://www.jidiyouxi.com/topic/detail/674376203",
+      "category": "游戏",
+      "tags": ["动作", "单机"],
+      "date": "2024-11-15"
+    }
+  ]
+}
