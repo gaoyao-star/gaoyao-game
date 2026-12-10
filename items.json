@@ -127,13 +127,13 @@
     {
       "id": "012",
       "title": "血污：夜之仪式 Bloodstained: Ritual of the Night",
-      "intro": "在《血污：夜之仪式》中，玩家扮演的角色是米丽亚姆，一个被炼金术士诅咒而导致身体正慢慢变成水晶的孤儿。为了拯救她自己，还有所有人类，她必须通过奋力战斗闯过一座充满恶魔的城堡。",
+      "intro": "",
       "thumb": "thumbs/chihenyezhiyishi.png",
       "image": "images/chihenyezhiyishi.png",
       "link": "https://fitgirl-repacks.site/bloodstained-ritual-of-the-night/",
       "category": "游戏",
       "tags": ["动作", "单机"],
       "date": "2026-12-09"
-    },
+    }
   ]
 }
