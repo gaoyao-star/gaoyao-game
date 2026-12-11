@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#1a1a1a" />
+  <title>高尧的资源网站</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  
+  <header class="site-header">
+    <div id="snow-layer" class="snow-layer"></div>
+    <h1>高尧的资源网站</h1>
+    <p class="site-subtitle">Gao Yao's game resources website</p>
+    <div class="snow-roof"></div>
+  </header>
+
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="nav-links">
+        <a href="#" class="nav-item active" data-cat="全部">首页</a>
+        <a href="#" class="nav-item" data-cat="游戏">游戏</a>
+        <a href="#" class="nav-item" data-cat="图片">图片</a>
+        <a href="#" class="nav-item" data-cat="文档">文档</a>
+        <a href="#" class="nav-item" id="about-btn">关于我们</a>
+      </div>
+      <div class="nav-search">
+        <input id="search" type="search" placeholder="搜索资源..." autocomplete="off" />
+      </div>
+    </div>
+  </nav>
+
+  <div class="crawler-zone" id="crawler-zone">
+    <div class="crawler" id="crawler">
+      <svg viewBox="0 0 24 24" width="28" height="28">
+        <path fill="#4ade80" d="M12 4c-4.4 0-8 3.6-8 8s3.6 8 8 8 8-3.6 8-8-3.6-8-8-8zm0 14c-3.3 0-6-2.7-6-6s2.7-6 6-6 6 2.7 6 6-2.7 6-6 6z"/>
+        <circle cx="9" cy="10" r="1.5" fill="#000"/>
+        <circle cx="15" cy="10" r="1.5" fill="#000"/>
+        <path fill="#4ade80" d="M10 5L8 2M14 5l2-3" stroke="#4ade80" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+    </div>
+  </div>
+
+  <main class="main-container">
+    <div class="panel">
+      <div class="panel-header">
+        <span class="panel-title">▌ 资源下载</span>
+        <span class="panel-extra" id="count-text">共 0 项</span>
+      </div>
+      <div class="panel-body">
+        <div id="grid" class="item-grid"></div>
+        <p id="empty" class="empty" hidden>没有找到相关资源</p>
+        <div class="pagination">
+          <button id="prev-btn" class="page-btn">上一页</button>
+          <span id="page-info" class="page-info">第 1 页 / 共 1 页</span>
+          <button id="next-btn" class="page-btn">下一页</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="modal" class="modal" hidden>
+    <div class="modal-backdrop" id="modal-backdrop"></div>
+    <div class="modal-card" role="dialog" aria-modal="true">
+      <button id="modal-close" class="modal-close" aria-label="关闭">
+        <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><path d="M6 18L18 6M6 6l12 12"></path></svg>
+      </button>
+      <div class="modal-hero">
+        <img id="m-thumb" class="modal-thumb" alt="" />
+      </div>
+      <div class="modal-body">
+        <h2 id="m-title" class="modal-title"></h2>
+        <div id="m-tags" class="tags"></div>
+        <p id="m-intro" class="modal-desc"></p>
+        <div class="modal-actions">
+          <a id="m-link" class="btn" href="#" target="_blank" rel="noopener noreferrer">前往下载 / 查看 →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 音乐控制按钮 -->
+  <button id="music-btn" class="music-btn" aria-label="切换背景音乐">
+    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M9 18V5l12-2v13"></path>
+      <circle cx="6" cy="18" r="3"></circle>
+      <circle cx="18" cy="16" r="3"></circle>
+    </svg>
+  </button>
+
+  <script src="app.js"></script>
+</body>
+</html>
