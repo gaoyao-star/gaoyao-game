@@ -35,7 +35,7 @@ async function init() {
 
   $("about-btn").addEventListener("click", (e) => {
     e.preventDefault();
-    alert("高尧的资源网站\n\n这里是关于我们的说明介绍...\n\n可以随便修改这段文字。");
+    alert("本站只是资源收集整合的分享网站，不从事任何非法破解及获利行为，如有内容涉及到知识产权可联系即刻删除分享链接。");
   });
 
   $("search").addEventListener("input", (e) => {
