@@ -1,7 +1,12 @@
 :root {
-  --bg: #0b0d12;
-  --panel-bg: rgba(25, 28, 36, 0.65);
-  --panel-border: rgba(255, 255, 255, 0.08);
+  /* 👇 外层背景保持之前的深蓝黑色 */
+  --bg: #0b0d12; 
+  
+  /* 👇 面板和卡片换为截图中的深灰/炭黑色 */
+  --panel-bg: #151515; 
+  --card-bg: #1c1c1c;
+  --card-hover-bg: #2a2a2a;
+  
   --text: #cccccc;
   --text-light: #e6c367;
   --text-muted: #888888;
@@ -14,6 +19,7 @@ html, body {
   margin: 0;
   padding: 0;
   background-color: var(--bg);
+  /* 背景点阵和暗角保持原样 */
   background-image: 
     radial-gradient(circle at 50% 50%, rgba(15, 20, 30, 0.3) 0%, rgba(5, 5, 8, 0.9) 100%),
     radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px);
@@ -26,7 +32,7 @@ html, body {
   min-height: 100vh;
 }
 
-/* 🔥 顶部大标题 */
+/* 🔥 顶部大标题 (保持不变) */
 .site-header {
   text-align: center;
   padding: 35px 10px 35px 10px;
@@ -70,9 +76,9 @@ html, body {
   100% { transform: translateY(130px) translateX(-15px); opacity: 0; }
 }
 
-/* 导航栏与悬挂冰柱 */
+/* 👇 导航栏 (换成你截图中的纯黑/深灰) */
 .navbar {
-  background: rgba(20, 22, 28, 0.85); backdrop-filter: blur(10px);
+  background: rgba(20, 20, 20, 0.95); backdrop-filter: blur(10px);
   border-top: 1px solid rgba(255,255,255,0.05); border-bottom: 1px solid #000;
   padding: 0 10px; position: sticky; top: 0; z-index: 100;
 }
@@ -86,177 +92,108 @@ html, body {
 .nav-container { max-width: 1000px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; height: 40px; }
 .nav-links { display: flex; height: 100%; }
 .nav-item {
-  color: var(--text); text-decoration: none; padding: 0 15px;
+  color: #999; text-decoration: none; padding: 0 15px;
   display: flex; align-items: center; border-right: 1px solid rgba(255,255,255,0.05); transition: 0.2s;
 }
 .nav-item:first-child { border-left: 1px solid rgba(255,255,255,0.05); }
-.nav-item:hover, .nav-item.active { background: rgba(255,255,255,0.05); color: #fff; }
+.nav-item:hover, .nav-item.active { background: rgba(255,255,255,0.1); color: #fff; }
 .nav-search input {
-  background: rgba(0,0,0,0.4); border: 1px solid rgba(255,255,255,0.1); color: #fff;
+  background: rgba(0,0,0,0.6); border: 1px solid rgba(255,255,255,0.1); color: #fff;
   padding: 5px 10px; border-radius: 3px; outline: none; transition: 0.3s;
 }
 .nav-search input:focus { border-color: #c9a050; box-shadow: 0 0 8px rgba(201, 160, 80, 0.3); }
 
-/* ========================================= */
-/* 🦋 核心改造：躺平蝴蝶与拖尾 */
-/* ========================================= */
+/* 🦋 蝴蝶特效 */
 .crawler-zone { 
   width: 100%; height: 50px; position: relative; 
   overflow: hidden; margin-bottom: 10px; 
   border-bottom: 1px dashed rgba(255, 255, 255, 0.05); 
   margin-top: 10px; 
 }
-
-/* 外层仅控制位置移动 */
-.butterfly-wrapper {
-  position: absolute;
-  bottom: 5px;
-  left: 0;
-  width: 40px;
-  height: 40px;
-  z-index: 10;
-}
-
-/* 内层负责旋转躺平 */
-.butterfly-inner {
-  width: 100%;
-  height: 100%;
-  transition: transform 0.4s ease;
-}
-
-/* 头朝左 (向左飞) */
-.facing-left .butterfly-inner {
-  transform: rotate(-90deg); 
-}
-
-/* 头朝右 (向右飞) */
-.facing-right .butterfly-inner {
-  transform: rotate(90deg);
-}
-
-.butterfly-svg {
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-}
-
-/* 扇翅膀保持不变 */
-#left-wing-group {
-  transform-origin: 50px 50px;
-  animation: flap-left 0.3s infinite alternate ease-in-out;
-}
-#right-wing-group {
-  transform-origin: 50px 50px;
-  animation: flap-right 0.3s infinite alternate ease-in-out;
-}
-
-@keyframes flap-left {
-  0% { transform: scaleX(1); }
-  100% { transform: scaleX(0.2); }
-}
-@keyframes flap-right {
-  0% { transform: scaleX(1); }
-  100% { transform: scaleX(0.2); }
-}
-
-/* ✨ 星尘拖尾特效 (因为整体转了90度，向下飘=向右飘) */
+.butterfly-wrapper { position: absolute; bottom: 5px; left: 0; width: 40px; height: 40px; z-index: 10; }
+.butterfly-inner { width: 100%; height: 100%; transition: transform 0.4s ease; }
+.facing-left .butterfly-inner { transform: rotate(-90deg); }
+.facing-right .butterfly-inner { transform: rotate(90deg); }
+.butterfly-svg { width: 100%; height: 100%; overflow: visible; }
+#left-wing-group { transform-origin: 50px 50px; animation: flap-left 0.3s infinite alternate ease-in-out; }
+#right-wing-group { transform-origin: 50px 50px; animation: flap-right 0.3s infinite alternate ease-in-out; }
+@keyframes flap-left { 0% { transform: scaleX(1); } 100% { transform: scaleX(0.2); } }
+@keyframes flap-right { 0% { transform: scaleX(1); } 100% { transform: scaleX(0.2); } }
 .stardust {
-  position: absolute;
-  left: 20px;
-  top: 50px; /* 放在原图的底部，即尾巴的位置 */
-  width: 10px;
-  height: 10px;
+  position: absolute; left: 20px; top: 50px; width: 10px; height: 10px;
   background: radial-gradient(circle, #fff 0%, #7cf0ff 50%, transparent 100%);
-  border-radius: 50%;
-  opacity: 0.8;
-  filter: blur(2px);
-  animation: dust-trail 1s infinite linear;
-  pointer-events: none;
+  border-radius: 50%; opacity: 0.8; filter: blur(2px);
+  animation: dust-trail 1s infinite linear; pointer-events: none;
 }
-
 .stardust::before, .stardust::after {
-  content: "";
-  position: absolute;
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
-  background: #a855f7;
-  box-shadow: 0 0 6px #a855f7;
+  content: ""; position: absolute; width: 4px; height: 4px;
+  border-radius: 50%; background: #a855f7; box-shadow: 0 0 6px #a855f7;
 }
-
-.stardust::before {
-  left: -5px;
-  top: 5px;
-  animation: dust-spread-1 1s infinite linear;
-}
-.stardust::after {
-  left: 5px;
-  top: 5px;
-  animation: dust-spread-2 1s infinite linear;
-}
-
-/* 动画方向：原来是向下，转动后变成向右拖尾 */
-@keyframes dust-trail {
-  0% { transform: translateY(0) scale(1); opacity: 0.8; }
-  100% { transform: translateY(15px) scale(0); opacity: 0; }
-}
-@keyframes dust-spread-1 {
-  0% { transform: translate(0, 0) scale(1); opacity: 0.6; }
-  100% { transform: translate(-5px, 10px) scale(0); opacity: 0; }
-}
-@keyframes dust-spread-2 {
-  0% { transform: translate(0, 0) scale(1); opacity: 0.6; }
-  100% { transform: translate(5px, 15px) scale(0); opacity: 0; }
-}
+.stardust::before { left: -5px; top: 5px; animation: dust-spread-1 1s infinite linear; }
+.stardust::after { left: 5px; top: 5px; animation: dust-spread-2 1s infinite linear; }
+@keyframes dust-trail { 0% { transform: translateY(0) scale(1); opacity: 0.8; } 100% { transform: translateY(15px) scale(0); opacity: 0; } }
+@keyframes dust-spread-1 { 0% { transform: translate(0, 0) scale(1); opacity: 0.6; } 100% { transform: translate(-5px, 10px) scale(0); opacity: 0; } }
+@keyframes dust-spread-2 { 0% { transform: translate(0, 0) scale(1); opacity: 0.6; } 100% { transform: translate(5px, 15px) scale(0); opacity: 0; } }
 
 /* 主体容器 */
 .main-container { max-width: 1000px; margin: 0 auto 30px auto; padding: 0 10px; position: relative; z-index: 1; }
 
-/* 面板 */
+/* 👇 面板 (换成你截图中的深灰黑) */
 .panel {
-  background: var(--panel-bg); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-  border: 1px solid var(--panel-border); border-radius: var(--radius);
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  background: var(--panel-bg); 
+  border: 1px solid rgba(255, 255, 255, 0.05); 
+  border-radius: var(--radius);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);
   margin-bottom: 20px; overflow: hidden;
 }
 .panel-header {
-  background: linear-gradient(to bottom, rgba(255,255,255,0.05), rgba(0,0,0,0.2));
-  border-bottom: 1px solid rgba(0,0,0,0.5); padding: 10px 15px;
+  background: #222; /* 深灰头部 */
+  border-bottom: 1px solid #000; padding: 10px 15px;
   display: flex; justify-content: space-between; align-items: center;
 }
-.panel-title { color: var(--text-light); font-weight: bold; font-size: 14px; text-shadow: 0 0 10px rgba(201,160,80,0.4); }
-.panel-extra { color: var(--text-muted); font-size: 12px; }
-.panel-body { padding: 15px; }
+.panel-title { color: var(--text-light); font-weight: bold; font-size: 15px; }
+.panel-extra { color: #666; font-size: 12px; }
+.panel-body { padding: 16px; }
 
-/* 卡片 */
+/* 👇 卡片 (更深的黑灰色，悬浮时变亮) */
 .item-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
 .card { 
-  display: flex; background: rgba(0, 0, 0, 0.4); border: 1px solid rgba(255, 255, 255, 0.05); 
-  border-radius: 8px; padding: 16px; gap: 18px; cursor: pointer; 
+  display: flex; 
+  background: var(--card-bg); 
+  border: 1px solid rgba(255, 255, 255, 0.03); 
+  border-radius: 6px; padding: 16px; gap: 18px; cursor: pointer; 
   transition: all 0.3s ease; min-width: 0; 
 }
-.card:hover { border-color: rgba(255, 255, 255, 0.2); background: rgba(40, 45, 55, 0.8); transform: translateY(-3px); box-shadow: 0 8px 25px rgba(0, 0, 0, 0.7), 0 0 15px rgba(201, 160, 80, 0.1); }
-.card-thumb { width: 160px; height: 110px; object-fit: cover; border-radius: 6px; border: 1px solid rgba(0,0,0,0.8); flex-shrink: 0; box-shadow: 0 2px 10px rgba(0,0,0,0.6); }
+.card:hover { 
+  border-color: rgba(255, 255, 255, 0.1); 
+  background: var(--card-hover-bg); 
+  transform: translateY(-3px); 
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.8); 
+}
+.card-thumb { 
+  width: 160px; height: 110px; object-fit: cover; border-radius: 4px; 
+  border: 1px solid rgba(255,255,255,0.05); flex-shrink: 0; 
+}
 .card-body { flex: 1; display: flex; flex-direction: column; justify-content: center; overflow: hidden; min-width: 0; }
 .card-body h3 { margin: 0 0 8px; font-size: 17px; color: #e0e0e0; font-weight: bold; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.card-body p { margin: 0; font-size: 13px; color: #999; line-height: 1.6; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.card-body p { margin: 0; font-size: 13px; color: #888; line-height: 1.6; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 
 /* 分页 */
-.pagination { display: flex; justify-content: center; align-items: center; gap: 15px; margin-top: 25px; padding-top: 15px; border-top: 1px dashed rgba(255,255,255,0.1); }
-.page-btn { background: rgba(255,255,255,0.05); color: #ccc; border: 1px solid rgba(255,255,255,0.1); padding: 6px 18px; cursor: pointer; border-radius: 4px; transition: 0.2s; }
-.page-btn:hover:not(:disabled) { background: rgba(255,255,255,0.15); color: #fff; border-color: rgba(255,255,255,0.3); }
+.pagination { display: flex; justify-content: center; align-items: center; gap: 15px; margin-top: 25px; padding-top: 15px; border-top: 1px dashed rgba(255,255,255,0.05); }
+.page-btn { background: #222; color: #aaa; border: 1px solid #111; padding: 6px 18px; cursor: pointer; border-radius: 4px; transition: 0.2s; }
+.page-btn:hover:not(:disabled) { background: #333; color: #fff; }
 .page-btn:disabled { opacity: 0.3; cursor: not-allowed; }
-.page-info { color: #888; font-size: 13px; }
+.page-info { color: #666; font-size: 13px; }
 
-/* 弹窗样式 */
+/* 弹窗样式 (背景加深，保持阅读对比度) */
 .modal { position: fixed; inset: 0; z-index: 1000; display: flex; align-items: center; justify-content: center; padding: 20px; }
 .modal[hidden] { display: none; }
-.modal-backdrop { position: absolute; inset: 0; background: rgba(0, 0, 0, 0.8); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); animation: fadeIn 0.3s ease; }
-.modal-card { position: relative; width: min(680px, 100%); max-height: 90vh; overflow-y: auto; background: #16181d; border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 16px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(255, 255, 255, 0.05); z-index: 1001; animation: slideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1); scrollbar-width: none; }
+.modal-backdrop { position: absolute; inset: 0; background: rgba(0, 0, 0, 0.85); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); animation: fadeIn 0.3s ease; }
+.modal-card { position: relative; width: min(680px, 100%); max-height: 90vh; overflow-y: auto; background: #111; border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 16px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.9); z-index: 1001; animation: slideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1); scrollbar-width: none; }
 .modal-card::-webkit-scrollbar { display: none; }
 .modal-close { position: absolute; top: 16px; right: 16px; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.15); background: rgba(0, 0, 0, 0.5); backdrop-filter: blur(4px); color: #fff; cursor: pointer; transition: all 0.2s; z-index: 10; }
 .modal-close:hover { background: rgba(255, 50, 50, 0.8); border-color: transparent; transform: rotate(90deg); }
-.modal-hero { width: 100%; position: relative; background: linear-gradient(to bottom, transparent 80%, #16181d 100%); }
+.modal-hero { width: 100%; position: relative; background: linear-gradient(to bottom, transparent 80%, #111 100%); }
 .modal-thumb { width: 100%; height: auto; display: block; border-radius: 16px 16px 0 0; opacity: 0.9; }
 .modal-body { padding: 24px 30px 30px 30px; }
 .modal-title { margin: 0 0 12px 0; font-size: 24px; font-weight: 600; color: #ffffff; line-height: 1.3; text-shadow: 0 2px 4px rgba(0,0,0,0.5); }
