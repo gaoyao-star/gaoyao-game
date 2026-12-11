@@ -11,14 +11,12 @@
 </head>
 <body>
   
-  <!-- 顶部大 Logo 区 -->
   <header class="site-header">
     <div id="snow-layer" class="snow-layer"></div>
     <h1>高尧的资源网站</h1>
     <p class="site-subtitle">Gao Yao's game resources website</p>
   </header>
 
-  <!-- 导航栏 -->
   <nav class="navbar">
     <div class="nav-container">
       <div class="nav-links">
@@ -34,19 +32,18 @@
     </div>
   </nav>
 
-  <!-- 🐛 爬虫区域 -->
+  <!-- 🦋 蝴蝶活动区域 -->
   <div class="crawler-zone" id="crawler-zone">
-    <div class="crawler" id="crawler">
-      <svg viewBox="0 0 24 24" width="28" height="28">
-        <path fill="#4ade80" d="M12 4c-4.4 0-8 3.6-8 8s3.6 8 8 8 8-3.6 8-8-3.6-8-8-8zm0 14c-3.3 0-6-2.7-6-6s2.7-6 6-6 6 2.7 6 6-2.7 6-6 6z"/>
-        <circle cx="9" cy="10" r="1.5" fill="#000"/>
-        <circle cx="15" cy="10" r="1.5" fill="#000"/>
-        <path fill="#4ade80" d="M10 5L8 2M14 5l2-3" stroke="#4ade80" stroke-width="1.5" stroke-linecap="round"/>
-      </svg>
+    <div class="butterfly-wrapper" id="crawler">
+      <div class="butterfly">
+        <div class="wing left-wing"></div>
+        <div class="wing right-wing"></div>
+        <div class="body"></div>
+        <div class="stardust"></div>
+      </div>
     </div>
   </div>
 
-  <!-- 主体内容 -->
   <main class="main-container">
     <div class="panel">
       <div class="panel-header">
@@ -66,7 +63,6 @@
     </div>
   </main>
 
-  <!-- 详情弹窗 -->
   <div id="modal" class="modal" hidden>
     <div class="modal-backdrop" id="modal-backdrop"></div>
     <div class="modal-card" role="dialog" aria-modal="true">
