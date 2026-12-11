@@ -1,5 +1,5 @@
 // 🔥 把版本号从 v1 改成了 v3，强制浏览器清空旧缓存
-const CACHE = "viewer-v28";
+const CACHE = "viewer-v29";
 const CORE = [
   "./",
   "./index.html",
