@@ -11,13 +11,14 @@
 </head>
 <body>
   
+  <!-- 顶部大 Logo 区 -->
   <header class="site-header">
     <div id="snow-layer" class="snow-layer"></div>
     <h1>高尧的资源网站</h1>
     <p class="site-subtitle">Gao Yao's game resources website</p>
-    <div class="snow-roof"></div>
   </header>
 
+  <!-- 导航栏 -->
   <nav class="navbar">
     <div class="nav-container">
       <div class="nav-links">
@@ -33,6 +34,7 @@
     </div>
   </nav>
 
+  <!-- 🐛 爬虫区域 -->
   <div class="crawler-zone" id="crawler-zone">
     <div class="crawler" id="crawler">
       <svg viewBox="0 0 24 24" width="28" height="28">
@@ -44,6 +46,7 @@
     </div>
   </div>
 
+  <!-- 主体内容 -->
   <main class="main-container">
     <div class="panel">
       <div class="panel-header">
@@ -53,6 +56,7 @@
       <div class="panel-body">
         <div id="grid" class="item-grid"></div>
         <p id="empty" class="empty" hidden>没有找到相关资源</p>
+        
         <div class="pagination">
           <button id="prev-btn" class="page-btn">上一页</button>
           <span id="page-info" class="page-info">第 1 页 / 共 1 页</span>
@@ -62,6 +66,7 @@
     </div>
   </main>
 
+  <!-- 详情弹窗 -->
   <div id="modal" class="modal" hidden>
     <div class="modal-backdrop" id="modal-backdrop"></div>
     <div class="modal-card" role="dialog" aria-modal="true">
@@ -81,15 +86,6 @@
       </div>
     </div>
   </div>
-
-  <!-- 音乐控制按钮 -->
-  <button id="music-btn" class="music-btn" aria-label="切换背景音乐">
-    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
-      <path d="M9 18V5l12-2v13"></path>
-      <circle cx="6" cy="18" r="3"></circle>
-      <circle cx="18" cy="16" r="3"></circle>
-    </svg>
-  </button>
 
   <script src="app.js"></script>
 </body>
