@@ -154,20 +154,18 @@ function initCrawler() {
   const butterfly = $("crawler");
   if (!zone || !butterfly) return;
 
-  let time = Math.random() * 100; // 随机起始时间
+  let time = Math.random() * 100; 
   let posX = 0;
   let direction = 1; 
-  const speed = 0.6; // 变慢，更优雅
-  const amplitude = 8; // 上下漂浮的幅度
+  const speed = 0.6; 
+  const amplitude = 8; 
 
   butterfly.classList.add("facing-right");
 
   function move() {
-    time += 0.03; // 控制上下漂浮的频率
-    
+    time += 0.03; 
     const maxX = zone.clientWidth - butterfly.clientWidth;
     
-    // 碰到边缘掉头
     if (posX >= maxX) {
       direction = -1;
       butterfly.classList.remove("facing-right");
@@ -180,14 +178,11 @@ function initCrawler() {
 
     posX += speed * direction;
     
-    // 限制边界
     if (posX < 0) posX = 0;
     if (posX > maxX) posX = maxX;
 
-    // 核心：利用正弦波计算上下浮动的高度
     const posY = Math.sin(time) * amplitude;
 
-    // 同时修改左右和上下位置，飞得超级自然
     butterfly.style.left = `${posX}px`;
     butterfly.style.bottom = `${5 + posY}px`; 
 
@@ -198,24 +193,26 @@ function initCrawler() {
 }
 
 // ==========================================
-// ❄️ 下雪特效
+// ❄️ 下雪特效 (已把雪花调大)
 // ==========================================
 function initSnow() {
   const snowLayer = $("snow-layer");
   if (!snowLayer) return;
 
-  const count = 50; 
+  const count = 50; // 雪花数量可以自己调
 
   for (let i = 0; i < count; i++) {
     const flake = document.createElement("div");
     flake.className = "snowflake";
     
-    const size = Math.random() * 2.5 + 1;
+    // 👇 雪花大小：从 3px 到 9px 随机
+    const size = Math.random() * 6 + 3; 
     flake.style.width = `${size}px`;
     flake.style.height = `${size}px`;
     flake.style.left = `${Math.random() * 100}%`;
-    flake.style.opacity = Math.random() * 0.5 + 0.3;
+    flake.style.opacity = Math.random() * 0.5 + 0.4; // 稍微调亮一点
     
+    // 雪花下落速度
     const duration = Math.random() * 4 + 3;
     flake.style.animationDuration = `${duration}s`;
     
