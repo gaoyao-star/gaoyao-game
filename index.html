@@ -35,43 +35,34 @@
   <!-- 🦋 蝴蝶活动区域 -->
   <div class="crawler-zone" id="crawler-zone">
     <div class="butterfly-wrapper" id="crawler">
-      <!-- 用 SVG 画出平展的蝴蝶 -->
-      <svg class="butterfly-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <!-- 翅膀的蓝紫渐变 -->
-          <linearGradient id="wingGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#7cf0ff" />
-            <stop offset="100%" stop-color="#a855f7" />
-          </linearGradient>
-          <!-- 发光滤镜 -->
-          <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
-            <feGaussianBlur stdDeviation="3" result="blur" />
-            <feComposite in="SourceGraphic" in2="blur" operator="over" />
-          </filter>
-        </defs>
-        
-        <!-- 左侧翅膀 (以右侧中心为轴) -->
-        <g id="left-wing-group">
-          <!-- 上翅膀 -->
-          <path d="M 50 50 C 20 10, 5 30, 45 50 Z" fill="url(#wingGradient)" filter="url(#glow)"/>
-          <!-- 下翅膀 -->
-          <path d="M 50 50 C 25 60, 15 85, 45 55 Z" fill="url(#wingGradient)" filter="url(#glow)"/>
-        </g>
+      <!-- 内层容器用于整体翻转躺平 -->
+      <div class="butterfly-inner">
+        <svg class="butterfly-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="wingGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#7cf0ff" />
+              <stop offset="100%" stop-color="#a855f7" />
+            </linearGradient>
+            <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+              <feGaussianBlur stdDeviation="3" result="blur" />
+              <feComposite in="SourceGraphic" in2="blur" operator="over" />
+            </filter>
+          </defs>
+          
+          <g id="left-wing-group">
+            <path d="M 50 50 C 20 10, 5 30, 45 50 Z" fill="url(#wingGradient)" filter="url(#glow)"/>
+            <path d="M 50 50 C 25 60, 15 85, 45 55 Z" fill="url(#wingGradient)" filter="url(#glow)"/>
+          </g>
+          <g id="right-wing-group">
+            <path d="M 50 50 C 80 10, 95 30, 55 50 Z" fill="url(#wingGradient)" filter="url(#glow)"/>
+            <path d="M 50 50 C 75 60, 85 85, 55 55 Z" fill="url(#wingGradient)" filter="url(#glow)"/>
+          </g>
+          <ellipse cx="50" cy="50" rx="2.5" ry="15" fill="#ffd700" filter="url(#glow)"/>
+        </svg>
 
-        <!-- 右侧翅膀 (以左侧中心为轴) -->
-        <g id="right-wing-group">
-          <!-- 上翅膀 -->
-          <path d="M 50 50 C 80 10, 95 30, 55 50 Z" fill="url(#wingGradient)" filter="url(#glow)"/>
-          <!-- 下翅膀 -->
-          <path d="M 50 50 C 75 60, 85 85, 55 55 Z" fill="url(#wingGradient)" filter="url(#glow)"/>
-        </g>
-
-        <!-- 蝴蝶身体 -->
-        <ellipse cx="50" cy="50" rx="2.5" ry="15" fill="#ffd700" filter="url(#glow)"/>
-      </svg>
-
-      <!-- 星尘拖尾 -->
-      <div class="stardust"></div>
+        <!-- 星尘拖尾 -->
+        <div class="stardust"></div>
+      </div>
     </div>
   </div>
 
