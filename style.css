@@ -1,15 +1,15 @@
 :root {
-  /* 👇 外层背景保持之前的深蓝黑色 */
+  /* 👇 外层背景保持原本的深蓝黑色 */
   --bg: #0b0d12; 
   
-  /* 👇 面板和卡片换为截图中的深灰/炭黑色 */
-  --panel-bg: #151515; 
-  --card-bg: #1c1c1c;
-  --card-hover-bg: #2a2a2a;
+  /* 👇 面板和卡片换为截图中深酒红色 */
+  --panel-bg: #3b0e10; 
+  --card-bg: #4d1417; 
+  --card-hover-bg: #611a1e; 
   
   --text: #cccccc;
   --text-light: #e6c367;
-  --text-muted: #888888;
+  --text-muted: #a37b7b;
   --radius: 6px;
 }
 
@@ -19,7 +19,7 @@ html, body {
   margin: 0;
   padding: 0;
   background-color: var(--bg);
-  /* 背景点阵和暗角保持原样 */
+  /* 外层背景：蓝黑点阵和暗角完全不变 */
   background-image: 
     radial-gradient(circle at 50% 50%, rgba(15, 20, 30, 0.3) 0%, rgba(5, 5, 8, 0.9) 100%),
     radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px);
@@ -32,7 +32,7 @@ html, body {
   min-height: 100vh;
 }
 
-/* 🔥 顶部大标题 (保持不变) */
+/* 🔥 顶部大标题 (保持暗金复古，完全不变) */
 .site-header {
   text-align: center;
   padding: 35px 10px 35px 10px;
@@ -76,9 +76,9 @@ html, body {
   100% { transform: translateY(130px) translateX(-15px); opacity: 0; }
 }
 
-/* 👇 导航栏 (换成你截图中的纯黑/深灰) */
+/* 👇 导航栏 (换成深红色) */
 .navbar {
-  background: rgba(20, 20, 20, 0.95); backdrop-filter: blur(10px);
+  background: rgba(59, 14, 16, 0.95); backdrop-filter: blur(10px);
   border-top: 1px solid rgba(255,255,255,0.05); border-bottom: 1px solid #000;
   padding: 0 10px; position: sticky; top: 0; z-index: 100;
 }
@@ -92,13 +92,13 @@ html, body {
 .nav-container { max-width: 1000px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; height: 40px; }
 .nav-links { display: flex; height: 100%; }
 .nav-item {
-  color: #999; text-decoration: none; padding: 0 15px;
+  color: #e0c4c5; text-decoration: none; padding: 0 15px;
   display: flex; align-items: center; border-right: 1px solid rgba(255,255,255,0.05); transition: 0.2s;
 }
 .nav-item:first-child { border-left: 1px solid rgba(255,255,255,0.05); }
 .nav-item:hover, .nav-item.active { background: rgba(255,255,255,0.1); color: #fff; }
 .nav-search input {
-  background: rgba(0,0,0,0.6); border: 1px solid rgba(255,255,255,0.1); color: #fff;
+  background: rgba(0,0,0,0.4); border: 1px solid rgba(255,255,255,0.1); color: #fff;
   padding: 5px 10px; border-radius: 3px; outline: none; transition: 0.3s;
 }
 .nav-search input:focus { border-color: #c9a050; box-shadow: 0 0 8px rgba(201, 160, 80, 0.3); }
@@ -138,7 +138,7 @@ html, body {
 /* 主体容器 */
 .main-container { max-width: 1000px; margin: 0 auto 30px auto; padding: 0 10px; position: relative; z-index: 1; }
 
-/* 👇 面板 (换成你截图中的深灰黑) */
+/* 👇 大面板 (深酒红) */
 .panel {
   background: var(--panel-bg); 
   border: 1px solid rgba(255, 255, 255, 0.05); 
@@ -147,15 +147,15 @@ html, body {
   margin-bottom: 20px; overflow: hidden;
 }
 .panel-header {
-  background: #222; /* 深灰头部 */
+  background: #2a0a0c; /* 更深的暗红 */
   border-bottom: 1px solid #000; padding: 10px 15px;
   display: flex; justify-content: space-between; align-items: center;
 }
 .panel-title { color: var(--text-light); font-weight: bold; font-size: 15px; }
-.panel-extra { color: #666; font-size: 12px; }
+.panel-extra { color: #a37b7b; font-size: 12px; }
 .panel-body { padding: 16px; }
 
-/* 👇 卡片 (更深的黑灰色，悬浮时变亮) */
+/* 👇 卡片 (酒红色，悬浮变亮) */
 .item-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
 .card { 
   display: flex; 
@@ -165,7 +165,7 @@ html, body {
   transition: all 0.3s ease; min-width: 0; 
 }
 .card:hover { 
-  border-color: rgba(255, 255, 255, 0.1); 
+  border-color: rgba(255, 255, 255, 0.15); 
   background: var(--card-hover-bg); 
   transform: translateY(-3px); 
   box-shadow: 0 8px 25px rgba(0, 0, 0, 0.8); 
@@ -175,31 +175,31 @@ html, body {
   border: 1px solid rgba(255,255,255,0.05); flex-shrink: 0; 
 }
 .card-body { flex: 1; display: flex; flex-direction: column; justify-content: center; overflow: hidden; min-width: 0; }
-.card-body h3 { margin: 0 0 8px; font-size: 17px; color: #e0e0e0; font-weight: bold; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.card-body p { margin: 0; font-size: 13px; color: #888; line-height: 1.6; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.card-body h3 { margin: 0 0 8px; font-size: 17px; color: #ffffff; font-weight: bold; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.card-body p { margin: 0; font-size: 13px; color: #d1a5a6; line-height: 1.6; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 
 /* 分页 */
 .pagination { display: flex; justify-content: center; align-items: center; gap: 15px; margin-top: 25px; padding-top: 15px; border-top: 1px dashed rgba(255,255,255,0.05); }
-.page-btn { background: #222; color: #aaa; border: 1px solid #111; padding: 6px 18px; cursor: pointer; border-radius: 4px; transition: 0.2s; }
-.page-btn:hover:not(:disabled) { background: #333; color: #fff; }
+.page-btn { background: #4d1417; color: #d1a5a6; border: 1px solid #2a0a0c; padding: 6px 18px; cursor: pointer; border-radius: 4px; transition: 0.2s; }
+.page-btn:hover:not(:disabled) { background: #611a1e; color: #fff; }
 .page-btn:disabled { opacity: 0.3; cursor: not-allowed; }
-.page-info { color: #666; font-size: 13px; }
+.page-info { color: #a37b7b; font-size: 13px; }
 
-/* 弹窗样式 (背景加深，保持阅读对比度) */
+/* 弹窗样式 (背景适当加深，保持阅读对比度) */
 .modal { position: fixed; inset: 0; z-index: 1000; display: flex; align-items: center; justify-content: center; padding: 20px; }
 .modal[hidden] { display: none; }
-.modal-backdrop { position: absolute; inset: 0; background: rgba(0, 0, 0, 0.85); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); animation: fadeIn 0.3s ease; }
-.modal-card { position: relative; width: min(680px, 100%); max-height: 90vh; overflow-y: auto; background: #111; border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 16px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.9); z-index: 1001; animation: slideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1); scrollbar-width: none; }
+.modal-backdrop { position: absolute; inset: 0; background: rgba(20, 5, 8, 0.85); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); animation: fadeIn 0.3s ease; }
+.modal-card { position: relative; width: min(680px, 100%); max-height: 90vh; overflow-y: auto; background: #2a0e10; border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 16px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(255, 255, 255, 0.05); z-index: 1001; animation: slideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1); scrollbar-width: none; }
 .modal-card::-webkit-scrollbar { display: none; }
 .modal-close { position: absolute; top: 16px; right: 16px; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.15); background: rgba(0, 0, 0, 0.5); backdrop-filter: blur(4px); color: #fff; cursor: pointer; transition: all 0.2s; z-index: 10; }
 .modal-close:hover { background: rgba(255, 50, 50, 0.8); border-color: transparent; transform: rotate(90deg); }
-.modal-hero { width: 100%; position: relative; background: linear-gradient(to bottom, transparent 80%, #111 100%); }
+.modal-hero { width: 100%; position: relative; background: linear-gradient(to bottom, transparent 80%, #2a0e10 100%); }
 .modal-thumb { width: 100%; height: auto; display: block; border-radius: 16px 16px 0 0; opacity: 0.9; }
 .modal-body { padding: 24px 30px 30px 30px; }
 .modal-title { margin: 0 0 12px 0; font-size: 24px; font-weight: 600; color: #ffffff; line-height: 1.3; text-shadow: 0 2px 4px rgba(0,0,0,0.5); }
 .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
-.tag { background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); color: #aaa; padding: 4px 12px; border-radius: 100px; font-size: 12px; }
-.modal-desc { margin: 0 0 24px 0; color: #b0b5bd; line-height: 1.8; font-size: 14px; white-space: pre-wrap; letter-spacing: 0.5px; }
+.tag { background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); color: #ccc; padding: 4px 12px; border-radius: 100px; font-size: 12px; }
+.modal-desc { margin: 0 0 24px 0; color: #d1b5b6; line-height: 1.8; font-size: 14px; white-space: pre-wrap; letter-spacing: 0.5px; }
 .modal-actions { margin-top: 10px; }
 .btn { display: flex; align-items: center; justify-content: center; width: 100%; padding: 15px 0; background: linear-gradient(135deg, #ff7e5f 0%, #feb47b 100%); color: #fff; font-size: 16px; font-weight: bold; text-decoration: none; border-radius: 8px; border: none; box-shadow: 0 4px 15px rgba(255, 126, 95, 0.3); transition: all 0.25s ease; }
 .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(255, 126, 95, 0.5); background: linear-gradient(135deg, #ff8a6d 0%, #ffc092 100%); }
