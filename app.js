@@ -61,8 +61,6 @@ async function init() {
   initCrawler();
   // ❄️ 启动下雪特效
   initSnow();
-  // 🎵 启动 8-bit 背景音乐
-  initMusic();
 
   render();
 }
@@ -209,109 +207,6 @@ function initSnow() {
     
     snowLayer.appendChild(flake);
   }
-}
-
-// ==========================================
-// 🎵 核心功能：纯代码生成 8-bit 背景音乐
-// ==========================================
-let audioCtx = null;
-let isMusicPlaying = false;
-let musicTimer = null;
-let noteIndex = 0;
-
-// 简单的 8-bit 乐谱 (频率, 持续时间倍数)
-// 这是一段经典的复古游戏循环旋律
-const melody = [
-  { f: 523.25, d: 1 }, { f: 523.25, d: 1 }, { f: 783.99, d: 1 }, { f: 783.99, d: 1 }, // C5 C5 G5 G5
-  { f: 880.00, d: 1 }, { f: 880.00, d: 1 }, { f: 783.99, d: 2 },                         // A5 A5 G5
-  { f: 698.46, d: 1 }, { f: 698.46, d: 1 }, { f: 659.25, d: 1 }, { f: 659.25, d: 1 }, // F5 F5 E5 E5
-  { f: 587.33, d: 1 }, { f: 587.33, d: 1 }, { f: 523.25, d: 2 },                         // D5 D5 C5
-  { f: 783.99, d: 1 }, { f: 783.99, d: 1 }, { f: 698.46, d: 1 }, { f: 698.46, d: 1 }, // G5 G5 F5 F5
-  { f: 659.25, d: 1 }, { f: 659.25, d: 1 }, { f: 587.33, d: 2 },                         // E5 E5 D5
-  { f: 783.99, d: 1 }, { f: 783.99, d: 1 }, { f: 698.46, d: 1 }, { f: 698.46, d: 1 }, // G5 G5 F5 F5
-  { f: 659.25, d: 1 }, { f: 659.25, d: 1 }, { f: 587.33, d: 2 }                          // E5 E5 D5
-];
-
-const tempo = 150; // 速度 (毫秒/拍)
-const noteLength = 60000 / tempo / 2; // 单拍时长
-
-function initMusic() {
-  const btn = $("music-btn");
-  if (!btn) return;
-
-  btn.addEventListener("click", () => {
-    if (!audioCtx) {
-      // 初始化 Web Audio API
-      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-    }
-    
-    if (isMusicPlaying) {
-      stopMusic();
-      btn.classList.remove("playing");
-    } else {
-      startMusic();
-      btn.classList.add("playing");
-    }
-  });
-
-  // 尝试在用户第一次点击网页时自动开始
-  const playOnFirstClick = () => {
-    if (!isMusicPlaying && !audioCtx) {
-      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      startMusic();
-      btn.classList.add("playing");
-    }
-    document.removeEventListener("click", playOnFirstClick);
-  };
-  document.addEventListener("click", playOnFirstClick);
-}
-
-function startMusic() {
-  if (!audioCtx) return;
-  if (audioCtx.state === "suspended") {
-    audioCtx.resume();
-  }
-  isMusicPlaying = true;
-  noteIndex = 0;
-  playNextNote();
-}
-
-function stopMusic() {
-  isMusicPlaying = false;
-  clearTimeout(musicTimer);
-}
-
-function playNextNote() {
-  if (!isMusicPlaying) return;
-
-  const note = melody[noteIndex];
-  const duration = note.d * noteLength;
-
-  // 创建一个振荡器 (Oscillator)
-  const osc = audioCtx.createOscillator();
-  // 创建一个增益节点 (用来控制音量和防止爆音)
-  const gain = audioCtx.createGain();
-
-  // 设置波形：'square' 会产生经典的 8-bit 像素音色
-  osc.type = "square";
-  osc.frequency.value = note.f;
-
-  // 设置音量和包络 (Attack & Release)
-  gain.gain.setValueAtTime(0, audioCtx.currentTime);
-  gain.gain.linearRampToValueAtTime(0.05, audioCtx.currentTime + 0.05); // 渐入
-  gain.gain.setValueAtTime(0.05, audioCtx.currentTime + duration / 1000 - 0.05);
-  gain.gain.linearRampToValueAtTime(0, audioCtx.currentTime + duration / 1000); // 渐出
-
-  osc.connect(gain);
-  gain.connect(audioCtx.destination);
-
-  osc.start(audioCtx.currentTime);
-  osc.stop(audioCtx.currentTime + duration / 1000);
-
-  noteIndex = (noteIndex + 1) % melody.length;
-
-  // 循环播放下一个音符
-  musicTimer = setTimeout(playNextNote, duration);
 }
 
 if ("serviceWorker" in navigator) {
