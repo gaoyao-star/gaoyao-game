@@ -71,7 +71,7 @@ html, body {
 }
 
 /* ========================================= */
-/* 🔥 核心改造：挂在导航栏上方的积雪 */
+/* 导航栏与悬挂冰柱 */
 /* ========================================= */
 .navbar {
   background: rgba(20, 22, 28, 0.85); backdrop-filter: blur(10px);
@@ -79,22 +79,20 @@ html, body {
   padding: 0 10px; position: sticky; top: 0; z-index: 100;
 }
 
-/* 积雪悬挂在菜单栏顶部，向下溢出遮挡 */
 .navbar::before {
   content: "";
   position: absolute;
-  top: -10px; /* 向上移动，贴合头部 */
+  top: -10px;
   left: 0;
   width: 100%;
-  height: 20px; /* 雪层总高度 */
-  /* 利用 SVG 画出的钟乳石状冰柱 */
+  height: 20px;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='20' viewBox='0 0 400 20' preserveAspectRatio='none'%3E%3Cpath d='M0 0 L400 0 L400 8 C 390 8 385 18 380 10 C 375 12 370 8 360 8 C 350 8 345 20 340 8 C 330 10 320 8 310 8 C 305 18 300 12 290 8 C 285 12 280 8 270 8 C 260 8 255 16 250 8 C 240 8 230 8 220 12 C 215 20 210 12 200 8 C 195 12 190 8 180 8 C 170 8 165 16 160 8 C 150 8 140 8 130 8 C 125 18 120 10 110 8 C 100 10 90 8 80 8 C 75 15 70 8 60 8 C 50 8 40 12 30 8 C 20 8 10 10 0 8 Z' fill='%23ffffff'/%3E%3C/svg%3E");
   background-size: 400px 20px;
   background-repeat: repeat-x;
   background-position: top;
   filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.4)) drop-shadow(0 0 4px rgba(200, 220, 255, 0.3));
   pointer-events: none;
-  z-index: 105; /* 确保盖在菜单链接上方 */
+  z-index: 105;
 }
 
 .nav-container {
@@ -139,14 +137,65 @@ html, body {
 .panel-extra { color: var(--text-muted); font-size: 12px; }
 .panel-body { padding: 15px; }
 
-/* 资源列表卡片 */
+/* ========================================= */
+/* 🔥 调整：更饱满大气的资源列表卡片 */
+/* ========================================= */
 .item-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; }
-.card { display: flex; background: rgba(0, 0, 0, 0.4); border: 1px solid rgba(255, 255, 255, 0.05); border-radius: 6px; padding: 10px; gap: 12px; cursor: pointer; transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1); }
-.card:hover { border-color: rgba(255, 255, 255, 0.2); background: rgba(40, 45, 55, 0.8); transform: translateY(-3px); box-shadow: 0 8px 25px rgba(0, 0, 0, 0.7), 0 0 15px rgba(201, 160, 80, 0.1); }
-.card-thumb { width: 120px; height: 80px; object-fit: cover; border-radius: 4px; border: 1px solid rgba(0,0,0,0.8); flex-shrink: 0; box-shadow: 0 2px 8px rgba(0,0,0,0.5); }
-.card-body { flex: 1; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; }
-.card-body h3 { margin: 0 0 5px; font-size: 15px; color: #e0e0e0; font-weight: normal; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.card-body p { margin: 0; font-size: 12px; color: #888; line-height: 1.6; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+.card { 
+  display: flex; 
+  background: rgba(0, 0, 0, 0.4); 
+  border: 1px solid rgba(255, 255, 255, 0.05); 
+  border-radius: 6px; 
+  padding: 12px; /* 增加内边距，看起来更舒展 */
+  gap: 15px; /* 增加图文间距 */
+  cursor: pointer; 
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1); 
+}
+.card:hover { 
+  border-color: rgba(255, 255, 255, 0.2); 
+  background: rgba(40, 45, 55, 0.8); 
+  transform: translateY(-3px); 
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.7), 0 0 15px rgba(201, 160, 80, 0.1); 
+}
+
+/* 放大缩略图 */
+.card-thumb { 
+  width: 140px; /* 从 120px 放大 */
+  height: 95px; /* 从 80px 放大，更接近 16:9 的黄金比例 */
+  object-fit: cover; 
+  border-radius: 4px; 
+  border: 1px solid rgba(0,0,0,0.8); 
+  flex-shrink: 0; 
+  box-shadow: 0 2px 8px rgba(0,0,0,0.5); 
+}
+
+.card-body { 
+  flex: 1; 
+  display: flex; 
+  flex-direction: column; 
+  justify-content: center; /* 让内容垂直居中，显得更平衡 */
+  overflow: hidden; 
+}
+.card-body h3 { 
+  margin: 0 0 8px; 
+  font-size: 16px; /* 字号稍微加大 */
+  color: #e0e0e0; 
+  font-weight: normal; 
+  white-space: nowrap; 
+  overflow: hidden; 
+  text-overflow: ellipsis; 
+}
+.card-body p { 
+  margin: 0; 
+  font-size: 13px; /* 简介字号加大 */
+  color: #888; 
+  line-height: 1.6; 
+  display: -webkit-box; 
+  -webkit-line-clamp: 2; 
+  -webkit-box-orient: vertical; 
+  overflow: hidden; 
+}
 
 /* 分页 */
 .pagination { display: flex; justify-content: center; align-items: center; gap: 15px; margin-top: 25px; padding-top: 15px; border-top: 1px dashed rgba(255,255,255,0.1); }
@@ -185,7 +234,11 @@ html, body {
   .nav-item { border: none; padding: 5px 10px; }
   .site-header h1 { font-size: 24px; }
   .site-subtitle { font-size: 12px; }
-  .card-thumb { width: 90px; height: 60px; }
+  /* 手机端也适当放大，但为了节省空间，比电脑端稍小 */
+  .card-thumb { width: 110px; height: 75px; } 
+  .card { padding: 10px; gap: 12px; }
+  .card-body h3 { font-size: 15px; }
+  .card-body p { font-size: 12px; }
   .modal-card { border-radius: 12px; margin: 10px; }
   .modal-body { padding: 16px 20px 20px 20px; }
   .modal-title { font-size: 20px; }
