@@ -35,7 +35,7 @@ async function init() {
 
   $("about-btn").addEventListener("click", (e) => {
     e.preventDefault();
-    alert("本站只是资源收集整合的分享网站，不从事任何非法破解及获利行为，如有内容涉及到知识产权可联系即刻删除分享链接。");
+    alert("高尧的资源网站\n\n这里是关于我们的说明介绍...\n\n可以随便修改这段文字。");
   });
 
   $("search").addEventListener("input", (e) => {
@@ -57,7 +57,7 @@ async function init() {
     if (e.key === "Escape") closeModal(); 
   });
 
-  // 🐛 启动小虫子
+  // 🦋 启动蝴蝶
   initCrawler();
   // ❄️ 启动下雪特效
   initSnow();
@@ -147,36 +147,53 @@ function escapeHtml(s = "") {
 function escapeAttr(s = "") { return escapeHtml(s); }
 
 // ==========================================
-// 🐛 爬虫动画
+// 🦋 核心动画：蝴蝶自然飞行 (正弦波轨迹)
 // ==========================================
 function initCrawler() {
   const zone = $("crawler-zone");
-  const bug = $("crawler");
-  if (!zone || !bug) return;
+  const butterfly = $("crawler");
+  if (!zone || !butterfly) return;
 
+  let time = Math.random() * 100; // 随机起始时间
   let posX = 0;
   let direction = 1; 
-  const speed = 1.5; 
-  
-  bug.classList.add("facing-right");
+  const speed = 0.6; // 变慢，更优雅
+  const amplitude = 8; // 上下漂浮的幅度
+
+  butterfly.classList.add("facing-right");
 
   function move() {
-    const maxX = zone.clientWidth - bug.clientWidth;
+    time += 0.03; // 控制上下漂浮的频率
+    
+    const maxX = zone.clientWidth - butterfly.clientWidth;
+    
+    // 碰到边缘掉头
     if (posX >= maxX) {
       direction = -1;
-      bug.classList.remove("facing-right");
-      bug.classList.add("facing-left");
+      butterfly.classList.remove("facing-right");
+      butterfly.classList.add("facing-left");
     } else if (posX <= 0) {
       direction = 1;
-      bug.classList.remove("facing-left");
-      bug.classList.add("facing-right");
+      butterfly.classList.remove("facing-left");
+      butterfly.classList.add("facing-right");
     }
+
     posX += speed * direction;
+    
+    // 限制边界
     if (posX < 0) posX = 0;
     if (posX > maxX) posX = maxX;
-    bug.style.left = `${posX}px`;
+
+    // 核心：利用正弦波计算上下浮动的高度
+    const posY = Math.sin(time) * amplitude;
+
+    // 同时修改左右和上下位置，飞得超级自然
+    butterfly.style.left = `${posX}px`;
+    butterfly.style.bottom = `${5 + posY}px`; 
+
     requestAnimationFrame(move);
   }
+
   requestAnimationFrame(move);
 }
 
