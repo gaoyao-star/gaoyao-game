@@ -57,36 +57,24 @@ html, body {
   color: #c9a050; letter-spacing: 2px; text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8); opacity: 0.85;
 }
 
-/* 👇 重写：更真实的屋顶积雪层 */
+/* 👇 调整：薄薄一层且自然的屋顶积雪层 */
 .snow-roof {
   position: absolute;
-  bottom: -1px; /* 微微盖住底边一点，防止留缝 */
+  bottom: -1px;
   left: 0;
   width: 100%;
-  height: 25px;
+  height: 18px; /* 高度降低，变成薄薄一层 */
   z-index: 3;
   pointer-events: none;
   
-  /* 用 Base64 编码的 SVG 画出自然起伏的雪浪 */
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='250' height='25' viewBox='0 0 250 25' preserveAspectRatio='none'%3E%3Cpath d='M0,25 L0,15 C30,0 60,20 100,10 C140,0 180,20 220,10 C235,7 245,12 250,10 L250,25 Z' fill='%23ffffff'/%3E%3C/svg%3E");
-  background-size: 250px 25px;
+  /* 使用双层 SVG，保持质感但起伏更加平缓 */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='20' viewBox='0 0 600 20' preserveAspectRatio='none'%3E%3Cpath d='M0 20 L0 15 Q 20 10 50 12 T 100 12 Q 130 5 160 12 T 220 15 Q 250 8 280 12 T 340 10 Q 370 2 400 10 T 460 12 Q 490 5 520 10 T 580 12 Q 590 10 600 12 L 600 20 Z' fill='%23d0d8e0'/%3E%3Cpath d='M0 20 L0 13 Q 20 8 50 10 T 100 10 Q 130 3 160 10 T 220 13 Q 250 6 280 10 T 340 8 Q 370 0 400 8 T 460 10 Q 490 3 520 8 T 580 10 Q 590 8 600 10 L 600 20 Z' fill='%23ffffff'/%3E%3C/svg%3E");
+  background-size: 600px 20px;
   background-repeat: repeat-x;
   background-position: bottom;
   
-  /* 加上柔和的发光和微弱的冷色阴影，增加立体感和真实感 */
-  filter: drop-shadow(0 -3px 6px rgba(200, 220, 255, 0.4));
-}
-
-/* 在雪层上方再垫一层极模糊的阴影，让雪看起来有厚度 */
-.snow-roof::after {
-  content: "";
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  height: 8px;
-  background: #ffffff;
-  box-shadow: 0 -4px 15px rgba(255,255,255,0.2);
+  /* 保留冷色微光 */
+  filter: drop-shadow(0 -2px 5px rgba(200, 220, 255, 0.25));
 }
 
 /* 飘落的雪花 */
