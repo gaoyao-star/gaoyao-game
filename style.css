@@ -26,10 +26,12 @@ html, body {
   min-height: 100vh;
 }
 
-/* 🔥 复古纹理 + 下雪特效顶部区域 */
+/* ========================================= */
+/* 🔥 核心改造：头部积雪与冰柱 */
+/* ========================================= */
 .site-header {
   text-align: center;
-  padding: 35px 10px 35px 10px;
+  padding: 35px 10px 45px 10px; /* 底部留出空间给冰柱下垂 */
   background-color: #1a1510;
   background-image: 
     radial-gradient(ellipse at top, rgba(201, 160, 80, 0.15) 0%, transparent 70%),
@@ -37,11 +39,32 @@ html, body {
     radial-gradient(circle at 100% 50%, rgba(0,0,0,0.6) 0%, transparent 40%),
     repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.2) 2px, rgba(0,0,0,0.2) 3px),
     linear-gradient(to bottom, #2a2215 0%, #110d08 100%);
-  border-bottom: 2px solid #c9a050;
+  border-bottom: 1px solid #c9a050;
   box-shadow: inset 0 2px 5px rgba(255, 215, 0, 0.1), inset 0 -20px 30px rgba(0, 0, 0, 0.8), 0 5px 25px rgba(0, 0, 0, 0.9);
   position: relative;
-  overflow: hidden;
+  /* 必须允许溢出，才能让冰柱挂在外面 */
+  overflow: visible; 
+  z-index: 10;
 }
+
+/* 网页头部下方的积雪与冰柱 */
+.site-header::after {
+  content: "";
+  position: absolute;
+  bottom: -15px; /* 悬垂出边缘 */
+  left: 0;
+  width: 100%;
+  height: 25px;
+  /* 用 SVG 画出的带冰柱的积雪 */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='25' viewBox='0 0 400 25' preserveAspectRatio='none'%3E%3Cpath d='M0 0 L400 0 L400 10 C390 10 385 25 380 12 C375 18 370 10 360 10 C350 10 345 22 340 10 C330 12 320 10 310 12 C305 25 300 15 290 10 C285 18 280 10 270 10 C260 10 255 20 250 12 C240 12 230 10 220 15 C215 25 210 15 200 10 C195 12 190 10 180 10 C170 10 165 20 160 12 C150 12 140 10 130 10 C125 22 120 12 110 10 C100 12 90 10 80 12 C75 20 70 10 60 10 C50 10 40 18 30 10 C20 10 10 12 0 10 Z' fill='%23ffffff'/%3E%3C/svg%3E");
+  background-size: 400px 25px;
+  background-repeat: repeat-x;
+  background-position: top;
+  filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.5)) drop-shadow(0 0 5px rgba(200, 220, 255, 0.4));
+  pointer-events: none;
+  z-index: 11;
+}
+
 .site-header::before {
   content: ""; position: absolute; left: 10%; right: 10%; height: 1px;
   background: linear-gradient(90deg, transparent, rgba(201, 160, 80, 0.5), transparent); top: 8px;
@@ -57,28 +80,11 @@ html, body {
   color: #c9a050; letter-spacing: 2px; text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8); opacity: 0.85;
 }
 
-/* 👇 调整：薄薄一层且自然的屋顶积雪层 */
-.snow-roof {
-  position: absolute;
-  bottom: -1px;
-  left: 0;
-  width: 100%;
-  height: 18px; /* 高度降低，变成薄薄一层 */
-  z-index: 3;
-  pointer-events: none;
-  
-  /* 使用双层 SVG，保持质感但起伏更加平缓 */
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='20' viewBox='0 0 600 20' preserveAspectRatio='none'%3E%3Cpath d='M0 20 L0 15 Q 20 10 50 12 T 100 12 Q 130 5 160 12 T 220 15 Q 250 8 280 12 T 340 10 Q 370 2 400 10 T 460 12 Q 490 5 520 10 T 580 12 Q 590 10 600 12 L 600 20 Z' fill='%23d0d8e0'/%3E%3Cpath d='M0 20 L0 13 Q 20 8 50 10 T 100 10 Q 130 3 160 10 T 220 13 Q 250 6 280 10 T 340 8 Q 370 0 400 8 T 460 10 Q 490 3 520 8 T 580 10 Q 590 8 600 10 L 600 20 Z' fill='%23ffffff'/%3E%3C/svg%3E");
-  background-size: 600px 20px;
-  background-repeat: repeat-x;
-  background-position: bottom;
-  
-  /* 保留冷色微光 */
-  filter: drop-shadow(0 -2px 5px rgba(200, 220, 255, 0.25));
-}
-
 /* 飘落的雪花 */
-.snow-layer { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
+.snow-layer { 
+  position: absolute; inset: 0; pointer-events: none; z-index: 1; 
+  overflow: hidden; /* 限制雪花在头部区域内 */
+}
 .snowflake {
   position: absolute; top: -10px; background: #fff; border-radius: 50%;
   filter: blur(1px); box-shadow: 0 0 6px rgba(255, 255, 255, 0.8);
@@ -90,12 +96,34 @@ html, body {
   100% { transform: translateY(130px) translateX(-15px); opacity: 0; }
 }
 
-/* 导航栏 */
+/* ========================================= */
+/* 导航栏与下方冰柱 */
+/* ========================================= */
 .navbar {
   background: rgba(20, 22, 28, 0.85); backdrop-filter: blur(10px);
   border-top: 1px solid rgba(255,255,255,0.05); border-bottom: 1px solid #000;
   padding: 0 10px; position: sticky; top: 0; z-index: 100;
+  /* 同样允许冰柱溢出 */
+  overflow: visible; 
 }
+
+/* 菜单栏下方的积雪与冰柱 (与头部错开一点) */
+.navbar::after {
+  content: "";
+  position: absolute;
+  bottom: -10px; 
+  left: 0;
+  width: 100%;
+  height: 15px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='15' viewBox='0 0 300 15' preserveAspectRatio='none'%3E%3Cpath d='M0 0 L300 0 L300 8 C290 8 285 15 280 8 C270 10 260 8 250 8 C245 15 240 10 230 8 C220 8 210 12 200 8 C190 10 180 8 170 8 C165 15 160 8 150 8 C140 8 130 12 120 8 C110 8 100 10 90 8 C85 15 80 8 70 8 C60 8 50 10 40 8 C30 8 20 12 10 8 C5 10 0 8 0 8 Z' fill='%23ffffff'/%3E%3C/svg%3E");
+  background-size: 300px 15px;
+  background-repeat: repeat-x;
+  background-position: top;
+  filter: drop-shadow(0 2px 2px rgba(0,0,0,0.6));
+  pointer-events: none;
+  z-index: 101;
+}
+
 .nav-container {
   max-width: 1000px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; height: 40px;
 }
@@ -113,14 +141,14 @@ html, body {
 .nav-search input:focus { border-color: #c9a050; box-shadow: 0 0 8px rgba(201, 160, 80, 0.3); }
 
 /* 🐛 爬虫活动区域 */
-.crawler-zone { width: 100%; height: 30px; position: relative; overflow: hidden; margin-bottom: 10px; border-bottom: 1px dashed rgba(255, 255, 255, 0.05); }
+.crawler-zone { width: 100%; height: 30px; position: relative; overflow: hidden; margin-bottom: 10px; border-bottom: 1px dashed rgba(255, 255, 255, 0.05); margin-top: 10px; }
 .crawler { position: absolute; bottom: 0; left: 0; width: 28px; height: 28px; filter: drop-shadow(0 0 8px rgba(74, 222, 128, 0.8)); animation: crawl-bob 0.3s infinite alternate ease-in-out; }
 .crawler.facing-right { transform: scaleX(1); }
 .crawler.facing-left { transform: scaleX(-1); }
 @keyframes crawl-bob { 0% { bottom: 0px; } 100% { bottom: 3px; } }
 
 /* 主体容器 */
-.main-container { max-width: 1000px; margin: 0 auto 30px auto; padding: 0 10px; }
+.main-container { max-width: 1000px; margin: 0 auto 30px auto; padding: 0 10px; position: relative; z-index: 1; }
 
 /* 面板 */
 .panel {
