@@ -98,7 +98,7 @@ html, body {
 .nav-search input:focus { border-color: #c9a050; box-shadow: 0 0 8px rgba(201, 160, 80, 0.3); }
 
 /* ========================================= */
-/* 🦋 蝴蝶 SVG 与 特效 */
+/* 🦋 核心改造：躺平蝴蝶与拖尾 */
 /* ========================================= */
 .crawler-zone { 
   width: 100%; height: 50px; position: relative; 
@@ -107,18 +107,32 @@ html, body {
   margin-top: 10px; 
 }
 
-/* 移动控制容器 */
+/* 外层仅控制位置移动 */
 .butterfly-wrapper {
   position: absolute;
   bottom: 5px;
   left: 0;
-  width: 50px;
-  height: 50px;
+  width: 40px;
+  height: 40px;
   z-index: 10;
-  transition: transform 0.3s ease; 
 }
-.butterfly-wrapper.facing-right { transform: scaleX(1); }
-.butterfly-wrapper.facing-left { transform: scaleX(-1); }
+
+/* 内层负责旋转躺平 */
+.butterfly-inner {
+  width: 100%;
+  height: 100%;
+  transition: transform 0.4s ease;
+}
+
+/* 头朝左 (向左飞) */
+.facing-left .butterfly-inner {
+  transform: rotate(-90deg); 
+}
+
+/* 头朝右 (向右飞) */
+.facing-right .butterfly-inner {
+  transform: rotate(90deg);
+}
 
 .butterfly-svg {
   width: 100%;
@@ -126,7 +140,7 @@ html, body {
   overflow: visible;
 }
 
-/* 扇动翅膀：使用 scaleX(0.2) 模拟翅膀折叠，非常逼真 */
+/* 扇翅膀保持不变 */
 #left-wing-group {
   transform-origin: 50px 50px;
   animation: flap-left 0.3s infinite alternate ease-in-out;
@@ -145,11 +159,11 @@ html, body {
   100% { transform: scaleX(0.2); }
 }
 
-/* ✨ 星尘拖尾特效 */
+/* ✨ 星尘拖尾特效 (因为整体转了90度，向下飘=向右飘) */
 .stardust {
   position: absolute;
   left: 20px;
-  bottom: -5px;
+  top: 50px; /* 放在原图的底部，即尾巴的位置 */
   width: 10px;
   height: 10px;
   background: radial-gradient(circle, #fff 0%, #7cf0ff 50%, transparent 100%);
@@ -171,27 +185,28 @@ html, body {
 }
 
 .stardust::before {
-  left: -10px;
+  left: -5px;
   top: 5px;
   animation: dust-spread-1 1s infinite linear;
 }
 .stardust::after {
-  left: -5px;
-  top: 15px;
+  left: 5px;
+  top: 5px;
   animation: dust-spread-2 1s infinite linear;
 }
 
+/* 动画方向：原来是向下，转动后变成向右拖尾 */
 @keyframes dust-trail {
   0% { transform: translateY(0) scale(1); opacity: 0.8; }
   100% { transform: translateY(15px) scale(0); opacity: 0; }
 }
 @keyframes dust-spread-1 {
   0% { transform: translate(0, 0) scale(1); opacity: 0.6; }
-  100% { transform: translate(-15px, 10px) scale(0); opacity: 0; }
+  100% { transform: translate(-5px, 10px) scale(0); opacity: 0; }
 }
 @keyframes dust-spread-2 {
   0% { transform: translate(0, 0) scale(1); opacity: 0.6; }
-  100% { transform: translate(-20px, 20px) scale(0); opacity: 0; }
+  100% { transform: translate(5px, 15px) scale(0); opacity: 0; }
 }
 
 /* 主体容器 */
