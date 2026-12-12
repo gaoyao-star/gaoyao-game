@@ -59,49 +59,41 @@ async function init() {
 
   initCrawler();
   initSnow();
-  handlePageViews(); // 👈 启动访问量处理
+  updatePageViews(); // 启动访问量
 
   render();
 }
 
 // ==========================================
-// 📈 访问量逻辑：优先真实全网，失败降级本地
+// 📈 访问量：最稳的方案（调用开源接口）
 // ==========================================
-function handlePageViews() {
-  const bsContainer = $("busuanzi_container_site_pv");
-  const localContainer = $("local_views");
-  const localCount = $("local_value_site_pv");
+async function updatePageViews() {
+  const countEl = $("site_pv");
+  if (!countEl) return;
 
-  let tries = 0;
-  // 轮询检测全网接口是否加载成功
-  const timer = setInterval(() => {
-    tries++;
-    const bsValue = $("busuanzi_value_site_pv");
+  // 保持最开始的显示是 ...
+  countEl.textContent = "...";
+
+  try {
+    // 我们请求这个接口，每次访问都会让数字 +1 并返回最新值
+    const res = await fetch('https://api.counterapi.dev/v1/gaoyao-site/visits/up');
+    const data = await res.json();
     
-    // 如果数字变了（不再是 "..."），说明真实数据回来了
-    if (bsValue && bsValue.textContent !== "..." && bsValue.textContent.trim() !== "") {
-      bsContainer.style.display = "inline-block";
-      localContainer.style.display = "none";
-      clearInterval(timer);
+    if (data && data.count) {
+      countEl.textContent = data.count;
+    } else {
+      throw new Error("数据格式错误");
     }
-    
-    // 等了 2 秒还没出来，就说明接口被墙了，启用本地保底
-    if (tries > 20) {
-      bsContainer.style.display = "none";
-      localContainer.style.display = "inline-block";
-      
-      let visits = localStorage.getItem("gaoyao_visits");
-      if (visits) {
-        visits = parseInt(visits, 10) + 1;
-      } else {
-        visits = 108;
-      }
-      localStorage.setItem("gaoyao_visits", visits);
-      localCount.textContent = visits;
-      
-      clearInterval(timer);
-    }
-  }, 100);
+  } catch (error) {
+    console.log("网络受限，启用本地计数");
+    // 如果手机/电脑连不上这接口，就用本地数据
+    let v = localStorage.getItem("gaoyao_views");
+    v = v ? parseInt(v) + 1 : 109;
+    localStorage.setItem("gaoyao_views", v);
+    countEl.textContent = v;
+    countEl.title = "由于网络原因，显示为本地数据";
+    countEl.style.color = "#ff7e5f";
+  }
 }
 
 function filteredItems() {
