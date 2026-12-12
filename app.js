@@ -59,41 +59,8 @@ async function init() {
 
   initCrawler();
   initSnow();
-  updatePageViews(); // 启动访问量
 
   render();
-}
-
-// ==========================================
-// 📈 访问量：最稳的方案（调用开源接口）
-// ==========================================
-async function updatePageViews() {
-  const countEl = $("site_pv");
-  if (!countEl) return;
-
-  // 保持最开始的显示是 ...
-  countEl.textContent = "...";
-
-  try {
-    // 我们请求这个接口，每次访问都会让数字 +1 并返回最新值
-    const res = await fetch('https://api.counterapi.dev/v1/gaoyao-site/visits/up');
-    const data = await res.json();
-    
-    if (data && data.count) {
-      countEl.textContent = data.count;
-    } else {
-      throw new Error("数据格式错误");
-    }
-  } catch (error) {
-    console.log("网络受限，启用本地计数");
-    // 如果手机/电脑连不上这接口，就用本地数据
-    let v = localStorage.getItem("gaoyao_views");
-    v = v ? parseInt(v) + 1 : 109;
-    localStorage.setItem("gaoyao_views", v);
-    countEl.textContent = v;
-    countEl.title = "由于网络原因，显示为本地数据";
-    countEl.style.color = "#ff7e5f";
-  }
 }
 
 function filteredItems() {
