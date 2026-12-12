@@ -57,12 +57,31 @@ async function init() {
     if (e.key === "Escape") closeModal(); 
   });
 
-  // 🦋 启动蝴蝶
   initCrawler();
-  // ❄️ 启动下雪特效
   initSnow();
+  initVisitCount(); // 👈 启动本地访问统计
 
   render();
+}
+
+// ==========================================
+// 📈 本地访问量统计
+// ==========================================
+function initVisitCount() {
+  const countEl = $("visit-count");
+  if (!countEl) return;
+
+  // 从本地存储获取访问量，如果没有则初始化为 100（显得不那么冷清）
+  let visits = localStorage.getItem("site_visits");
+  
+  if (visits) {
+    visits = parseInt(visits, 10) + 1; // 每次刷新加 1
+  } else {
+    visits = 101; // 第一次访问设为 101
+  }
+  
+  localStorage.setItem("site_visits", visits);
+  countEl.textContent = visits;
 }
 
 function filteredItems() {
@@ -146,9 +165,6 @@ function escapeHtml(s = "") {
 }
 function escapeAttr(s = "") { return escapeHtml(s); }
 
-// ==========================================
-// 🦋 核心动画：蝴蝶自然飞行 (正弦波轨迹)
-// ==========================================
 function initCrawler() {
   const zone = $("crawler-zone");
   const butterfly = $("crawler");
@@ -177,7 +193,6 @@ function initCrawler() {
     }
 
     posX += speed * direction;
-    
     if (posX < 0) posX = 0;
     if (posX > maxX) posX = maxX;
 
@@ -188,37 +203,26 @@ function initCrawler() {
 
     requestAnimationFrame(move);
   }
-
   requestAnimationFrame(move);
 }
 
-// ==========================================
-// ❄️ 下雪特效 (已把雪花调大)
-// ==========================================
 function initSnow() {
   const snowLayer = $("snow-layer");
   if (!snowLayer) return;
 
-  const count = 50; // 雪花数量可以自己调
-
+  const count = 50; 
   for (let i = 0; i < count; i++) {
     const flake = document.createElement("div");
     flake.className = "snowflake";
-    
-    // 👇 雪花大小：从 3px 到 9px 随机
     const size = Math.random() * 6 + 3; 
     flake.style.width = `${size}px`;
     flake.style.height = `${size}px`;
     flake.style.left = `${Math.random() * 100}%`;
-    flake.style.opacity = Math.random() * 0.5 + 0.4; // 稍微调亮一点
-    
-    // 雪花下落速度
+    flake.style.opacity = Math.random() * 0.5 + 0.4; 
     const duration = Math.random() * 4 + 3;
     flake.style.animationDuration = `${duration}s`;
-    
     const delay = Math.random() * 5;
     flake.style.animationDelay = `-${delay}s`;
-    
     snowLayer.appendChild(flake);
   }
 }
