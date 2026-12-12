@@ -59,7 +59,7 @@ async function init() {
 
   initCrawler();
   initSnow();
-  fetchRealPageViews(); // 👈 使用全新的稳定 API
+  fetchRealPageViews(); // 👈 启动全新的访问量统计
 
   render();
 }
@@ -69,27 +69,32 @@ async function init() {
 // ==========================================
 function fetchRealPageViews() {
   const countEl = $("busuanzi_value_site_pv");
-  const container = $("busuanzi_container_site_pv");
-  
-  if (container) container.style.display = "inline-block";
-  if (countEl) countEl.textContent = "...";
+  if (!countEl) return;
 
-  // 调用一个国内可用的开源计数接口（每次访问自动+1）
+  // 立即显示 0，不让用户看到等待的 "..."
+  countEl.textContent = "0";
+
+  // 1. 尝试请求稳定的开源计数 API
   fetch('https://api.counterapi.dev/v1/gaoyao-site/visits/up')
     .then(res => res.json())
     .then(data => {
-      // 接口返回成功，显示真实的全网访问量
-      if (countEl && data && data.count) {
+      if (data && data.count) {
         countEl.textContent = data.count;
+        // 同时把最新的数据存到本地，备用
+        localStorage.setItem("gaoyao_visits", data.count);
       }
     })
     .catch(err => {
-      console.warn("全网统计接口请求失败，启用本地兜底", err);
-      // 如果服务器挂了或断网，用本地缓存兜底，保证页面不显示“未知”
-      let localVisits = localStorage.getItem("gaoyao_views") || 154;
-      localVisits = parseInt(localVisits) + 1;
-      localStorage.setItem("gaoyao_views", localVisits);
-      if (countEl) countEl.textContent = localVisits + " (本地)";
+      console.warn("API 请求失败，使用本地数据", err);
+      // 2. 如果接口被墙或断网，立刻读取本地缓存
+      let localVisits = localStorage.getItem("gaoyao_visits");
+      if (!localVisits) {
+        localVisits = 156; // 如果本地没数据，给个初始值
+      } else {
+        localVisits = parseInt(localVisits) + 1;
+      }
+      localStorage.setItem("gaoyao_visits", localVisits);
+      countEl.textContent = localVisits;
     });
 }
 
