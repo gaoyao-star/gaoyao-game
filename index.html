@@ -7,6 +7,8 @@
   <title>高尧的资源网站</title>
   <link rel="manifest" href="manifest.json" />
   <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <!-- 引入 FontAwesome 图标库用于显示火焰等图标 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -32,10 +34,8 @@
     </div>
   </nav>
 
-  <!-- 🦋 蝴蝶活动区域 -->
   <div class="crawler-zone" id="crawler-zone">
     <div class="butterfly-wrapper" id="crawler">
-      <!-- 内层容器用于整体翻转躺平 -->
       <div class="butterfly-inner">
         <svg class="butterfly-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
           <defs>
@@ -48,7 +48,6 @@
               <feComposite in="SourceGraphic" in2="blur" operator="over" />
             </filter>
           </defs>
-          
           <g id="left-wing-group">
             <path d="M 50 50 C 20 10, 5 30, 45 50 Z" fill="url(#wingGradient)" filter="url(#glow)"/>
             <path d="M 50 50 C 25 60, 15 85, 45 55 Z" fill="url(#wingGradient)" filter="url(#glow)"/>
@@ -59,8 +58,6 @@
           </g>
           <ellipse cx="50" cy="50" rx="2.5" ry="15" fill="#ffd700" filter="url(#glow)"/>
         </svg>
-
-        <!-- 星尘拖尾 -->
         <div class="stardust"></div>
       </div>
     </div>
@@ -70,7 +67,17 @@
     <div class="panel">
       <div class="panel-header">
         <span class="panel-title">▌ 资源下载</span>
-        <span class="panel-extra" id="count-text">共 0 项</span>
+        
+        <!-- 👇 新增：访问量统计 -->
+        <div class="panel-stats">
+          <span class="site-views" id="busuanzi_container_site_pv" style="display:none;">
+            <i class="fa-solid fa-fire" style="color: #ff7e5f;"></i> 
+            本站总访问量 <span id="busuanzi_value_site_pv" class="stats-num">...</span> 次
+          </span>
+          <span class="separator">|</span>
+          <span class="panel-extra" id="count-text">共 0 项</span>
+        </div>
+        
       </div>
       <div class="panel-body">
         <div id="grid" class="item-grid"></div>
@@ -105,6 +112,8 @@
     </div>
   </div>
 
+  <!-- 引入不蒜子访问量统计脚本 -->
+  <script async src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
