@@ -59,29 +59,41 @@ async function init() {
 
   initCrawler();
   initSnow();
-  initVisitCount(); // 👈 启动本地访问统计
+  initVisitCount(); 
 
   render();
 }
 
 // ==========================================
-// 📈 本地访问量统计
+// 📈 智能访问量统计 (优先使用真实接口，失败则降级)
 // ==========================================
 function initVisitCount() {
-  const countEl = $("visit-count");
-  if (!countEl) return;
-
-  // 从本地存储获取访问量，如果没有则初始化为 100（显得不那么冷清）
-  let visits = localStorage.getItem("site_visits");
-  
-  if (visits) {
-    visits = parseInt(visits, 10) + 1; // 每次刷新加 1
-  } else {
-    visits = 101; // 第一次访问设为 101
-  }
-  
-  localStorage.setItem("site_visits", visits);
-  countEl.textContent = visits;
+  // 3秒后检查不蒜子是否加载成功（它会修改 busuanzi_value_site_pv 的内容）
+  setTimeout(() => {
+    const bsEl = $("busuanzi_value_site_pv");
+    const bsContainer = $("busuanzi_container_site_pv");
+    const fallbackContainer = $("fallback_views");
+    
+    // 如果元素存在，且内容不是 "..."，说明真实数据加载成功了
+    if (bsEl && bsEl.textContent !== "..." && bsEl.textContent.trim() !== "") {
+      bsContainer.style.display = "inline-block";
+      fallbackContainer.style.display = "none";
+    } else {
+      // 如果不蒜子被墙了或者失效了，用本地数据兜底
+      bsContainer.style.display = "none";
+      fallbackContainer.style.display = "inline-block";
+      
+      const countEl = $("visit-count");
+      let visits = localStorage.getItem("site_visits");
+      if (visits) {
+        visits = parseInt(visits, 10) + 1;
+      } else {
+        visits = 101;
+      }
+      localStorage.setItem("site_visits", visits);
+      countEl.textContent = visits;
+    }
+  }, 2000); // 等待 2 秒
 }
 
 function filteredItems() {
