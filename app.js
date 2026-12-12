@@ -59,43 +59,49 @@ async function init() {
 
   initCrawler();
   initSnow();
-  fetchRealPageViews(); // 👈 启动全新的访问量统计
+  handlePageViews(); // 👈 启动访问量处理
 
   render();
 }
 
 // ==========================================
-// 📈 访问量：直接调用稳定接口 + 本地保底
+// 📈 访问量逻辑：优先真实全网，失败降级本地
 // ==========================================
-function fetchRealPageViews() {
-  const countEl = $("busuanzi_value_site_pv");
-  if (!countEl) return;
+function handlePageViews() {
+  const bsContainer = $("busuanzi_container_site_pv");
+  const localContainer = $("local_views");
+  const localCount = $("local_value_site_pv");
 
-  // 立即显示 0，不让用户看到等待的 "..."
-  countEl.textContent = "0";
-
-  // 1. 尝试请求稳定的开源计数 API
-  fetch('https://api.counterapi.dev/v1/gaoyao-site/visits/up')
-    .then(res => res.json())
-    .then(data => {
-      if (data && data.count) {
-        countEl.textContent = data.count;
-        // 同时把最新的数据存到本地，备用
-        localStorage.setItem("gaoyao_visits", data.count);
-      }
-    })
-    .catch(err => {
-      console.warn("API 请求失败，使用本地数据", err);
-      // 2. 如果接口被墙或断网，立刻读取本地缓存
-      let localVisits = localStorage.getItem("gaoyao_visits");
-      if (!localVisits) {
-        localVisits = 156; // 如果本地没数据，给个初始值
+  let tries = 0;
+  // 轮询检测全网接口是否加载成功
+  const timer = setInterval(() => {
+    tries++;
+    const bsValue = $("busuanzi_value_site_pv");
+    
+    // 如果数字变了（不再是 "..."），说明真实数据回来了
+    if (bsValue && bsValue.textContent !== "..." && bsValue.textContent.trim() !== "") {
+      bsContainer.style.display = "inline-block";
+      localContainer.style.display = "none";
+      clearInterval(timer);
+    }
+    
+    // 等了 2 秒还没出来，就说明接口被墙了，启用本地保底
+    if (tries > 20) {
+      bsContainer.style.display = "none";
+      localContainer.style.display = "inline-block";
+      
+      let visits = localStorage.getItem("gaoyao_visits");
+      if (visits) {
+        visits = parseInt(visits, 10) + 1;
       } else {
-        localVisits = parseInt(localVisits) + 1;
+        visits = 108;
       }
-      localStorage.setItem("gaoyao_visits", localVisits);
-      countEl.textContent = localVisits;
-    });
+      localStorage.setItem("gaoyao_visits", visits);
+      localCount.textContent = visits;
+      
+      clearInterval(timer);
+    }
+  }, 100);
 }
 
 function filteredItems() {
