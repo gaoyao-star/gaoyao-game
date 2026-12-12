@@ -1,12 +1,8 @@
 :root {
-  /* 👇 外层背景保持原本的深蓝黑色 */
   --bg: #0b0d12; 
-  
-  /* 👇 面板和卡片换为截图中深酒红色 */
   --panel-bg: #3b0e10; 
   --card-bg: #4d1417; 
   --card-hover-bg: #611a1e; 
-  
   --text: #cccccc;
   --text-light: #e6c367;
   --text-muted: #a37b7b;
@@ -19,7 +15,6 @@ html, body {
   margin: 0;
   padding: 0;
   background-color: var(--bg);
-  /* 外层背景：蓝黑点阵和暗角完全不变 */
   background-image: 
     radial-gradient(circle at 50% 50%, rgba(15, 20, 30, 0.3) 0%, rgba(5, 5, 8, 0.9) 100%),
     radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px);
@@ -32,7 +27,7 @@ html, body {
   min-height: 100vh;
 }
 
-/* 🔥 顶部大标题 (保持暗金复古，完全不变) */
+/* 🔥 顶部大标题 */
 .site-header {
   text-align: center;
   padding: 35px 10px 35px 10px;
@@ -76,7 +71,7 @@ html, body {
   100% { transform: translateY(130px) translateX(-15px); opacity: 0; }
 }
 
-/* 👇 导航栏 (换成深红色) */
+/* 导航栏 */
 .navbar {
   background: rgba(59, 14, 16, 0.95); backdrop-filter: blur(10px);
   border-top: 1px solid rgba(255,255,255,0.05); border-bottom: 1px solid #000;
@@ -138,7 +133,7 @@ html, body {
 /* 主体容器 */
 .main-container { max-width: 1000px; margin: 0 auto 30px auto; padding: 0 10px; position: relative; z-index: 1; }
 
-/* 👇 大面板 (深酒红) */
+/* 面板 */
 .panel {
   background: var(--panel-bg); 
   border: 1px solid rgba(255, 255, 255, 0.05); 
@@ -147,15 +142,37 @@ html, body {
   margin-bottom: 20px; overflow: hidden;
 }
 .panel-header {
-  background: #2a0a0c; /* 更深的暗红 */
+  background: #2a0a0c; 
   border-bottom: 1px solid #000; padding: 10px 15px;
   display: flex; justify-content: space-between; align-items: center;
 }
 .panel-title { color: var(--text-light); font-weight: bold; font-size: 15px; }
+
+/* 👇 新增：访问量统计样式 */
+.panel-stats {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+.site-views {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.stats-num {
+  font-weight: bold;
+  color: var(--text-light);
+  font-family: monospace;
+  font-size: 14px;
+}
+.separator { color: rgba(255,255,255,0.1); }
+
 .panel-extra { color: #a37b7b; font-size: 12px; }
 .panel-body { padding: 16px; }
 
-/* 👇 卡片 (酒红色，悬浮变亮) */
+/* 卡片 */
 .item-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
 .card { 
   display: flex; 
@@ -185,7 +202,7 @@ html, body {
 .page-btn:disabled { opacity: 0.3; cursor: not-allowed; }
 .page-info { color: #a37b7b; font-size: 13px; }
 
-/* 弹窗样式 (背景适当加深，保持阅读对比度) */
+/* 弹窗样式 */
 .modal { position: fixed; inset: 0; z-index: 1000; display: flex; align-items: center; justify-content: center; padding: 20px; }
 .modal[hidden] { display: none; }
 .modal-backdrop { position: absolute; inset: 0; background: rgba(20, 5, 8, 0.85); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); animation: fadeIn 0.3s ease; }
