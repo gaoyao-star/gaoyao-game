@@ -793,6 +793,61 @@
       "category": "办公软件",
       "tags": ["压缩软件", "破解"],
       "date": "2026-12-09"
+    },
+      {
+      "id": "072",
+      "title": "Windows操作系统",
+      "intro": "软件简介：\n访问码：x8zc\n下载地址包含Win7、Win10、Win11，目前主流的3个操作系统，已全部破解。\n若出现需要激活请在本站搜索 KMS 进行激活！！！",
+      "thumb": "thumbs/windows.webp",
+      "image": "images/windows.webp",
+      "link": "https://cloud.189.cn/t/iaAZrenaiYry",
+      "category": "电脑系统",
+      "tags": ["windows系统", "破解版"],
+      "date": "2026-12-09"
+    },
+    {
+      "id": "073",
+      "title": "班迪录屏 Bandicam",
+      "intro": "软件简介：\n访问码：9djz\nBandicam（班迪录屏）是一款可录制游戏、屏幕、摄像头、网络视频、在线课程等内容的高清电脑录屏软件。",
+      "thumb": "thumbs/bandicam.webp",
+      "image": "images/bandicam.webp",
+      "link": "https://cloud.189.cn/t/ZZJnMnyAVV3a",
+      "category": "电脑系统",
+      "tags": ["电脑录屏", "破解"],
+      "date": "2026-12-09"
+    },
+    {
+      "id": "074",
+      "title": "Free Download Manager 下载软件",
+      "intro": "软件简介：\nFDM(Free Download Manager)是一款功能强大的下载管理器，支持Windows、macOS、Android和Linux系统。它能加速下载速度高达10倍，处理多种视频格式，并支持从浏览器直接拖放网址下载。Free Download Manager允许用户灵活调整流量使用，组织和管理下载任务，甚至能控制torrent文件的下载优先级，支持大文件的高效下载和损坏下载的恢复。",
+      "thumb": "thumbs/fdm.webp",
+      "image": "images/fdm.webp",
+      "link": "https://www.freedownloadmanager.org/",
+      "category": "电脑系统",
+      "tags": ["下载软件", "开源免费"],
+      "date": "2026-12-09"
+    },
+    {
+      "id": "075",
+      "title": "GEEK UNINSTALLER 卸载软件",
+      "intro": "软件简介：\n彻底清除\n进行深度快速扫描，清除所有残留文件。保持电脑清洁！简洁的用户界面\n外观精美，功能也出乎意料地强大。支持 40 多种语言！\n快速智能\n即时启动。输入搜索词即可立即找到应用。快速扫描剩余食物。\n强制移除\n对顽固的或损坏的程序使用强制删除。\n卸载 Microsoft Store 应用\n在 Windows 8/8.1/10/11 上卸载 Microsoft Store 应用。\n便携版\n单个小型EXE文件可在任何32位、64位和ARM64 Windows系统上运行。",
+      "thumb": "thumbs/geek.webp",
+      "image": "images/geek.webp",
+      "link": "https://geekuninstaller.com/",
+      "category": "电脑系统",
+      "tags": ["卸载软件", "开源免费"],
+      "date": "2026-12-09"
+    },
+    {
+      "id": "076",
+      "title": "数据恢复 4DDiG Data Recovery",
+      "intro": "软件简介：\n访问码：trq7\n任何位置，任何装置，免费恢复资料使用4DDiG 最佳免费版资料救援软体，从所有储存媒介中恢复删除的资料。我们支援几乎所有文件类型的资料恢复，包括文件、影片、图像等。",
+      "thumb": "thumbs/shujuhuifu.webp",
+      "image": "images/shujuhuifu.webp",
+      "link": "https://cloud.189.cn/t/nUfAfmm6vyIr",
+      "category": "电脑系统",
+      "tags": ["数据恢复", "破解版"],
+      "date": "2026-12-09"
     }
   ]
 }
