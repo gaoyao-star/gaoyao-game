@@ -120,11 +120,27 @@ function openModal(it) {
   $("m-intro").textContent = it.intro || "暂无简介";
   
   const img = $("m-thumb");
-  const fullImageSrc = it.image || it.thumb; 
-  if (fullImageSrc) { img.src = fullImageSrc; img.hidden = false; } 
+  const mainImgSrc = it.image || it.thumb; 
+  if (mainImgSrc) { img.src = mainImgSrc; img.hidden = false; } 
   else { img.hidden = true; }
   
   $("m-tags").innerHTML = (it.tags || []).map((t) => `<span class="tag">${escapeHtml(t)}</span>`).join("");
+  
+  // 👇 处理多图展示：一次性全部渲染出来
+  const galleryContainer = $("m-gallery");
+  galleryContainer.innerHTML = "";
+  
+  if (it.gallery && Array.isArray(it.gallery) && it.gallery.length > 0) {
+    it.gallery.forEach((src) => {
+      const imgNode = document.createElement("img");
+      imgNode.src = src;
+      imgNode.loading = "lazy"; // 懒加载，避免一次性加载太多卡顿
+      galleryContainer.appendChild(imgNode);
+    });
+    galleryContainer.style.display = "flex";
+  } else {
+    galleryContainer.style.display = "none";
+  }
     
   const link = $("m-link");
   if (it.link) { link.href = it.link; link.hidden = false; } 
