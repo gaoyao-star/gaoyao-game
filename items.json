@@ -773,7 +773,11 @@
       "title": "KMS",
       "intro": "内容简介：支持在线自动激活windos & office全家桶，直接访问： https://kms.cx/ \n或着下载本地激活版\nHEU KMS Activator（简称 HEU）由国内开发者“知彼而知己”长期维护，是目前市面上兼容性最强、功能最全的激活工具之一。\n核心亮点\n真正的离线激活：无需联网，无需连接外部 KMS 服务器，断网环境下也能完成激活。\n全版本通吃：从古老的 Windows XP/Vista 到最新的 Win11 24H2，从 Server 2008 到 Server 2025，全覆盖。\nOffice 全家桶支持：完美支持 Office 2010 至 2024 及 Microsoft 365 订阅版。纯净无广：承诺零捆绑、零广告、零后门，源码开放可查，界面清爽。\n技术原理速览\n它不仅仅是简单的 KMS 模拟，更集成了TSForge技术。通过伪造微软 SPP 平台的确认 ID（CID），在本地模拟官方验证过程，从而实现不依赖网络的“永久激活”。这意味着即使系统重装或更新，只要保留关键文件，激活状态依然有效。",
       "thumb": "thumbs/kms.webp",
-      "image": "images/kms.webp",
+      "image": "images/",
+    "gallery": [
+    "images/kms.webp",
+    "images/kms1.webp"
+               ],
       "link": "https://github.com/zbezj/HEU_KMS_Activator/releases",
       "category": "办公软件",
       "tags": ["office", "破解"],
