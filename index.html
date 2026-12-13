@@ -19,11 +19,13 @@
 
   <nav class="navbar">
     <div class="nav-container">
+      <!-- 👇 更新了菜单栏的内容和 data-cat 属性 -->
       <div class="nav-links">
         <a href="#" class="nav-item active" data-cat="全部">首页</a>
         <a href="#" class="nav-item" data-cat="游戏">游戏</a>
-        <a href="#" class="nav-item" data-cat="图片">图片</a>
-        <a href="#" class="nav-item" data-cat="文档">文档</a>
+        <a href="#" class="nav-item" data-cat="办公软件">办公软件</a>
+        <a href="#" class="nav-item" data-cat="电脑系统">电脑系统</a>
+        <a href="#" class="nav-item" data-cat="图像软件">图像软件</a>
         <a href="#" class="nav-item" id="about-btn">关于我们</a>
       </div>
       <div class="nav-search">
@@ -81,74 +83,36 @@
       </div>
     </div>
 
-    <!-- 👇 升级版：底部友情链接 -->
     <div class="panel friend-links-panel">
       <div class="panel-header">
         <span class="panel-title">▌ 友情链接 / 常用资源站</span>
       </div>
       <div class="panel-body">
         <div class="friend-grid">
-          
           <a href="https://fitgirl-repacks.site/" target="_blank" rel="noopener noreferrer" class="friend-card">
-            <div class="friend-icon">
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
-            </div>
-            <div class="friend-info">
-              <h4>FitGirl Repacks</h4>
-              <p>极高压缩率的高质量游戏重打包</p>
-            </div>
+            <div class="friend-icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div>
+            <div class="friend-info"><h4>FitGirl Repacks</h4><p>极高压缩率的高质量游戏重打包</p></div>
           </a>
-
           <a href="https://byxatab.com/" target="_blank" rel="noopener noreferrer" class="friend-card">
-            <div class="friend-icon">
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 6h-4V4c0-1.1-.9-2-2-2h-4c-1.1 0-2 .9-2 2v2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-8-2h4v2h-4V4zM4 20V8h16v12H4z"/></svg>
-            </div>
-            <div class="friend-info">
-              <h4>Xatab Repacks</h4>
-              <p>老牌俄罗斯游戏资源重打包</p>
-            </div>
+            <div class="friend-icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 6h-4V4c0-1.1-.9-2-2-2h-4c-1.1 0-2 .9-2 2v2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-8-2h4v2h-4V4zM4 20V8h16v12H4z"/></svg></div>
+            <div class="friend-info"><h4>Xatab Repacks</h4><p>老牌俄罗斯游戏资源重打包</p></div>
           </a>
-
           <a href="https://dodi-repacks.site/" target="_blank" rel="noopener noreferrer" class="friend-card">
-            <div class="friend-icon">
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z"/></svg>
-            </div>
-            <div class="friend-info">
-              <h4>DODI Repacks</h4>
-              <p>高速下载且安装方便的游戏资源</p>
-            </div>
+            <div class="friend-icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z"/></svg></div>
+            <div class="friend-info"><h4>DODI Repacks</h4><p>高速下载且安装方便的游戏资源</p></div>
           </a>
-
           <a href="https://www.skidrowreloaded.com/" target="_blank" rel="noopener noreferrer" class="friend-card">
-            <div class="friend-icon">
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 3H3c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H3V5h18v14zM7 10h2v2H7v-2zm0 4h2v2H7v-2zm4-4h2v2h-2v-2zm0 4h2v2h-2v-2zm4-4h2v2h-2v-2zm0 4h2v2h-2v-2z"/></svg>
-            </div>
-            <div class="friend-info">
-              <h4>Skidrow Reloaded</h4>
-              <p>著名破解组 Skidrow 资源站</p>
-            </div>
+            <div class="friend-icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 3H3c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H3V5h18v14zM7 10h2v2H7v-2zm0 4h2v2H7v-2zm4-4h2v2h-2v-2zm0 4h2v2h-2v-2zm4-4h2v2h-2v-2zm0 4h2v2h-2v-2z"/></svg></div>
+            <div class="friend-info"><h4>Skidrow Reloaded</h4><p>著名破解组 Skidrow 资源站</p></div>
           </a>
-
           <a href="https://igg-games.com/" target="_blank" rel="noopener noreferrer" class="friend-card">
-            <div class="friend-icon">
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z"/></svg>
-            </div>
-            <div class="friend-info">
-              <h4>IGG Games</h4>
-              <p>资源更新极快的综合游戏站</p>
-            </div>
+            <div class="friend-icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z"/></svg></div>
+            <div class="friend-info"><h4>IGG Games</h4><p>资源更新极快的综合游戏站</p></div>
           </a>
-
           <a href="https://steamrip.com/" target="_blank" rel="noopener noreferrer" class="friend-card">
-            <div class="friend-icon">
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zM8 11h8v2H8z"/></svg>
-            </div>
-            <div class="friend-info">
-              <h4>SteamRIP</h4>
-              <p>直接提供 Steam 预载版游戏</p>
-            </div>
+            <div class="friend-icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zM8 11h8v2H8z"/></svg></div>
+            <div class="friend-info"><h4>SteamRIP</h4><p>直接提供 Steam 预载版游戏</p></div>
           </a>
-
         </div>
       </div>
     </div>
@@ -160,9 +124,7 @@
       <button id="modal-close" class="modal-close" aria-label="关闭">
         <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><path d="M6 18L18 6M6 6l12 12"></path></svg>
       </button>
-      <div class="modal-hero">
-        <img id="m-thumb" class="modal-thumb" alt="" />
-      </div>
+      <div class="modal-hero"><img id="m-thumb" class="modal-thumb" alt="" /></div>
       <div class="modal-body">
         <h2 id="m-title" class="modal-title"></h2>
         <div id="m-tags" class="tags"></div>
