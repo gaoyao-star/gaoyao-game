@@ -180,28 +180,93 @@ html, body {
 .page-btn:disabled { opacity: 0.3; cursor: not-allowed; }
 .page-info { color: #a37b7b; font-size: 13px; }
 
-/* 👇 新增：友情链接样式 */
-.friend-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
+/* ========================================= */
+/* 👇 全新生动版：友情链接 */
+/* ========================================= */
+.friend-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
 }
-.friend-links a {
-  display: inline-block;
-  padding: 8px 16px;
+
+.friend-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
   background: rgba(0, 0, 0, 0.2);
   border: 1px solid rgba(255, 255, 255, 0.05);
-  border-radius: 4px;
-  color: #d1a5a6;
+  border-radius: 8px;
+  padding: 16px;
   text-decoration: none;
-  font-size: 13px;
-  transition: all 0.2s;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
 }
-.friend-links a:hover {
-  background: #611a1e;
+
+/* 悬停时的微光扫过 */
+.friend-card::before {
+  content: "";
+  position: absolute;
+  top: 0; left: -100%;
+  width: 50%; height: 100%;
+  background: linear-gradient(to right, transparent, rgba(255,255,255,0.05), transparent);
+  transform: skewX(-25deg);
+  transition: all 0.6s ease;
+}
+
+.friend-card:hover {
+  background: rgba(97, 26, 30, 0.6);
+  border-color: rgba(201, 160, 80, 0.3);
+  transform: translateY(-4px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4), inset 0 0 10px rgba(201, 160, 80, 0.1);
+}
+
+.friend-card:hover::before {
+  left: 150%;
+}
+
+.friend-icon {
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 8px;
+  color: #a37b7b;
+  transition: all 0.3s ease;
+  flex-shrink: 0;
+}
+
+.friend-icon svg {
+  width: 22px; height: 22px;
+}
+
+.friend-card:hover .friend-icon {
+  background: #c9a050;
+  color: #2a0a0c;
+  transform: scale(1.1) rotate(5deg);
+  box-shadow: 0 0 15px rgba(201, 160, 80, 0.4);
+}
+
+.friend-info h4 {
+  margin: 0 0 4px 0;
+  font-size: 15px;
+  color: #e0e0e0;
+  transition: color 0.2s;
+}
+
+.friend-card:hover .friend-info h4 {
   color: #fff;
-  border-color: #c9a050; /* 悬停时金色边框 */
-  transform: translateY(-2px);
+}
+
+.friend-info p {
+  margin: 0;
+  font-size: 12px;
+  color: #888;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 /* 弹窗样式 */
@@ -230,16 +295,4 @@ html, body {
 @media (max-width: 600px) {
   .item-grid { grid-template-columns: 1fr; }
   .nav-container { flex-direction: column; height: auto; padding: 10px 0; gap: 10px; }
-  .nav-links { flex-wrap: wrap; justify-content: center; border: none; }
-  .nav-item { border: none; padding: 5px 10px; }
-  .site-header h1 { font-size: 24px; }
-  .site-subtitle { font-size: 12px; }
-  .card-thumb { width: 120px; height: 85px; } 
-  .card { padding: 12px; gap: 12px; }
-  .card-body h3 { font-size: 15px; }
-  .card-body p { font-size: 12px; -webkit-line-clamp: 2; }
-  .modal-card { border-radius: 12px; margin: 10px; }
-  .modal-body { padding: 16px 20px 20px 20px; }
-  .modal-title { font-size: 20px; }
-  .friend-links { justify-content: center; }
-}
+  .nav-links { flex-wrap: wrap; justify-content: center
