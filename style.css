@@ -248,4 +248,26 @@ html, body {
 .modal-desc { margin: 0 0 24px 0; color: #d1b5b6; line-height: 1.8; font-size: 14px; white-space: pre-wrap; letter-spacing: 0.5px; }
 .modal-actions { margin-top: 10px; }
 .btn { display: flex; align-items: center; justify-content: center; width: 100%; padding: 15px 0; background: linear-gradient(135deg, #ff7e5f 0%, #feb47b 100%); color: #fff; font-size: 16px; font-weight: bold; text-decoration: none; border-radius: 8px; border: none; box-shadow: 0 4px 15px rgba(255, 126, 95, 0.3); transition: all 0.25s ease; }
-.btn:hover { transform: translateY(-2px); box-shadow
+.btn:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(255, 126, 95, 0.5); background: linear-gradient(135deg, #ff8a6d 0%, #ffc092 100%); }
+.btn:active { transform: translateY(1px); }
+
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes slideUp { from { transform: translateY(30px); } to { transform: translateY(0); opacity: 1; } }
+
+@media (max-width: 600px) {
+  .item-grid { grid-template-columns: 1fr; }
+  .nav-container { flex-direction: column; height: auto; padding: 10px 0; gap: 10px; }
+  .nav-links { flex-wrap: wrap; justify-content: center; gap: 2px; }
+  .nav-item { padding: 6px 10px; font-size: 13px; }
+  .nav-item::after { bottom: 0; }
+  .site-header h1 { font-size: 24px; }
+  .site-subtitle { font-size: 12px; }
+  .card-thumb { width: 120px; height: 85px; } 
+  .card { padding: 12px; gap: 12px; }
+  .card-body h3 { font-size: 15px; }
+  .card-body p { font-size: 12px; -webkit-line-clamp: 2; }
+  .modal-card { border-radius: 12px; margin: 10px; }
+  .modal-body { padding: 16px 20px 20px 20px; }
+  .modal-title { font-size: 20px; }
+  .friend-grid { grid-template-columns: 1fr; }
+}
