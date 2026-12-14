@@ -78,8 +78,8 @@ async function init() {
     }
   });
 
-  initCrawler();
   initSnow();
+  initMatrixRain(); // 👈 启动黑客帝国数字雨
 
   render();
 }
@@ -185,61 +185,18 @@ function escapeHtml(s = "") {
 }
 function escapeAttr(s = "") { return escapeHtml(s); }
 
-function initCrawler() {
-  const zone = $("crawler-zone");
-  const butterfly = $("crawler");
-  if (!zone || !butterfly) return;
-
-  let time = Math.random() * 100; 
-  let posX = 0;
-  let direction = 1; 
-  const speed = 0.6; 
-  const amplitude = 8; 
-
-  butterfly.classList.add("facing-right");
-
-  function move() {
-    time += 0.03; 
-    const maxX = zone.clientWidth - butterfly.clientWidth;
-    
-    if (posX >= maxX) {
-      direction = -1;
-      butterfly.classList.remove("facing-right");
-      butterfly.classList.add("facing-left");
-    } else if (posX <= 0) {
-      direction = 1;
-      butterfly.classList.remove("facing-left");
-      butterfly.classList.add("facing-right");
-    }
-
-    posX += speed * direction;
-    if (posX < 0) posX = 0;
-    if (posX > maxX) posX = maxX;
-
-    const posY = Math.sin(time) * amplitude;
-
-    butterfly.style.left = `${posX}px`;
-    butterfly.style.bottom = `${5 + posY}px`; 
-
-    requestAnimationFrame(move);
-  }
-  requestAnimationFrame(move);
-}
-
 // ==========================================
-// ❄️ 全新冰晶雪花：散落悬浮 + 旋转飘落
+// ❄️ 顶部雪花
 // ==========================================
 function initSnow() {
   const snowLayer = $("snow-layer");
   if (!snowLayer) return;
 
-  // 1. 生成 18 个散落在四周的悬浮冰晶（参考截图效果）
   const floatingCount = 18;
   for (let i = 0; i < floatingCount; i++) {
     const flake = document.createElement("div");
     flake.className = "snowflake floating";
-    
-    const size = Math.random() * 14 + 12; // 12px ~ 26px 清晰可见的晶体
+    const size = Math.random() * 14 + 12;
     flake.style.width = `${size}px`;
     flake.style.height = `${size}px`;
     flake.style.left = `${Math.random() * 95}%`;
@@ -247,29 +204,103 @@ function initSnow() {
     flake.style.opacity = Math.random() * 0.4 + 0.45;
     flake.style.animationDuration = `${Math.random() * 2 + 3}s, ${Math.random() * 8 + 10}s`;
     flake.style.animationDelay = `-${Math.random() * 3}s, -${Math.random() * 10}s`;
-    
     snowLayer.appendChild(flake);
   }
 
-  // 2. 生成 28 个飘落旋转的冰晶雪花
   const fallingCount = 28;
   for (let i = 0; i < fallingCount; i++) {
     const flake = document.createElement("div");
     flake.className = "snowflake";
-    
-    const size = Math.random() * 14 + 11; // 11px ~ 25px
+    const size = Math.random() * 14 + 11;
     flake.style.width = `${size}px`;
     flake.style.height = `${size}px`;
     flake.style.left = `${Math.random() * 100}%`;
     flake.style.opacity = Math.random() * 0.4 + 0.5;
-    
-    const fallDuration = Math.random() * 5 + 5; // 5s ~ 10s 慢慢飘落
+    const fallDuration = Math.random() * 5 + 5;
     const spinDuration = Math.random() * 6 + 6;
     flake.style.animationDuration = `${fallDuration}s, ${spinDuration}s`;
     flake.style.animationDelay = `-${Math.random() * 6}s, -${Math.random() * 6}s`;
-    
     snowLayer.appendChild(flake);
   }
+}
+
+// ==========================================
+// 🟢 黑客帝国数字雨背景 (Canvas)
+// ==========================================
+function initMatrixRain() {
+  const canvas = $("matrix-bg");
+  if (!canvas) return;
+  const ctx = canvas.getContext("2d");
+
+  // 字符集：日文片假名 + 数字 + 英文 + 符号（还原截图效果）
+  const chars = "アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ$+-*/=%\"'#&_(),.;:?!\\|{}<>[]^~";
+  const fontSize = 18;
+  let columns = 0;
+  let drops = [];
+
+  function resize() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    columns = Math.floor(canvas.width / fontSize);
+    drops = [];
+    for (let i = 0; i < columns; i++) {
+      // 随机初始位置，让刚开始就有满屏雨滴而不是全从顶上开始
+      drops[i] = Math.floor(Math.random() * (canvas.height / fontSize));
+    }
+  }
+
+  resize();
+  window.addEventListener("resize", resize);
+
+  // 控制下落速度
+  let lastTime = 0;
+  const interval = 45; // 毫秒/帧，数值越小越快
+
+  function draw(timestamp) {
+    if (timestamp - lastTime >= interval) {
+      lastTime = timestamp;
+
+      // 半透明黑底覆盖，形成拖尾渐隐
+      ctx.fillStyle = "rgba(1, 5, 2, 0.14)";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      ctx.font = `bold ${fontSize}px monospace`;
+
+      for (let i = 0; i < drops.length; i++) {
+        const text = chars[Math.floor(Math.random() * chars.length)];
+        const x = i * fontSize;
+        const y = drops[i] * fontSize;
+
+        // 随机高亮：部分字符泛白绿荧光，部分深绿，模拟截图里的明暗层次
+        const rand = Math.random();
+        if (rand > 0.94) {
+          ctx.fillStyle = "#e8ffef"; // 高亮白绿
+          ctx.shadowColor = "#00ff66";
+          ctx.shadowBlur = 8;
+        } else if (rand > 0.6) {
+          ctx.fillStyle = "#33ff77"; // 亮翠绿
+          ctx.shadowColor = "#00cc44";
+          ctx.shadowBlur = 4;
+        } else {
+          ctx.fillStyle = "#0f8a38"; // 暗绿底色
+          ctx.shadowBlur = 0;
+        }
+
+        ctx.fillText(text, x, y);
+
+        // 到底部后按概率重置回顶部
+        if (y > canvas.height && Math.random() > 0.975) {
+          drops[i] = 0;
+        }
+        drops[i]++;
+      }
+      ctx.shadowBlur = 0;
+    }
+
+    requestAnimationFrame(draw);
+  }
+
+  requestAnimationFrame(draw);
 }
 
 if ("serviceWorker" in navigator) {
