@@ -3,13 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta name="theme-color" content="#1a1a1a" />
+  <meta name="theme-color" content="#020a04" />
   <title>高尧的资源网站</title>
   <link rel="manifest" href="manifest.json" />
   <link rel="apple-touch-icon" href="icons/icon-192.png" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+
+  <!-- 👇 新增：黑客帝国数字雨背景画布 -->
+  <canvas id="matrix-bg"></canvas>
   
   <header class="site-header">
     <div id="snow-layer" class="snow-layer"></div>
@@ -33,34 +36,7 @@
     </div>
   </nav>
 
-  <div class="crawler-zone" id="crawler-zone">
-    <div class="butterfly-wrapper" id="crawler">
-      <div class="butterfly-inner">
-        <svg class="butterfly-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="wingGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#7cf0ff" />
-              <stop offset="100%" stop-color="#a855f7" />
-            </linearGradient>
-            <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
-              <feGaussianBlur stdDeviation="3" result="blur" />
-              <feComposite in="SourceGraphic" in2="blur" operator="over" />
-            </filter>
-          </defs>
-          <g id="left-wing-group">
-            <path d="M 50 50 C 20 10, 5 30, 45 50 Z" fill="url(#wingGradient)" filter="url(#glow)"/>
-            <path d="M 50 50 C 25 60, 15 85, 45 55 Z" fill="url(#wingGradient)" filter="url(#glow)"/>
-          </g>
-          <g id="right-wing-group">
-            <path d="M 50 50 C 80 10, 95 30, 55 50 Z" fill="url(#wingGradient)" filter="url(#glow)"/>
-            <path d="M 50 50 C 75 60, 85 85, 55 55 Z" fill="url(#wingGradient)" filter="url(#glow)"/>
-          </g>
-          <ellipse cx="50" cy="50" rx="2.5" ry="15" fill="#ffd700" filter="url(#glow)"/>
-        </svg>
-        <div class="stardust"></div>
-      </div>
-    </div>
-  </div>
+  <!-- 蝴蝶区域已彻底删除 -->
 
   <main class="main-container">
     <div class="panel">
@@ -161,7 +137,7 @@
     </div>
   </div>
 
-  <!-- 👇 新增：漂亮的关于我们弹窗 -->
+  <!-- 关于我们弹窗 -->
   <div id="about-modal" class="about-modal" hidden>
     <div class="about-backdrop" id="about-backdrop"></div>
     <div class="about-card">
