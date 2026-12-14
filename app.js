@@ -78,10 +78,39 @@ async function init() {
     }
   });
 
+  initTitleDecode();
   initSnow();
-  initMatrixRain(); // 👈 启动黑客帝国数字雨
+  initMatrixRain();
 
   render();
+}
+
+// ==========================================
+// ⚡ 新增：表头标题开机乱码解码特效
+// ==========================================
+function initTitleDecode() {
+  const titleEl = $("site-main-title");
+  if (!titleEl) return;
+  const finalText = "高尧的资源网站";
+  const glyphs = "アイウエオカキクケコ01高尧资源网站XYZ#@$%";
+  let iteration = 0;
+
+  const interval = setInterval(() => {
+    titleEl.textContent = finalText
+      .split("")
+      .map((char, index) => {
+        if (index < iteration) return finalText[index];
+        return glyphs[Math.floor(Math.random() * glyphs.length)];
+      })
+      .join("");
+
+    if (iteration >= finalText.length) {
+      clearInterval(interval);
+      titleEl.textContent = finalText;
+      titleEl.setAttribute("data-text", finalText);
+    }
+    iteration += 1 / 2; // 解码速度
+  }, 45);
 }
 
 function closeAboutModal() {
@@ -185,9 +214,7 @@ function escapeHtml(s = "") {
 }
 function escapeAttr(s = "") { return escapeHtml(s); }
 
-// ==========================================
 // ❄️ 顶部雪花
-// ==========================================
 function initSnow() {
   const snowLayer = $("snow-layer");
   if (!snowLayer) return;
@@ -224,15 +251,12 @@ function initSnow() {
   }
 }
 
-// ==========================================
-// 🟢 黑客帝国数字雨背景 (Canvas)
-// ==========================================
+// 🟢 黑客帝国数字雨背景
 function initMatrixRain() {
   const canvas = $("matrix-bg");
   if (!canvas) return;
   const ctx = canvas.getContext("2d");
 
-  // 字符集：日文片假名 + 数字 + 英文 + 符号（还原截图效果）
   const chars = "アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ$+-*/=%\"'#&_(),.;:?!\\|{}<>[]^~";
   const fontSize = 18;
   let columns = 0;
@@ -244,7 +268,6 @@ function initMatrixRain() {
     columns = Math.floor(canvas.width / fontSize);
     drops = [];
     for (let i = 0; i < columns; i++) {
-      // 随机初始位置，让刚开始就有满屏雨滴而不是全从顶上开始
       drops[i] = Math.floor(Math.random() * (canvas.height / fontSize));
     }
   }
@@ -252,18 +275,15 @@ function initMatrixRain() {
   resize();
   window.addEventListener("resize", resize);
 
-  // 控制下落速度
   let lastTime = 0;
-  const interval = 45; // 毫秒/帧，数值越小越快
+  const interval = 45;
 
   function draw(timestamp) {
     if (timestamp - lastTime >= interval) {
       lastTime = timestamp;
 
-      // 半透明黑底覆盖，形成拖尾渐隐
       ctx.fillStyle = "rgba(1, 5, 2, 0.14)";
       ctx.fillRect(0, 0, canvas.width, canvas.height);
-
       ctx.font = `bold ${fontSize}px monospace`;
 
       for (let i = 0; i < drops.length; i++) {
@@ -271,24 +291,22 @@ function initMatrixRain() {
         const x = i * fontSize;
         const y = drops[i] * fontSize;
 
-        // 随机高亮：部分字符泛白绿荧光，部分深绿，模拟截图里的明暗层次
         const rand = Math.random();
         if (rand > 0.94) {
-          ctx.fillStyle = "#e8ffef"; // 高亮白绿
+          ctx.fillStyle = "#e8ffef";
           ctx.shadowColor = "#00ff66";
           ctx.shadowBlur = 8;
         } else if (rand > 0.6) {
-          ctx.fillStyle = "#33ff77"; // 亮翠绿
+          ctx.fillStyle = "#33ff77";
           ctx.shadowColor = "#00cc44";
           ctx.shadowBlur = 4;
         } else {
-          ctx.fillStyle = "#0f8a38"; // 暗绿底色
+          ctx.fillStyle = "#0f8a38";
           ctx.shadowBlur = 0;
         }
 
         ctx.fillText(text, x, y);
 
-        // 到底部后按概率重置回顶部
         if (y > canvas.height && Math.random() > 0.975) {
           drops[i] = 0;
         }
