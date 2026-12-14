@@ -33,7 +33,6 @@ async function init() {
     });
   });
 
-  // 👇 绑定关于我们弹窗事件
   $("about-btn").addEventListener("click", (e) => {
     e.preventDefault();
     $("about-modal").hidden = false;
@@ -227,23 +226,48 @@ function initCrawler() {
   requestAnimationFrame(move);
 }
 
+// ==========================================
+// ❄️ 全新冰晶雪花：散落悬浮 + 旋转飘落
+// ==========================================
 function initSnow() {
   const snowLayer = $("snow-layer");
   if (!snowLayer) return;
 
-  const count = 50; 
-  for (let i = 0; i < count; i++) {
+  // 1. 生成 18 个散落在四周的悬浮冰晶（参考截图效果）
+  const floatingCount = 18;
+  for (let i = 0; i < floatingCount; i++) {
+    const flake = document.createElement("div");
+    flake.className = "snowflake floating";
+    
+    const size = Math.random() * 14 + 12; // 12px ~ 26px 清晰可见的晶体
+    flake.style.width = `${size}px`;
+    flake.style.height = `${size}px`;
+    flake.style.left = `${Math.random() * 95}%`;
+    flake.style.top = `${Math.random() * 75 + 5}%`;
+    flake.style.opacity = Math.random() * 0.4 + 0.45;
+    flake.style.animationDuration = `${Math.random() * 2 + 3}s, ${Math.random() * 8 + 10}s`;
+    flake.style.animationDelay = `-${Math.random() * 3}s, -${Math.random() * 10}s`;
+    
+    snowLayer.appendChild(flake);
+  }
+
+  // 2. 生成 28 个飘落旋转的冰晶雪花
+  const fallingCount = 28;
+  for (let i = 0; i < fallingCount; i++) {
     const flake = document.createElement("div");
     flake.className = "snowflake";
-    const size = Math.random() * 6 + 3; 
+    
+    const size = Math.random() * 14 + 11; // 11px ~ 25px
     flake.style.width = `${size}px`;
     flake.style.height = `${size}px`;
     flake.style.left = `${Math.random() * 100}%`;
-    flake.style.opacity = Math.random() * 0.5 + 0.4; 
-    const duration = Math.random() * 4 + 3;
-    flake.style.animationDuration = `${duration}s`;
-    const delay = Math.random() * 5;
-    flake.style.animationDelay = `-${delay}s`;
+    flake.style.opacity = Math.random() * 0.4 + 0.5;
+    
+    const fallDuration = Math.random() * 5 + 5; // 5s ~ 10s 慢慢飘落
+    const spinDuration = Math.random() * 6 + 6;
+    flake.style.animationDuration = `${fallDuration}s, ${spinDuration}s`;
+    flake.style.animationDelay = `-${Math.random() * 6}s, -${Math.random() * 6}s`;
+    
     snowLayer.appendChild(flake);
   }
 }
