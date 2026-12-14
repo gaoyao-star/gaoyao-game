@@ -33,9 +33,27 @@ async function init() {
     });
   });
 
+  // 👇 绑定关于我们弹窗事件
   $("about-btn").addEventListener("click", (e) => {
     e.preventDefault();
-    alert("高尧的资源网站\n\n这里是关于我们的说明介绍...\n\n可以随便修改这段文字。");
+    $("about-modal").hidden = false;
+    document.body.style.overflow = "hidden";
+  });
+
+  $("about-close").addEventListener("click", closeAboutModal);
+  $("about-backdrop").addEventListener("click", closeAboutModal);
+  
+  $("copy-email-btn").addEventListener("click", () => {
+    const email = "shannxi@yeah.net";
+    navigator.clipboard.writeText(email).then(() => {
+      const btn = $("copy-email-btn");
+      btn.textContent = "✅ 邮箱已复制！";
+      btn.classList.add("copied");
+      setTimeout(() => {
+        btn.textContent = "一键复制邮箱";
+        btn.classList.remove("copied");
+      }, 2000);
+    });
   });
 
   $("search").addEventListener("input", (e) => {
@@ -53,14 +71,23 @@ async function init() {
 
   $("modal-close").addEventListener("click", closeModal);
   $("modal-backdrop").addEventListener("click", closeModal); 
+  
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") closeModal(); 
+    if (e.key === "Escape") {
+      closeModal();
+      closeAboutModal();
+    }
   });
 
   initCrawler();
   initSnow();
 
   render();
+}
+
+function closeAboutModal() {
+  $("about-modal").hidden = true;
+  document.body.style.overflow = "";
 }
 
 function filteredItems() {
@@ -126,7 +153,6 @@ function openModal(it) {
   
   $("m-tags").innerHTML = (it.tags || []).map((t) => `<span class="tag">${escapeHtml(t)}</span>`).join("");
   
-  // 👇 处理多图展示：一次性全部渲染出来
   const galleryContainer = $("m-gallery");
   galleryContainer.innerHTML = "";
   
@@ -134,7 +160,7 @@ function openModal(it) {
     it.gallery.forEach((src) => {
       const imgNode = document.createElement("img");
       imgNode.src = src;
-      imgNode.loading = "lazy"; // 懒加载，避免一次性加载太多卡顿
+      imgNode.loading = "lazy";
       galleryContainer.appendChild(imgNode);
     });
     galleryContainer.style.display = "flex";
