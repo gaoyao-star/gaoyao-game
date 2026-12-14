@@ -33,7 +33,7 @@ html, body {
 }
 
 /* ========================================= */
-/* 🔥 全面升级：赛博复古金属流光表头 */
+/* 🔥 赛博复古金属流光表头（去除红绿条） */
 /* ========================================= */
 .site-header {
   text-align: center;
@@ -118,7 +118,7 @@ html, body {
   background: linear-gradient(270deg, transparent, #c9a050);
 }
 
-/* 主标题：金属流光渐变 + 故障重影 */
+/* 👇 主标题：纯净金色金属流光渐变 */
 .glitch-title {
   position: relative;
   margin: 0;
@@ -127,57 +127,18 @@ html, body {
   font-weight: bold;
   font-style: italic;
   letter-spacing: 4px;
-  background: linear-gradient(180deg, #ffffff 0%, #f7e3a8 38%, #d4a94e 68%, #8f611c 100%);
+  background: linear-gradient(120deg, #fff6d6 0%, #e6c367 30%, #fff9e6 50%, #c99b3b 75%, #f5df9a 100%);
+  background-size: 200% auto;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   filter: drop-shadow(0 3px 4px rgba(0,0,0,0.95)) drop-shadow(0 0 14px rgba(201, 160, 80, 0.45));
-  animation: title-breathe 3s ease-in-out infinite alternate;
+  animation: title-shine 5s linear infinite;
   user-select: none;
 }
 
-@keyframes title-breathe {
-  0% { filter: drop-shadow(0 3px 4px rgba(0,0,0,0.95)) drop-shadow(0 0 10px rgba(201, 160, 80, 0.35)); }
-  100% { filter: drop-shadow(0 3px 4px rgba(0,0,0,0.95)) drop-shadow(0 0 22px rgba(230, 195, 103, 0.75)); }
-}
-
-/* 伪元素实现赛博故障色差重影 */
-.glitch-title::before,
-.glitch-title::after {
-  content: attr(data-text);
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  pointer-events: none;
-  opacity: 0;
-}
-
-.glitch-title::before {
-  background: #00ffaa;
-  clip-path: inset(20% 0 40% 0);
-  animation: glitch-anim-1 5s infinite linear alternate-reverse;
-}
-.glitch-title::after {
-  background: #ff3b6b;
-  clip-path: inset(60% 0 10% 0);
-  animation: glitch-anim-2 5s infinite linear alternate-reverse;
-}
-
-@keyframes glitch-anim-1 {
-  0%, 88%, 100% { opacity: 0; transform: translate(0); }
-  90% { opacity: 0.75; transform: translate(-3px, 1px); }
-  93% { opacity: 0.75; transform: translate(3px, -1px); }
-  96% { opacity: 0.6; transform: translate(-2px, 0); }
-}
-
-@keyframes glitch-anim-2 {
-  0%, 88%, 100% { opacity: 0; transform: translate(0); }
-  91% { opacity: 0.75; transform: translate(3px, -1px); }
-  94% { opacity: 0.75; transform: translate(-3px, 1px); }
-  97% { opacity: 0.6; transform: translate(2px, 1px); }
+@keyframes title-shine {
+  0% { background-position: 0% center; }
+  100% { background-position: 200% center; }
 }
 
 /* 副标题：终端命令行风格 */
