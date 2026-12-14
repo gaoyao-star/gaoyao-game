@@ -11,13 +11,28 @@
 </head>
 <body>
 
-  <!-- 👇 新增：黑客帝国数字雨背景画布 -->
+  <!-- 黑客帝国数字雨背景画布 -->
   <canvas id="matrix-bg"></canvas>
   
+  <!-- 👇 升级版：动态赛博金属表头 -->
   <header class="site-header">
     <div id="snow-layer" class="snow-layer"></div>
-    <h1>高尧的资源网站</h1>
-    <p class="site-subtitle">Gao Yao's game resources website</p>
+    
+    <div class="header-hud-top">
+      <span class="hud-dot"></span>
+      <span>SYSTEM ONLINE // 高尧资源库</span>
+    </div>
+
+    <div class="title-wrap">
+      <h1 id="site-main-title" class="glitch-title" data-text="高尧的资源网站">高尧的资源网站</h1>
+    </div>
+
+    <p class="site-subtitle">
+      <span class="sub-bracket">[</span>
+      <span id="subtitle-text">Gao Yao's game resources website</span>
+      <span class="cursor-blink">_</span>
+      <span class="sub-bracket">]</span>
+    </p>
   </header>
 
   <nav class="navbar">
@@ -35,8 +50,6 @@
       </div>
     </div>
   </nav>
-
-  <!-- 蝴蝶区域已彻底删除 -->
 
   <main class="main-container">
     <div class="panel">
@@ -115,7 +128,6 @@
     </div>
   </main>
 
-  <!-- 详情弹窗 -->
   <div id="modal" class="modal" hidden>
     <div class="modal-backdrop" id="modal-backdrop"></div>
     <div class="modal-card" role="dialog" aria-modal="true">
@@ -137,7 +149,6 @@
     </div>
   </div>
 
-  <!-- 关于我们弹窗 -->
   <div id="about-modal" class="about-modal" hidden>
     <div class="about-backdrop" id="about-backdrop"></div>
     <div class="about-card">
