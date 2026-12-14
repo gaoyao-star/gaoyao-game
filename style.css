@@ -21,7 +21,7 @@ html, body {
   overflow-x: hidden;
 }
 
-/* 👇 数字雨背景画布 */
+/* 数字雨背景画布 */
 #matrix-bg {
   position: fixed;
   inset: 0;
@@ -32,32 +32,185 @@ html, body {
   background: #010402;
 }
 
-/* 🔥 顶部大标题 */
+/* ========================================= */
+/* 🔥 全面升级：赛博复古金属流光表头 */
+/* ========================================= */
 .site-header {
-  text-align: center; padding: 35px 10px;
-  background-color: #120f0a;
+  text-align: center;
+  padding: 26px 10px 30px 10px;
+  background-color: #0d0b07;
   background-image: 
-    radial-gradient(ellipse at top, rgba(201, 160, 80, 0.18) 0%, transparent 70%),
-    repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.25) 2px, rgba(0,0,0,0.25) 3px),
-    linear-gradient(to bottom, rgba(35, 28, 18, 0.92) 0%, rgba(15, 11, 7, 0.95) 100%);
+    radial-gradient(ellipse at 50% 0%, rgba(201, 160, 80, 0.22) 0%, transparent 65%),
+    radial-gradient(ellipse at 50% 100%, rgba(0, 255, 102, 0.08) 0%, transparent 60%),
+    repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.28) 2px, rgba(0,0,0,0.28) 4px),
+    linear-gradient(to bottom, rgba(32, 25, 16, 0.92) 0%, rgba(12, 9, 6, 0.96) 100%);
   border-bottom: 2px solid #c9a050;
-  box-shadow: inset 0 2px 5px rgba(255, 215, 0, 0.1), inset 0 -20px 30px rgba(0, 0, 0, 0.8), 0 5px 25px rgba(0, 0, 0, 0.9);
-  position: relative; overflow: hidden;
+  box-shadow: 
+    inset 0 2px 6px rgba(255, 215, 0, 0.15), 
+    inset 0 -20px 35px rgba(0, 0, 0, 0.85), 
+    0 6px 30px rgba(0, 0, 0, 0.95);
+  position: relative;
+  overflow: hidden;
   z-index: 2;
 }
+
 .site-header::before {
   content: ""; position: absolute; left: 10%; right: 10%; height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(201, 160, 80, 0.5), transparent); top: 8px;
+  background: linear-gradient(90deg, transparent, rgba(201, 160, 80, 0.7), transparent); top: 8px;
 }
-.site-header h1, .site-subtitle { position: relative; z-index: 2; }
-.site-header h1 {
-  margin: 0; font-size: 38px; font-family: "Georgia", serif; font-style: italic;
-  color: #f5ebd0; text-shadow: 0 0 20px rgba(201, 160, 80, 0.6), 2px 2px 0px #000, 4px 4px 10px rgba(0,0,0,0.8);
-  letter-spacing: 3px;
+.site-header::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(0, 255, 102, 0.4), transparent);
 }
+
+/* 顶部小状态栏 */
+.header-hud-top {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  font-family: monospace;
+  letter-spacing: 2px;
+  color: #4ade80;
+  background: rgba(0, 0, 0, 0.45);
+  border: 1px solid rgba(74, 222, 128, 0.25);
+  padding: 2px 12px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+  position: relative;
+  z-index: 3;
+  text-shadow: 0 0 8px rgba(74, 222, 128, 0.5);
+}
+
+.hud-dot {
+  width: 6px;
+  height: 6px;
+  background: #22c55e;
+  border-radius: 50%;
+  box-shadow: 0 0 8px #22c55e;
+  animation: pulse-dot 1.5s infinite;
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.8); }
+}
+
+/* 标题容器与两侧科技装饰线 */
+.title-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  position: relative;
+  z-index: 3;
+}
+
+.title-wrap::before,
+.title-wrap::after {
+  content: "";
+  height: 2px;
+  width: clamp(30px, 8vw, 100px);
+  background: linear-gradient(90deg, transparent, #c9a050);
+  box-shadow: 0 0 8px rgba(201, 160, 80, 0.6);
+}
+.title-wrap::after {
+  background: linear-gradient(270deg, transparent, #c9a050);
+}
+
+/* 主标题：金属流光渐变 + 故障重影 */
+.glitch-title {
+  position: relative;
+  margin: 0;
+  font-size: 42px;
+  font-family: "Georgia", "STKaiti", "KaiTi", serif;
+  font-weight: bold;
+  font-style: italic;
+  letter-spacing: 4px;
+  background: linear-gradient(180deg, #ffffff 0%, #f7e3a8 38%, #d4a94e 68%, #8f611c 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 3px 4px rgba(0,0,0,0.95)) drop-shadow(0 0 14px rgba(201, 160, 80, 0.45));
+  animation: title-breathe 3s ease-in-out infinite alternate;
+  user-select: none;
+}
+
+@keyframes title-breathe {
+  0% { filter: drop-shadow(0 3px 4px rgba(0,0,0,0.95)) drop-shadow(0 0 10px rgba(201, 160, 80, 0.35)); }
+  100% { filter: drop-shadow(0 3px 4px rgba(0,0,0,0.95)) drop-shadow(0 0 22px rgba(230, 195, 103, 0.75)); }
+}
+
+/* 伪元素实现赛博故障色差重影 */
+.glitch-title::before,
+.glitch-title::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.glitch-title::before {
+  background: #00ffaa;
+  clip-path: inset(20% 0 40% 0);
+  animation: glitch-anim-1 5s infinite linear alternate-reverse;
+}
+.glitch-title::after {
+  background: #ff3b6b;
+  clip-path: inset(60% 0 10% 0);
+  animation: glitch-anim-2 5s infinite linear alternate-reverse;
+}
+
+@keyframes glitch-anim-1 {
+  0%, 88%, 100% { opacity: 0; transform: translate(0); }
+  90% { opacity: 0.75; transform: translate(-3px, 1px); }
+  93% { opacity: 0.75; transform: translate(3px, -1px); }
+  96% { opacity: 0.6; transform: translate(-2px, 0); }
+}
+
+@keyframes glitch-anim-2 {
+  0%, 88%, 100% { opacity: 0; transform: translate(0); }
+  91% { opacity: 0.75; transform: translate(3px, -1px); }
+  94% { opacity: 0.75; transform: translate(-3px, 1px); }
+  97% { opacity: 0.6; transform: translate(2px, 1px); }
+}
+
+/* 副标题：终端命令行风格 */
 .site-subtitle {
-  margin: 12px 0 0 0; font-family: "Georgia", serif; font-size: 15px; font-style: italic;
-  color: #c9a050; letter-spacing: 2px; text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8); opacity: 0.85;
+  margin: 12px 0 0 0;
+  font-family: "Consolas", "Georgia", monospace;
+  font-size: 14px;
+  font-style: italic;
+  color: #c9a050;
+  letter-spacing: 2px;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.9), 0 0 10px rgba(201, 160, 80, 0.3);
+  opacity: 0.9;
+  position: relative;
+  z-index: 3;
+}
+
+.sub-bracket {
+  color: #4ade80;
+  font-weight: bold;
+  opacity: 0.75;
+  margin: 0 4px;
+}
+
+.cursor-blink {
+  color: #4ade80;
+  font-weight: bold;
+  margin-left: 4px;
+  animation: blink-cursor 0.8s steps(1) infinite;
+}
+
+@keyframes blink-cursor {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
 }
 
 /* ❄️ 顶部六角冰晶雪花 */
@@ -128,7 +281,7 @@ html, body {
 /* 主体容器 */
 .main-container { max-width: 1000px; margin: 20px auto 30px auto; padding: 0 10px; position: relative; z-index: 1; }
 
-/* 面板：带一点毛玻璃，让背后数字雨若隐若现 */
+/* 面板 */
 .panel {
   background: var(--panel-bg);
   backdrop-filter: blur(8px);
@@ -236,13 +389,15 @@ html, body {
 .copy-btn.copied { background: #2e7d32; border-color: #2e7d32; color: #fff; }
 
 @media (max-width: 600px) {
+  .glitch-title { font-size: 26px; letter-spacing: 2px; }
+  .title-wrap { gap: 8px; }
+  .header-hud-top { font-size: 10px; padding: 2px 8px; }
+  .site-subtitle { font-size: 11px; letter-spacing: 1px; }
   .item-grid { grid-template-columns: 1fr; }
   .nav-container { flex-direction: column; height: auto; padding: 10px 0; gap: 10px; }
   .nav-links { flex-wrap: wrap; justify-content: center; gap: 2px; }
   .nav-item { padding: 6px 10px; font-size: 13px; }
   .nav-item::after { bottom: 0; }
-  .site-header h1 { font-size: 24px; }
-  .site-subtitle { font-size: 12px; }
   .card-thumb { width: 120px; height: 85px; } 
   .card { padding: 12px; gap: 12px; }
   .card-body h3 { font-size: 15px; }
