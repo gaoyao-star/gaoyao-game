@@ -61,13 +61,6 @@ async function init() {
     render();
   });
 
-  $("prev-btn").addEventListener("click", () => {
-    if (state.currentPage > 1) { state.currentPage--; render(); }
-  });
-  $("next-btn").addEventListener("click", () => {
-    if (state.currentPage < getTotalPages()) { state.currentPage++; render(); }
-  });
-
   $("modal-close").addEventListener("click", closeModal);
   $("modal-backdrop").addEventListener("click", closeModal); 
   
@@ -85,9 +78,6 @@ async function init() {
   render();
 }
 
-// ==========================================
-// ⚡ 新增：表头标题开机乱码解码特效
-// ==========================================
 function initTitleDecode() {
   const titleEl = $("site-main-title");
   if (!titleEl) return;
@@ -109,7 +99,7 @@ function initTitleDecode() {
       titleEl.textContent = finalText;
       titleEl.setAttribute("data-text", finalText);
     }
-    iteration += 1 / 2; // 解码速度
+    iteration += 1 / 2;
   }, 45);
 }
 
@@ -141,13 +131,12 @@ function render() {
   const totalPages = getTotalPages();
   
   if (state.currentPage > totalPages) state.currentPage = totalPages;
+  if (state.currentPage < 1) state.currentPage = 1;
+
   const startIdx = (state.currentPage - 1) * state.pageSize;
   const pageItems = allItems.slice(startIdx, startIdx + state.pageSize);
 
   $("count-text").textContent = `共 ${allItems.length} 项`;
-  $("page-info").textContent = `第 ${state.currentPage} 页 / 共 ${totalPages} 页`;
-  $("prev-btn").disabled = state.currentPage === 1;
-  $("next-btn").disabled = state.currentPage === totalPages;
   $("empty").hidden = allItems.length !== 0;
 
   grid.innerHTML = "";
@@ -167,7 +156,110 @@ function render() {
     grid.appendChild(card);
   });
 
+  renderPagination(totalPages);
   window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ==========================================
+// 📄 全新生动分页组件
+// ==========================================
+function renderPagination(totalPages) {
+  const container = $("pagination");
+  if (!container) return;
+  container.innerHTML = "";
+
+  const cur = state.currentPage;
+
+  function createBtn(text, onClick, className = "page-btn-new", disabled = false) {
+    const btn = document.createElement("button");
+    btn.className = className;
+    btn.textContent = text;
+    if (disabled) btn.disabled = true;
+    if (onClick) btn.addEventListener("click", onClick);
+    return btn;
+  }
+
+  function goTo(p) {
+    if (p >= 1 && p <= totalPages && p !== state.currentPage) {
+      state.currentPage = p;
+      render();
+    }
+  }
+
+  // 上一页箭头（如果不在第一页显示）
+  if (cur > 1) {
+    container.appendChild(createBtn("‹", () => goTo(cur - 1)));
+  }
+
+  // 计算要显示的页码数组
+  const pages = [];
+  if (totalPages <= 7) {
+    for (let i = 1; i <= totalPages; i++) pages.push(i);
+  } else {
+    if (cur <= 3) {
+      pages.push(1, 2, 3, 4, "...", totalPages);
+    } else if (cur >= totalPages - 2) {
+      pages.push(1, "...", totalPages - 3, totalPages - 2, totalPages - 1, totalPages);
+    } else {
+      pages.push(1, "...", cur - 1, cur, cur + 1, "...", totalPages);
+    }
+  }
+
+  pages.forEach((p) => {
+    if (p === "...") {
+      const span = document.createElement("span");
+      span.className = "page-ellipsis";
+      span.textContent = "...";
+      container.appendChild(span);
+    } else {
+      const btn = document.createElement("button");
+      btn.className = "page-num" + (p === cur ? " active" : "");
+      btn.textContent = p;
+      if (p !== cur) {
+        btn.addEventListener("click", () => goTo(p));
+      }
+      container.appendChild(btn);
+    }
+  });
+
+  // 下一页箭头 >
+  container.appendChild(createBtn("›", () => goTo(cur + 1), "page-btn-new", cur === totalPages));
+
+  // 跳转 >> 按钮
+  const jumpBtn = document.createElement("button");
+  jumpBtn.className = "page-jump";
+  jumpBtn.textContent = "跳转 >>";
+  jumpBtn.addEventListener("click", () => {
+    jumpBtn.style.display = "none";
+
+    const box = document.createElement("span");
+    box.className = "jump-box";
+    box.innerHTML = `
+      <input type="number" class="jump-input" min="1" max="${totalPages}" value="${cur}" />
+      <button class="jump-go">Go</button>
+    `;
+    container.appendChild(box);
+
+    const input = box.querySelector(".jump-input");
+    const goBtn = box.querySelector(".jump-go");
+    input.focus();
+    input.select();
+
+    const doJump = () => {
+      let val = parseInt(input.value, 10);
+      if (isNaN(val)) val = cur;
+      val = Math.max(1, Math.min(totalPages, val));
+      state.currentPage = val;
+      render();
+    };
+
+    goBtn.addEventListener("click", doJump);
+    input.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") doJump();
+      if (e.key === "Escape") renderPagination(totalPages);
+    });
+  });
+  container.appendChild(jumpBtn);
 }
 
 function openModal(it) {
@@ -214,7 +306,6 @@ function escapeHtml(s = "") {
 }
 function escapeAttr(s = "") { return escapeHtml(s); }
 
-// ❄️ 顶部雪花
 function initSnow() {
   const snowLayer = $("snow-layer");
   if (!snowLayer) return;
@@ -251,7 +342,6 @@ function initSnow() {
   }
 }
 
-// 🟢 黑客帝国数字雨背景
 function initMatrixRain() {
   const canvas = $("matrix-bg");
   if (!canvas) return;
