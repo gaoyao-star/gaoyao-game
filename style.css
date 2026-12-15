@@ -409,3 +409,32 @@ html, body {
   .page-btn-new, .page-num, .page-jump, .page-ellipsis { min-width: 32px; height: 32px; font-size: 13px; padding: 0 8px; }
   .jump-input { width: 52px; height: 32px; font-size: 13px; }
 }
+/* ================= 弹窗内留言区样式 ================= */
+.modal-comments {
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px dashed rgba(201, 160, 80, 0.35);
+}
+
+.modal-comments-title {
+  color: var(--text-light);
+  font-weight: bold;
+  font-size: 15px;
+  margin-bottom: 14px;
+  letter-spacing: 1px;
+}
+
+.giscus-wrapper {
+  min-height: 140px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: rgba(0, 0, 0, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  padding: 8px;
+}
+
+.giscus-wrapper iframe {
+  width: 100% !important;
+  border: none !important;
+  color-scheme: dark;
+}
