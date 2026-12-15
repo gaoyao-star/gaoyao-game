@@ -1,5 +1,4 @@
-// 🔥 把版本号从 v1 改成了 v3，强制浏览器清空旧缓存
-const CACHE = "viewer-v56";
+const CACHE = "viewer-v58";
 const CORE = [
   "./",
   "./index.html",
@@ -28,28 +27,16 @@ self.addEventListener("fetch", (e) => {
   if (req.method !== "GET") return;
 
   const url = new URL(req.url);
+  // 只处理本站同源请求，放过 giscus.app 等第三方
   if (url.origin !== location.origin) return;
 
-  // items.json 用网络优先，保证内容更新
-  if (url.pathname.endsWith("/items.json")) {
-    e.respondWith(
-      fetch(req)
-        .then((res) => {
-          const copy = res.clone();
-          caches.open(CACHE).then((c) => c.put(req, copy));
-          return res;
-        })
-        .catch(() => caches.match(req))
-    );
-    return;
-  }
-
-  // 其他资源缓存优先
   e.respondWith(
-    caches.match(req).then((cached) => cached || fetch(req).then((res) => {
-      const copy = res.clone();
-      caches.open(CACHE).then((c) => c.put(req, copy));
-      return res;
-    }))
+    fetch(req)
+      .then((res) => {
+        const copy = res.clone();
+        caches.open(CACHE).then((c) => c.put(req, copy));
+        return res;
+      })
+      .catch(() => caches.match(req))
   );
 });
