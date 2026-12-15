@@ -160,9 +160,6 @@ function render() {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
-// ==========================================
-// 📄 全新生动分页组件
-// ==========================================
 function renderPagination(totalPages) {
   const container = $("pagination");
   if (!container) return;
@@ -186,12 +183,10 @@ function renderPagination(totalPages) {
     }
   }
 
-  // 上一页箭头（如果不在第一页显示）
   if (cur > 1) {
     container.appendChild(createBtn("‹", () => goTo(cur - 1)));
   }
 
-  // 计算要显示的页码数组
   const pages = [];
   if (totalPages <= 7) {
     for (let i = 1; i <= totalPages; i++) pages.push(i);
@@ -222,10 +217,8 @@ function renderPagination(totalPages) {
     }
   });
 
-  // 下一页箭头 >
   container.appendChild(createBtn("›", () => goTo(cur + 1), "page-btn-new", cur === totalPages));
 
-  // 跳转 >> 按钮
   const jumpBtn = document.createElement("button");
   jumpBtn.className = "page-jump";
   jumpBtn.textContent = "跳转 >>";
@@ -291,6 +284,9 @@ function openModal(it) {
   const link = $("m-link");
   if (it.link) { link.href = it.link; link.hidden = false; } 
   else { link.hidden = true; }
+
+  // 👇 动态加载该资源的专属留言
+  loadGiscus(it);
   
   $("modal").hidden = false;
   document.body.style.overflow = "hidden";
@@ -299,6 +295,50 @@ function openModal(it) {
 function closeModal() {
   $("modal").hidden = true;
   document.body.style.overflow = "";
+  clearGiscus();
+}
+
+// ==========================================
+// 💬 弹窗内动态加载 Giscus 留言
+// ==========================================
+function loadGiscus(it) {
+  const container = $("giscus-container");
+  if (!container) return;
+
+  // 用 资源id 或 标题 作为唯一标识
+  const term = it.id ? String(it.id) : (it.title || "unknown");
+
+  container.innerHTML = "";
+
+  const script = document.createElement("script");
+  script.src = "https://giscus.app/client.js";
+  script.async = true;
+  script.crossOrigin = "anonymous";
+
+  script.setAttribute("data-repo", "gaoyao-star/gaoyao-game");
+  script.setAttribute("data-repo-id", "R_kgDOWMY_Ag");
+  script.setAttribute("data-category", "Announcements");
+  script.setAttribute("data-category-id", "DIC_kwDOWMY_As4DNgyx");
+
+  // 👇 核心：按资源专属 term 匹配讨论帖
+  script.setAttribute("data-mapping", "specific");
+  script.setAttribute("data-term", term);
+
+  script.setAttribute("data-strict", "0");
+  script.setAttribute("data-reactions-enabled", "1");
+  script.setAttribute("data-emit-metadata", "0");
+  script.setAttribute("data-input-position", "bottom");
+  script.setAttribute("data-theme", "transparent_dark");
+  script.setAttribute("data-lang", "zh-CN");
+
+  container.appendChild(script);
+}
+
+function clearGiscus() {
+  const container = $("giscus-container");
+  if (container) {
+    container.innerHTML = "";
+  }
 }
 
 function escapeHtml(s = "") {
