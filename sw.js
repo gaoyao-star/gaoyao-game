@@ -1,4 +1,4 @@
-const CACHE = "viewer-v66";
+const CACHE = "viewer-v67";
 const CORE = [
   "./",
   "./index.html",
