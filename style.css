@@ -135,19 +135,22 @@ html, body {
 @keyframes snow-float { 0% { transform: translateY(0px) translateX(0px); } 100% { transform: translateY(-7px) translateX(4px); } }
 @keyframes snow-spin { 0% { rotate: 0deg; } 100% { rotate: 360deg; } }
 
-/* 导航栏 */
+/* ========================================= */
+/* 👇 改进：月光冷银积雪（压低亮度，融入星空） */
+/* ========================================= */
 .navbar {
   background: rgba(38, 8, 10, 0.92); backdrop-filter: blur(10px);
   border-top: 1px solid rgba(255,255,255,0.05); border-bottom: 1px solid #000;
   padding: 0 10px; position: sticky; top: 0; z-index: 100;
 }
 .navbar::before {
-  content: ""; position: absolute; top: -10px; left: 0; width: 100%; height: 20px;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='20' viewBox='0 0 400 20' preserveAspectRatio='none'%3E%3Cpath d='M0 0 L400 0 L400 8 C 390 8 385 18 380 10 C 375 12 370 8 360 8 C 350 8 345 20 340 8 C 330 10 320 8 310 8 C 305 18 300 12 290 8 C 285 12 280 8 270 8 C 260 8 255 16 250 8 C 240 8 230 8 220 12 C 215 20 210 12 200 8 C 195 12 190 8 180 8 C 170 8 165 16 160 8 C 150 8 140 8 130 8 C 125 18 120 10 110 8 C 100 10 90 8 80 8 C 75 15 70 8 60 8 C 50 8 40 12 30 8 C 20 8 10 10 0 8 Z' fill='%23ffffff'/%3E%3C/svg%3E");
-  background-size: 400px 20px; background-repeat: repeat-x; background-position: top;
-  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.4)) drop-shadow(0 0 4px rgba(200, 220, 255, 0.3));
+  content: ""; position: absolute; top: -10px; left: 0; width: 100%; height: 16px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='16' viewBox='0 0 400 16' preserveAspectRatio='none'%3E%3Cpath d='M0 0 L400 0 L400 6 C 390 6 385 14 380 8 C 375 10 370 6 360 6 C 350 6 345 16 340 6 C 330 8 320 6 310 6 C 305 14 300 10 290 6 C 285 10 280 6 270 6 C 260 6 255 13 250 6 C 240 6 230 6 220 10 C 215 16 210 10 200 6 C 195 10 190 6 180 6 C 170 6 165 13 160 6 C 150 6 140 6 130 6 C 125 14 120 8 110 6 C 100 8 90 6 80 6 C 75 12 70 6 60 6 C 50 6 40 10 30 6 C 20 6 10 8 0 6 Z' fill='%23a8bed6' fill-opacity='0.72'/%3E%3C/svg%3E");
+  background-size: 400px 16px; background-repeat: repeat-x; background-position: top;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.6)) drop-shadow(0 0 6px rgba(150, 195, 255, 0.25));
   pointer-events: none; z-index: 105;
 }
+
 .nav-container { max-width: 1000px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; height: 44px; }
 .nav-links { display: flex; height: 100%; gap: 4px; }
 .nav-item {
@@ -257,7 +260,7 @@ html, body {
 .copy-btn { display: block; width: 100%; padding: 12px 0; background: rgba(201, 160, 80, 0.1); border: 1px solid rgba(201, 160, 80, 0.4); color: #e6c367; font-size: 14px; font-weight: bold; border-radius: 6px; cursor: pointer; }
 .copy-btn.copied { background: #2e7d32; border-color: #2e7d32; color: #fff; }
 
-/* 留言板面板紧凑样式 */
+/* 留言板面板 */
 .comments-panel .panel-body { padding: 14px 18px; min-height: 140px; }
 .giscus { width: 100%; margin-top: -8px; }
 
