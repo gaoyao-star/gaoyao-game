@@ -432,6 +432,6 @@ html, body {
 }
 /* 强制裁剪掉 Giscus 顶部过大的空白 */
 .comments-panel .giscus {
-  margin-top: -30px; /* 根据实际观感可调 -15px 到 -25px */
+  margin-top: -50px; /* 根据实际观感可调 -15px 到 -25px */
   overflow: hidden;
 }
