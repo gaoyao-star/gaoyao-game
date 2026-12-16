@@ -72,8 +72,8 @@ async function init() {
   });
 
   initTitleDecode();
-  initSnow();
-  initStarrySky(); // 👈 启动星空与流星背景
+  // initSnow(); // ❄️ 雪花已彻底关闭
+  initStarrySky(); // 🌌 只保留星空与流星
 
   render();
 }
@@ -183,9 +183,7 @@ function renderPagination(totalPages) {
     }
   }
 
-  if (cur > 1) {
-    container.appendChild(createBtn("‹", () => goTo(cur - 1)));
-  }
+  if (cur > 1) container.appendChild(createBtn("‹", () => goTo(cur - 1)));
 
   const pages = [];
   if (totalPages <= 7) {
@@ -210,9 +208,7 @@ function renderPagination(totalPages) {
       const btn = document.createElement("button");
       btn.className = "page-num" + (p === cur ? " active" : "");
       btn.textContent = p;
-      if (p !== cur) {
-        btn.addEventListener("click", () => goTo(p));
-      }
+      if (p !== cur) btn.addEventListener("click", () => goTo(p));
       container.appendChild(btn);
     }
   });
@@ -299,45 +295,7 @@ function escapeHtml(s = "") {
 }
 function escapeAttr(s = "") { return escapeHtml(s); }
 
-function initSnow() {
-  const snowLayer = $("snow-layer");
-  if (!snowLayer) return;
-
-  const floatingCount = 18;
-  for (let i = 0; i < floatingCount; i++) {
-    const flake = document.createElement("div");
-    flake.className = "snowflake floating";
-    const size = Math.random() * 14 + 12;
-    flake.style.width = `${size}px`;
-    flake.style.height = `${size}px`;
-    flake.style.left = `${Math.random() * 95}%`;
-    flake.style.top = `${Math.random() * 75 + 5}%`;
-    flake.style.opacity = Math.random() * 0.4 + 0.45;
-    flake.style.animationDuration = `${Math.random() * 2 + 3}s, ${Math.random() * 8 + 10}s`;
-    flake.style.animationDelay = `-${Math.random() * 3}s, -${Math.random() * 10}s`;
-    snowLayer.appendChild(flake);
-  }
-
-  const fallingCount = 28;
-  for (let i = 0; i < fallingCount; i++) {
-    const flake = document.createElement("div");
-    flake.className = "snowflake";
-    const size = Math.random() * 14 + 11;
-    flake.style.width = `${size}px`;
-    flake.style.height = `${size}px`;
-    flake.style.left = `${Math.random() * 100}%`;
-    flake.style.opacity = Math.random() * 0.4 + 0.5;
-    const fallDuration = Math.random() * 5 + 5;
-    const spinDuration = Math.random() * 6 + 6;
-    flake.style.animationDuration = `${fallDuration}s, ${spinDuration}s`;
-    flake.style.animationDelay = `-${Math.random() * 6}s, -${Math.random() * 6}s`;
-    snowLayer.appendChild(flake);
-  }
-}
-
-// ==========================================
-// 🌌 全新背景：深邃夜空 + 繁星闪烁 + 流星划过
-// ==========================================
+// 🌌 深邃夜空 + 繁星闪烁 + 流星划过
 function initStarrySky() {
   const canvas = $("matrix-bg");
   if (!canvas) return;
@@ -355,13 +313,12 @@ function initStarrySky() {
 
   function initStars() {
     stars = [];
-    // 根据屏幕面积动态决定星星数量，保证疏密适中
     const count = Math.floor((width * height) / 2800);
     for (let i = 0; i < count; i++) {
       stars.push({
         x: Math.random() * width,
         y: Math.random() * height,
-        r: Math.random() * 1.4 + 0.3, // 星星半径
+        r: Math.random() * 1.4 + 0.3,
         baseAlpha: Math.random() * 0.6 + 0.25,
         twinkleSpeed: Math.random() * 0.02 + 0.005,
         phase: Math.random() * Math.PI * 2,
@@ -370,13 +327,12 @@ function initStarrySky() {
     }
   }
 
-  // 生成一颗流星
   function spawnMeteor() {
     const startX = Math.random() * (width * 1.2) - width * 0.1;
     const startY = Math.random() * (height * 0.45);
-    const speed = Math.random() * 8 + 8; // 划过速度
-    const angle = Math.PI / 4 + (Math.random() * 0.22 - 0.11); // 右下斜角
-    const length = Math.random() * 120 + 80; // 尾迹长度
+    const speed = Math.random() * 8 + 8;
+    const angle = Math.PI / 4 + (Math.random() * 0.22 - 0.11);
+    const length = Math.random() * 120 + 80;
 
     meteors.push({
       x: startX,
@@ -395,10 +351,8 @@ function initStarrySky() {
   let meteorTimer = 0;
 
   function draw() {
-    // 清空画布（保持透明，让 CSS 的深邃夜空底色透出来）
     ctx.clearRect(0, 0, width, height);
 
-    // 1. 绘制闪烁繁星
     for (let i = 0; i < stars.length; i++) {
       const s = stars[i];
       s.phase += s.twinkleSpeed;
@@ -410,7 +364,6 @@ function initStarrySky() {
       ctx.fillStyle = s.color;
       ctx.globalAlpha = clampedAlpha;
 
-      // 少量大星星加一点微光晕
       if (s.r > 1.1) {
         ctx.shadowColor = s.color;
         ctx.shadowBlur = 6;
@@ -422,14 +375,12 @@ function initStarrySky() {
     ctx.shadowBlur = 0;
     ctx.globalAlpha = 1;
 
-    // 2. 随机触发流星（大约每 3~6 秒一颗）
     meteorTimer++;
     if (meteorTimer > 180 && Math.random() < 0.025) {
       spawnMeteor();
       meteorTimer = 0;
     }
 
-    // 3. 绘制流星及拖尾
     for (let i = meteors.length - 1; i >= 0; i--) {
       const m = meteors[i];
       m.x += m.vx;
@@ -457,7 +408,6 @@ function initStarrySky() {
       ctx.lineTo(tailX, tailY);
       ctx.stroke();
 
-      // 流星头部亮点
       ctx.beginPath();
       ctx.arc(m.x, m.y, 1.8, 0, Math.PI * 2);
       ctx.fillStyle = `rgba(255, 255, 255, ${m.life})`;
