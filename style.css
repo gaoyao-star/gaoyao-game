@@ -409,13 +409,24 @@ html, body {
   .page-btn-new, .page-num, .page-jump, .page-ellipsis { min-width: 32px; height: 32px; font-size: 13px; padding: 0 8px; }
   .jump-input { width: 52px; height: 32px; font-size: 13px; }
 }
-/* 留言板面板适配 */
-.comments-panel .panel-body {
-  padding: 20px 24px;
-  min-height: 180px;
+/* 👇 压缩 Giscus 留言板顶部空白区域 */
+.giscus {
+  width: 100%;
+  margin-top: -12px; /* 往上提一点，抵消顶部多余空白 */
 }
-.giscus, .giscus-frame {
+
+.giscus-frame {
   width: 100%;
   border: none;
   color-scheme: dark;
+}
+
+/* 针对 Giscus iframe 内部顶部的紧凑优化（通过外层容器限制视觉） */
+.comments-panel .panel-body {
+  padding: 10px 16px 16px 16px;
+}
+
+/* 如果你通过自定义主题或者样式覆盖，可以再收紧一点顶部 */
+.giscus-wrapper {
+  margin-top: -8px;
 }
