@@ -430,3 +430,8 @@ html, body {
 .giscus-wrapper {
   margin-top: -8px;
 }
+/* 强制裁剪掉 Giscus 顶部过大的空白 */
+.comments-panel .giscus {
+  margin-top: -20px; /* 根据实际观感可调 -15px 到 -25px */
+  overflow: hidden;
+}
