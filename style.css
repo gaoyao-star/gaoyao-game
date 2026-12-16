@@ -43,7 +43,7 @@ html, body {
     radial-gradient(ellipse at 50% 100%, rgba(70, 110, 255, 0.08) 0%, transparent 60%),
     repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.28) 2px, rgba(0,0,0,0.28) 4px),
     linear-gradient(to bottom, rgba(32, 25, 16, 0.92) 0%, rgba(12, 9, 6, 0.96) 100%);
-  border-bottom: 2px solid #c9a050;
+  border-bottom: 1px solid rgba(201, 160, 80, 0.35);
   box-shadow: inset 0 2px 6px rgba(255, 215, 0, 0.15), inset 0 -20px 35px rgba(0, 0, 0, 0.85), 0 6px 30px rgba(0, 0, 0, 0.95);
   position: relative; overflow: hidden; z-index: 2;
 }
@@ -136,19 +136,25 @@ html, body {
 @keyframes snow-spin { 0% { rotate: 0deg; } 100% { rotate: 360deg; } }
 
 /* ========================================= */
-/* 👇 改进：月光冷银积雪（压低亮度，融入星空） */
+/* 👇 核心修改：彻底去掉白线积雪 + 菜单栏完全透明 */
 /* ========================================= */
 .navbar {
-  background: rgba(38, 8, 10, 0.92); backdrop-filter: blur(10px);
-  border-top: 1px solid rgba(255,255,255,0.05); border-bottom: 1px solid #000;
-  padding: 0 10px; position: sticky; top: 0; z-index: 100;
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-top: none;
+  border-bottom: none;
+  padding: 0 10px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: none;
 }
+
+/* 彻底移除原来那条白色/银色雪线 */
 .navbar::before {
-  content: ""; position: absolute; top: -10px; left: 0; width: 100%; height: 16px;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='16' viewBox='0 0 400 16' preserveAspectRatio='none'%3E%3Cpath d='M0 0 L400 0 L400 6 C 390 6 385 14 380 8 C 375 10 370 6 360 6 C 350 6 345 16 340 6 C 330 8 320 6 310 6 C 305 14 300 10 290 6 C 285 10 280 6 270 6 C 260 6 255 13 250 6 C 240 6 230 6 220 10 C 215 16 210 10 200 6 C 195 10 190 6 180 6 C 170 6 165 13 160 6 C 150 6 140 6 130 6 C 125 14 120 8 110 6 C 100 8 90 6 80 6 C 75 12 70 6 60 6 C 50 6 40 10 30 6 C 20 6 10 8 0 6 Z' fill='%23a8bed6' fill-opacity='0.72'/%3E%3C/svg%3E");
-  background-size: 400px 16px; background-repeat: repeat-x; background-position: top;
-  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.6)) drop-shadow(0 0 6px rgba(150, 195, 255, 0.25));
-  pointer-events: none; z-index: 105;
+  display: none !important;
+  content: none !important;
 }
 
 .nav-container { max-width: 1000px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; height: 44px; }
@@ -164,7 +170,7 @@ html, body {
   transition: width 0.3s cubic-bezier(0.25, 0.8, 0.25, 1); box-shadow: 0 0 8px rgba(201, 160, 80, 0.8);
 }
 .nav-item:hover::after, .nav-item.active::after { width: 60%; }
-.nav-item.active { background: linear-gradient(to bottom, rgba(201, 160, 80, 0.1), transparent); }
+.nav-item.active { background: linear-gradient(to bottom, rgba(201, 160, 80, 0.08), transparent); }
 .nav-search input {
   background: rgba(0,0,0,0.45); border: 1px solid rgba(255,255,255,0.1); color: #fff;
   padding: 6px 12px; border-radius: 4px; outline: none; transition: 0.3s; font-size: 13px;
