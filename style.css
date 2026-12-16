@@ -33,27 +33,16 @@ html, body {
   background: radial-gradient(ellipse at 50% 0%, #0e172a 0%, #050814 55%, #020308 100%);
 }
 
-/* 🔥 表头 */
+/* 🔥 表头：完全透明，与夜空融为一体 */
 .site-header {
   text-align: center;
-  padding: 26px 10px 30px 10px;
-  background-color: #0d0b07;
-  background-image: 
-    radial-gradient(ellipse at 50% 0%, rgba(201, 160, 80, 0.22) 0%, transparent 65%),
-    radial-gradient(ellipse at 50% 100%, rgba(70, 110, 255, 0.08) 0%, transparent 60%),
-    repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.28) 2px, rgba(0,0,0,0.28) 4px),
-    linear-gradient(to bottom, rgba(32, 25, 16, 0.92) 0%, rgba(12, 9, 6, 0.96) 100%);
-  border-bottom: 1px solid rgba(201, 160, 80, 0.35);
-  box-shadow: inset 0 2px 6px rgba(255, 215, 0, 0.15), inset 0 -20px 35px rgba(0, 0, 0, 0.85), 0 6px 30px rgba(0, 0, 0, 0.95);
-  position: relative; overflow: hidden; z-index: 2;
-}
-.site-header::before {
-  content: ""; position: absolute; left: 10%; right: 10%; height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(201, 160, 80, 0.7), transparent); top: 8px;
-}
-.site-header::after {
-  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(120, 170, 255, 0.4), transparent);
+  padding: 34px 10px 26px 10px;
+  background: transparent;
+  border-bottom: none;
+  box-shadow: none;
+  position: relative;
+  overflow: visible;
+  z-index: 2;
 }
 
 .header-hud-top {
@@ -61,7 +50,7 @@ html, body {
   font-size: 11px; font-family: monospace; letter-spacing: 2px;
   color: #7bb3ff; background: rgba(0, 0, 0, 0.45);
   border: 1px solid rgba(123, 179, 255, 0.25);
-  padding: 2px 12px; border-radius: 999px; margin-bottom: 10px;
+  padding: 2px 12px; border-radius: 999px; margin-bottom: 12px;
   position: relative; z-index: 3;
   text-shadow: 0 0 8px rgba(123, 179, 255, 0.5);
 }
@@ -114,29 +103,11 @@ html, body {
 .cursor-blink { color: #7bb3ff; font-weight: bold; margin-left: 4px; animation: blink-cursor 0.8s steps(1) infinite; }
 @keyframes blink-cursor { 0%, 50% { opacity: 1; } 51%, 100% { opacity: 0; } }
 
-/* ❄️ 顶部六角冰晶雪花 */
-.snow-layer { position: absolute; inset: 0; pointer-events: none; z-index: 1; overflow: hidden; }
-.snowflake {
-  position: absolute; top: -35px;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23bfe6ff' stroke-width='3.5' stroke-linecap='round'%3E%3Cline x1='32' y1='4' x2='32' y2='60'/%3E%3Cline x1='7.8' y1='18' x2='56.2' y2='46'/%3E%3Cline x1='7.8' y1='46' x2='56.2' y2='18'/%3E%3Cpath d='M32 15l-6-5M32 15l6-5M32 49l-6 5M32 49l6 5M17 22l-6-2M15 36l-7 0M47 22l6-2M49 36l7 0' stroke-width='2.8'/%3E%3Cpath d='M17 42l-6 2M15 28l-7 0M47 42l6 2M49 28l7 0' stroke-width='2.8'/%3E%3Ccircle cx='32' cy='32' r='3.2' fill='%23e6f7ff' stroke='none'/%3E%3C/g%3E%3C/svg%3E");
-  background-size: contain; background-repeat: no-repeat; background-position: center;
-  opacity: 0.85; filter: drop-shadow(0 0 4px rgba(160, 220, 255, 0.65));
-  pointer-events: none; will-change: transform;
-  animation: snowfall linear infinite, snow-spin linear infinite;
-}
-.snowflake.floating { top: auto; animation: snow-float 4s ease-in-out infinite alternate, snow-spin 12s linear infinite; }
-@keyframes snowfall {
-  0% { transform: translateY(-30px) translateX(0); opacity: 0; }
-  10% { opacity: 0.9; }
-  50% { transform: translateY(55px) translateX(14px); opacity: 0.85; }
-  90% { opacity: 0.5; }
-  100% { transform: translateY(135px) translateX(-14px); opacity: 0; }
-}
-@keyframes snow-float { 0% { transform: translateY(0px) translateX(0px); } 100% { transform: translateY(-7px) translateX(4px); } }
-@keyframes snow-spin { 0% { rotate: 0deg; } 100% { rotate: 360deg; } }
+/* 雪花层彻底隐藏 */
+.snow-layer { display: none !important; }
 
 /* ========================================= */
-/* 👇 核心修改：彻底去掉白线积雪 + 菜单栏完全透明 */
+/* 导航栏：完全透明融于夜空 */
 /* ========================================= */
 .navbar {
   background: transparent;
@@ -150,12 +121,7 @@ html, body {
   z-index: 100;
   box-shadow: none;
 }
-
-/* 彻底移除原来那条白色/银色雪线 */
-.navbar::before {
-  display: none !important;
-  content: none !important;
-}
+.navbar::before { display: none !important; content: none !important; }
 
 .nav-container { max-width: 1000px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; height: 44px; }
 .nav-links { display: flex; height: 100%; gap: 4px; }
@@ -178,7 +144,7 @@ html, body {
 .nav-search input:focus { border-color: #c9a050; box-shadow: 0 0 10px rgba(201, 160, 80, 0.2); }
 
 /* 主体 */
-.main-container { max-width: 1000px; margin: 20px auto 30px auto; padding: 0 10px; position: relative; z-index: 1; }
+.main-container { max-width: 1000px; margin: 12px auto 30px auto; padding: 0 10px; position: relative; z-index: 1; }
 .panel {
   background: var(--panel-bg); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
   border: 1px solid rgba(255, 255, 255, 0.08); border-radius: var(--radius);
