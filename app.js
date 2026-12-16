@@ -401,7 +401,23 @@ function initMatrixRain() {
       drops[i] = Math.floor(Math.random() * (canvas.height / fontSize));
     }
   }
+// 强制同步 Giscus 主题为暗色，解决移动端变白问题
+window.addEventListener("message", (event) => {
+  if (event.origin !== "https://giscus.app") return;
+  if (!(typeof event.data === "object" && event.data.giscus)) return;
 
+  const giscusData = event.data.giscus;
+  // 当 Giscus 首次加载完成时，强制发送暗色主题指令
+  if ("resizeHeight" in giscusData) {
+    const frame = document.querySelector(".giscus-frame");
+    if (frame && frame.contentWindow) {
+      frame.contentWindow.postMessage(
+        { giscus: { setConfig: { theme: "dark" } } },
+        "https://giscus.app"
+      );
+    }
+  }
+});
   resize();
   window.addEventListener("resize", resize);
 
