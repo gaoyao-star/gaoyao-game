@@ -73,7 +73,7 @@ async function init() {
 
   initTitleDecode();
   initSnow();
-  initMatrixRain();
+  initStarrySky(); // 👈 启动星空与流星背景
 
   render();
 }
@@ -284,9 +284,6 @@ function openModal(it) {
   const link = $("m-link");
   if (it.link) { link.href = it.link; link.hidden = false; } 
   else { link.hidden = true; }
-
-  // 👇 动态加载该资源的专属留言
-  loadGiscus(it);
   
   $("modal").hidden = false;
   document.body.style.overflow = "hidden";
@@ -295,50 +292,6 @@ function openModal(it) {
 function closeModal() {
   $("modal").hidden = true;
   document.body.style.overflow = "";
-  clearGiscus();
-}
-
-// ==========================================
-// 💬 弹窗内动态加载 Giscus 留言
-// ==========================================
-function loadGiscus(it) {
-  const container = $("giscus-container");
-  if (!container) return;
-
-  // 用 资源id 或 标题 作为唯一标识
-  const term = it.id ? String(it.id) : (it.title || "unknown");
-
-  container.innerHTML = "";
-
-  const script = document.createElement("script");
-  script.src = "https://giscus.app/client.js";
-  script.async = true;
-  script.crossOrigin = "anonymous";
-
-  script.setAttribute("data-repo", "gaoyao-star/gaoyao-game");
-  script.setAttribute("data-repo-id", "R_kgDOWMY_Ag");
-  script.setAttribute("data-category", "Announcements");
-  script.setAttribute("data-category-id", "DIC_kwDOWMY_As4DNgyx");
-
-  // 👇 核心：按资源专属 term 匹配讨论帖
-  script.setAttribute("data-mapping", "specific");
-  script.setAttribute("data-term", term);
-
-  script.setAttribute("data-strict", "0");
-  script.setAttribute("data-reactions-enabled", "1");
-  script.setAttribute("data-emit-metadata", "0");
-  script.setAttribute("data-input-position", "bottom");
-  script.setAttribute("data-theme", "transparent_dark");
-  script.setAttribute("data-lang", "zh-CN");
-
-  container.appendChild(script);
-}
-
-function clearGiscus() {
-  const container = $("giscus-container");
-  if (container) {
-    container.innerHTML = "";
-  }
 }
 
 function escapeHtml(s = "") {
@@ -382,82 +335,135 @@ function initSnow() {
   }
 }
 
-function initMatrixRain() {
+// ==========================================
+// 🌌 全新背景：深邃夜空 + 繁星闪烁 + 流星划过
+// ==========================================
+function initStarrySky() {
   const canvas = $("matrix-bg");
   if (!canvas) return;
   const ctx = canvas.getContext("2d");
 
-  const chars = "アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ$+-*/=%\"'#&_(),.;:?!\\|{}<>[]^~";
-  const fontSize = 18;
-  let columns = 0;
-  let drops = [];
+  let width = 0, height = 0;
+  let stars = [];
+  let meteors = [];
 
   function resize() {
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
-    columns = Math.floor(canvas.width / fontSize);
-    drops = [];
-    for (let i = 0; i < columns; i++) {
-      drops[i] = Math.floor(Math.random() * (canvas.height / fontSize));
-    }
+    width = canvas.width = window.innerWidth;
+    height = canvas.height = window.innerHeight;
+    initStars();
   }
-// 强制同步 Giscus 主题为暗色，解决移动端变白问题
-window.addEventListener("message", (event) => {
-  if (event.origin !== "https://giscus.app") return;
-  if (!(typeof event.data === "object" && event.data.giscus)) return;
 
-  const giscusData = event.data.giscus;
-  // 当 Giscus 首次加载完成时，强制发送暗色主题指令
-  if ("resizeHeight" in giscusData) {
-    const frame = document.querySelector(".giscus-frame");
-    if (frame && frame.contentWindow) {
-      frame.contentWindow.postMessage(
-        { giscus: { setConfig: { theme: "dark" } } },
-        "https://giscus.app"
-      );
+  function initStars() {
+    stars = [];
+    // 根据屏幕面积动态决定星星数量，保证疏密适中
+    const count = Math.floor((width * height) / 2800);
+    for (let i = 0; i < count; i++) {
+      stars.push({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        r: Math.random() * 1.4 + 0.3, // 星星半径
+        baseAlpha: Math.random() * 0.6 + 0.25,
+        twinkleSpeed: Math.random() * 0.02 + 0.005,
+        phase: Math.random() * Math.PI * 2,
+        color: Math.random() > 0.85 ? "#a8c7ff" : (Math.random() > 0.92 ? "#ffe9b0" : "#ffffff")
+      });
     }
   }
-});
+
+  // 生成一颗流星
+  function spawnMeteor() {
+    const startX = Math.random() * (width * 1.2) - width * 0.1;
+    const startY = Math.random() * (height * 0.45);
+    const speed = Math.random() * 8 + 8; // 划过速度
+    const angle = Math.PI / 4 + (Math.random() * 0.22 - 0.11); // 右下斜角
+    const length = Math.random() * 120 + 80; // 尾迹长度
+
+    meteors.push({
+      x: startX,
+      y: startY,
+      vx: Math.cos(angle) * speed,
+      vy: Math.sin(angle) * speed,
+      length,
+      life: 1,
+      decay: Math.random() * 0.012 + 0.008
+    });
+  }
+
   resize();
   window.addEventListener("resize", resize);
 
-  let lastTime = 0;
-  const interval = 45;
+  let meteorTimer = 0;
 
-  function draw(timestamp) {
-    if (timestamp - lastTime >= interval) {
-      lastTime = timestamp;
+  function draw() {
+    // 清空画布（保持透明，让 CSS 的深邃夜空底色透出来）
+    ctx.clearRect(0, 0, width, height);
 
-      ctx.fillStyle = "rgba(1, 5, 2, 0.14)";
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-      ctx.font = `bold ${fontSize}px monospace`;
+    // 1. 绘制闪烁繁星
+    for (let i = 0; i < stars.length; i++) {
+      const s = stars[i];
+      s.phase += s.twinkleSpeed;
+      const alpha = s.baseAlpha + Math.sin(s.phase) * 0.25;
+      const clampedAlpha = Math.max(0.08, Math.min(1, alpha));
 
-      for (let i = 0; i < drops.length; i++) {
-        const text = chars[Math.floor(Math.random() * chars.length)];
-        const x = i * fontSize;
-        const y = drops[i] * fontSize;
+      ctx.beginPath();
+      ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+      ctx.fillStyle = s.color;
+      ctx.globalAlpha = clampedAlpha;
 
-        const rand = Math.random();
-        if (rand > 0.94) {
-          ctx.fillStyle = "#e8ffef";
-          ctx.shadowColor = "#00ff66";
-          ctx.shadowBlur = 8;
-        } else if (rand > 0.6) {
-          ctx.fillStyle = "#33ff77";
-          ctx.shadowColor = "#00cc44";
-          ctx.shadowBlur = 4;
-        } else {
-          ctx.fillStyle = "#0f8a38";
-          ctx.shadowBlur = 0;
-        }
-
-        ctx.fillText(text, x, y);
-
-        if (y > canvas.height && Math.random() > 0.975) {
-          drops[i] = 0;
-        }
-        drops[i]++;
+      // 少量大星星加一点微光晕
+      if (s.r > 1.1) {
+        ctx.shadowColor = s.color;
+        ctx.shadowBlur = 6;
+      } else {
+        ctx.shadowBlur = 0;
       }
+      ctx.fill();
+    }
+    ctx.shadowBlur = 0;
+    ctx.globalAlpha = 1;
+
+    // 2. 随机触发流星（大约每 3~6 秒一颗）
+    meteorTimer++;
+    if (meteorTimer > 180 && Math.random() < 0.025) {
+      spawnMeteor();
+      meteorTimer = 0;
+    }
+
+    // 3. 绘制流星及拖尾
+    for (let i = meteors.length - 1; i >= 0; i--) {
+      const m = meteors[i];
+      m.x += m.vx;
+      m.y += m.vy;
+      m.life -= m.decay;
+
+      if (m.life <= 0 || m.x > width + 150 || m.y > height + 150) {
+        meteors.splice(i, 1);
+        continue;
+      }
+
+      const tailX = m.x - Math.cos(Math.PI / 4) * m.length;
+      const tailY = m.y - Math.sin(Math.PI / 4) * m.length;
+
+      const grad = ctx.createLinearGradient(m.x, m.y, tailX, tailY);
+      grad.addColorStop(0, `rgba(255, 255, 255, ${m.life})`);
+      grad.addColorStop(0.3, `rgba(170, 215, 255, ${m.life * 0.75})`);
+      grad.addColorStop(1, "rgba(120, 170, 255, 0)");
+
+      ctx.beginPath();
+      ctx.strokeStyle = grad;
+      ctx.lineWidth = 2;
+      ctx.lineCap = "round";
+      ctx.moveTo(m.x, m.y);
+      ctx.lineTo(tailX, tailY);
+      ctx.stroke();
+
+      // 流星头部亮点
+      ctx.beginPath();
+      ctx.arc(m.x, m.y, 1.8, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(255, 255, 255, ${m.life})`;
+      ctx.shadowColor = "#8ec5ff";
+      ctx.shadowBlur = 10;
+      ctx.fill();
       ctx.shadowBlur = 0;
     }
 
