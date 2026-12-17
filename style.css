@@ -1,12 +1,11 @@
 :root {
-  --bg: #03050a; 
-  /* 👇 面板和卡片改为半透明星空黑玻璃 */
-  --panel-bg: rgba(10, 14, 24, 0.55); 
-  --card-bg: rgba(22, 12, 16, 0.55); 
-  --card-hover-bg: rgba(40, 20, 26, 0.72); 
-  --text: #cccccc;
+  --bg: #020409; 
+  --panel-bg: rgba(10, 14, 24, 0.58); 
+  --card-bg: rgba(16, 16, 24, 0.58); 
+  --card-hover-bg: rgba(28, 26, 38, 0.78); 
+  --text: #cbd5e6;
   --text-light: #e6c367;
-  --text-muted: #9aa4b8;
+  --text-muted: #8a95ad;
   --radius: 8px;
 }
 
@@ -23,7 +22,7 @@ html, body {
   color-scheme: dark;
 }
 
-/* 🌌 星空背景画布 */
+/* 🌌 真实深空画布 */
 #matrix-bg {
   position: fixed;
   inset: 0;
@@ -31,10 +30,10 @@ html, body {
   height: 100vh;
   z-index: 0;
   pointer-events: none;
-  background: radial-gradient(ellipse at 50% 0%, #0e172a 0%, #050814 55%, #020308 100%);
+  background: radial-gradient(ellipse at 50% 20%, #0b1326 0%, #040712 55%, #010206 100%);
 }
 
-/* 🔥 表头：完全透明，与夜空融为一体 */
+/* 🔥 透明表头 */
 .site-header {
   text-align: center;
   padding: 34px 10px 26px 10px;
@@ -104,12 +103,9 @@ html, body {
 .cursor-blink { color: #7bb3ff; font-weight: bold; margin-left: 4px; animation: blink-cursor 0.8s steps(1) infinite; }
 @keyframes blink-cursor { 0%, 50% { opacity: 1; } 51%, 100% { opacity: 0; } }
 
-/* 雪花层隐藏 */
 .snow-layer { display: none !important; }
 
-/* ========================================= */
-/* 导航栏：完全透明融于夜空 */
-/* ========================================= */
+/* 透明导航栏 */
 .navbar {
   background: transparent;
   backdrop-filter: none;
@@ -144,9 +140,7 @@ html, body {
 }
 .nav-search input:focus { border-color: #c9a050; box-shadow: 0 0 10px rgba(201, 160, 80, 0.2); }
 
-/* ========================================= */
-/* 👇 核心修改：内容融入夜空（半透明星空玻璃） */
-/* ========================================= */
+/* 主容器与面板 */
 .main-container { max-width: 1000px; margin: 12px auto 30px auto; padding: 0 10px; position: relative; z-index: 1; }
 
 .panel {
@@ -175,7 +169,7 @@ html, body {
 .card {
   display: flex;
   background: var(--card-bg);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(160, 190, 255, 0.08);
   border-radius: 6px;
   padding: 16px;
   gap: 18px;
@@ -185,10 +179,10 @@ html, body {
   backdrop-filter: blur(4px);
 }
 .card:hover {
-  border-color: rgba(201, 160, 80, 0.35);
+  border-color: rgba(201, 160, 80, 0.4);
   background: var(--card-hover-bg);
   transform: translateY(-3px);
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.75), 0 0 15px rgba(201, 160, 80, 0.1);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.75), 0 0 15px rgba(201, 160, 80, 0.12);
 }
 .card-thumb {
   width: 160px; height: 110px; object-fit: cover; border-radius: 4px;
@@ -198,36 +192,60 @@ html, body {
 .card-body h3 { margin: 0 0 8px; font-size: 17px; color: #ffffff; font-weight: bold; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .card-body p { margin: 0; font-size: 13px; color: #b8c2d8; line-height: 1.6; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 
-/* 分页 */
+/* ========================================= */
+/* 👇 升级：暗夜星轨分页按钮 */
+/* ========================================= */
 .pagination { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 26px; padding-top: 18px; border-top: 1px dashed rgba(160, 190, 255, 0.15); }
 .page-btn-new, .page-num, .page-jump {
   display: inline-flex; align-items: center; justify-content: center;
-  min-width: 38px; height: 38px; padding: 0 12px; border-radius: 8px;
-  background: rgba(15, 22, 38, 0.65); border: 1px solid rgba(160, 190, 255, 0.15);
+  min-width: 38px; height: 38px; padding: 0 13px; border-radius: 8px;
+  background: rgba(16, 22, 38, 0.72);
+  border: 1px solid rgba(140, 170, 235, 0.18);
   color: #c7d2e8; font-size: 14px; font-weight: 600; cursor: pointer; user-select: none;
-  transition: all 0.22s cubic-bezier(0.25, 0.8, 0.25, 1);
+  transition: all 0.25s cubic-bezier(0.25, 0.8, 0.25, 1);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
 }
 .page-btn-new:hover:not(:disabled), .page-num:hover:not(.active), .page-jump:hover {
-  background: rgba(201, 160, 80, 0.22); border-color: #c9a050; color: #fff;
-  transform: translateY(-2px); box-shadow: 0 4px 12px rgba(201, 160, 80, 0.25);
+  background: rgba(201, 160, 80, 0.22);
+  border-color: rgba(230, 195, 103, 0.65);
+  color: #fff8e0;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 14px rgba(201, 160, 80, 0.25);
 }
+/* 当前页：暗金微光，不再刺眼亮绿 */
 .page-num.active {
-  background: linear-gradient(135deg, #34d399 0%, #10b981 100%);
-  border-color: #6ee7b7; color: #042f2e; font-weight: 800;
-  box-shadow: 0 0 16px rgba(52, 211, 153, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.4);
-  transform: translateY(-2px); cursor: default;
+  background: linear-gradient(135deg, rgba(201, 160, 80, 0.9) 0%, rgba(160, 115, 40, 0.95) 100%);
+  border-color: rgba(255, 228, 160, 0.85);
+  color: #1a1005;
+  font-weight: 800;
+  box-shadow: 0 0 18px rgba(201, 160, 80, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  transform: translateY(-2px);
+  cursor: default;
 }
 .page-ellipsis {
   display: inline-flex; align-items: center; justify-content: center;
   min-width: 38px; height: 38px; border-radius: 8px;
-  background: rgba(15, 22, 38, 0.4); border: 1px solid rgba(160, 190, 255, 0.1);
-  color: #8a95ad; font-weight: bold; letter-spacing: 1px; user-select: none;
+  background: rgba(15, 22, 38, 0.35); border: 1px solid rgba(140, 170, 235, 0.1);
+  color: #7c8aa8; font-weight: bold; letter-spacing: 1px; user-select: none;
 }
 .page-btn-new:disabled { opacity: 0.35; cursor: not-allowed; }
-.page-jump { padding: 0 16px; gap: 4px; color: #e6c367; border-color: rgba(201, 160, 80, 0.35); background: rgba(201, 160, 80, 0.1); }
+.page-jump {
+  padding: 0 16px; gap: 4px; color: #e6c367;
+  border-color: rgba(201, 160, 80, 0.38);
+  background: rgba(201, 160, 80, 0.12);
+}
 .jump-box { display: inline-flex; align-items: center; gap: 6px; }
-.jump-input { width: 64px; height: 38px; border-radius: 8px; border: 1px solid #c9a050; background: rgba(0, 0, 0, 0.55); color: #fff; text-align: center; font-size: 14px; font-weight: bold; outline: none; }
-.jump-go { height: 38px; padding: 0 12px; border-radius: 8px; border: none; background: linear-gradient(135deg, #34d399, #10b981); color: #042f2e; font-weight: bold; cursor: pointer; }
+.jump-input {
+  width: 64px; height: 38px; border-radius: 8px;
+  border: 1px solid rgba(201, 160, 80, 0.6);
+  background: rgba(5, 8, 16, 0.75); color: #fff;
+  text-align: center; font-size: 14px; font-weight: bold; outline: none;
+}
+.jump-go {
+  height: 38px; padding: 0 12px; border-radius: 8px; border: none;
+  background: linear-gradient(135deg, #e6c367, #b88a2c);
+  color: #1a1005; font-weight: bold; cursor: pointer;
+}
 
 /* 友情链接 */
 .friend-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
@@ -258,15 +276,15 @@ html, body {
 .friend-card:hover .friend-info h4 { color: #fff; }
 .friend-info p { margin: 0; font-size: 12px; color: #8a95ad; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-/* 弹窗样式（保持深色可读，适当透出星空质感） */
+/* 弹窗 */
 .modal { position: fixed; inset: 0; z-index: 1000; display: flex; align-items: center; justify-content: center; padding: 20px; }
 .modal[hidden] { display: none; }
 .modal-backdrop { position: absolute; inset: 0; background: rgba(5, 8, 16, 0.82); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); animation: fadeIn 0.3s ease; }
-.modal-card { position: relative; width: min(680px, 100%); max-height: 90vh; overflow-y: auto; background: rgba(18, 12, 18, 0.92); border: 1px solid rgba(201, 160, 80, 0.25); border-radius: 16px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.9); z-index: 1001; animation: slideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1); scrollbar-width: none; }
+.modal-card { position: relative; width: min(680px, 100%); max-height: 90vh; overflow-y: auto; background: rgba(16, 12, 20, 0.94); border: 1px solid rgba(201, 160, 80, 0.28); border-radius: 16px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.92); z-index: 1001; animation: slideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1); scrollbar-width: none; }
 .modal-card::-webkit-scrollbar { display: none; }
 .modal-close { position: absolute; top: 16px; right: 16px; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.15); background: rgba(0, 0, 0, 0.5); backdrop-filter: blur(4px); color: #fff; cursor: pointer; transition: all 0.2s; z-index: 10; }
 .modal-close:hover { background: rgba(255, 50, 50, 0.8); border-color: transparent; transform: rotate(90deg); }
-.modal-hero { width: 100%; position: relative; background: linear-gradient(to bottom, transparent 80%, rgba(18, 12, 18, 0.92) 100%); }
+.modal-hero { width: 100%; position: relative; background: linear-gradient(to bottom, transparent 80%, rgba(16, 12, 20, 0.94) 100%); }
 .modal-thumb { width: 100%; height: auto; display: block; border-radius: 16px 16px 0 0; opacity: 0.95; }
 .modal-body { padding: 24px 30px 30px 30px; }
 .modal-title { margin: 0 0 12px 0; font-size: 24px; font-weight: 600; color: #ffffff; line-height: 1.3; text-shadow: 0 2px 4px rgba(0,0,0,0.5); }
@@ -276,8 +294,43 @@ html, body {
 .m-gallery { display: flex; flex-direction: column; gap: 12px; margin-bottom: 24px; }
 .m-gallery img { width: 100%; height: auto; display: block; border-radius: 8px; border: 1px solid rgba(255,255,255,0.08); box-shadow: 0 4px 15px rgba(0,0,0,0.5); }
 .modal-actions { margin-top: 10px; }
-.btn { display: flex; align-items: center; justify-content: center; width: 100%; padding: 15px 0; background: linear-gradient(135deg, #ff7e5f 0%, #feb47b 100%); color: #fff; font-size: 16px; font-weight: bold; text-decoration: none; border-radius: 8px; border: none; box-shadow: 0 4px 15px rgba(255, 126, 95, 0.3); transition: all 0.25s ease; }
-.btn:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(255, 126, 95, 0.5); }
+
+/* ========================================= */
+/* 👇 升级：暗夜鎏金流光下载按钮 */
+/* ========================================= */
+.btn {
+  position: relative;
+  display: flex; align-items: center; justify-content: center;
+  width: 100%; padding: 15px 0;
+  background: linear-gradient(135deg, rgba(185, 130, 50, 0.85) 0%, rgba(120, 78, 25, 0.9) 50%, rgba(185, 130, 50, 0.85) 100%);
+  background-size: 200% auto;
+  color: #fff9e6;
+  font-size: 16px; font-weight: bold; letter-spacing: 1.5px;
+  text-decoration: none; border-radius: 8px;
+  border: 1px solid rgba(255, 224, 150, 0.45);
+  box-shadow: 0 4px 18px rgba(201, 160, 80, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  transition: all 0.3s ease;
+  overflow: hidden;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.7);
+}
+.btn::before {
+  content: "";
+  position: absolute;
+  top: 0; left: -120%;
+  width: 60%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 245, 210, 0.35), transparent);
+  transform: skewX(-25deg);
+  transition: all 0.6s ease;
+}
+.btn:hover {
+  transform: translateY(-2px);
+  background-position: right center;
+  border-color: rgba(255, 235, 180, 0.85);
+  box-shadow: 0 6px 24px rgba(201, 160, 80, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  color: #fff;
+}
+.btn:hover::before { left: 140%; }
+.btn:active { transform: translateY(1px); }
 
 @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
 @keyframes slideUp { from { transform: translateY(30px); } to { transform: translateY(0); opacity: 1; } }
