@@ -72,8 +72,7 @@ async function init() {
   });
 
   initTitleDecode();
-  // initSnow(); // ❄️ 雪花已彻底关闭
-  initStarrySky(); // 🌌 只保留星空与流星
+  initStarrySky();
 
   render();
 }
@@ -295,7 +294,9 @@ function escapeHtml(s = "") {
 }
 function escapeAttr(s = "") { return escapeHtml(s); }
 
-// 🌌 深邃夜空 + 繁星闪烁 + 流星划过
+// ==========================================
+// 🌌 更真实的深空星空（稀疏、层次感、微光、偶发流星）
+// ==========================================
 function initStarrySky() {
   const canvas = $("matrix-bg");
   if (!canvas) return;
@@ -313,35 +314,62 @@ function initStarrySky() {
 
   function initStars() {
     stars = [];
-    const count = Math.floor((width * height) / 2800);
+    // 降低密度：面积/9000，让夜空更空灵真实
+    const count = Math.floor((width * height) / 9000);
     for (let i = 0; i < count; i++) {
+      const tier = Math.random();
+      let r, baseAlpha, blur;
+      if (tier > 0.92) {
+        // 少数亮星
+        r = Math.random() * 1.1 + 1.2;
+        baseAlpha = 0.85;
+        blur = 6;
+      } else if (tier > 0.6) {
+        // 中等星
+        r = Math.random() * 0.8 + 0.7;
+        baseAlpha = 0.65;
+        blur = 3;
+      } else {
+        // 背景微星
+        r = Math.random() * 0.5 + 0.3;
+        baseAlpha = 0.35;
+        blur = 0;
+      }
+
+      const colorRoll = Math.random();
+      let color = "#ffffff";
+      if (colorRoll > 0.82) color = "#a9c8ff"; // 冷蓝
+      else if (colorRoll > 0.72) color = "#ffeed4"; // 暖白
+
       stars.push({
         x: Math.random() * width,
         y: Math.random() * height,
-        r: Math.random() * 1.4 + 0.3,
-        baseAlpha: Math.random() * 0.6 + 0.25,
-        twinkleSpeed: Math.random() * 0.02 + 0.005,
-        phase: Math.random() * Math.PI * 2,
-        color: Math.random() > 0.85 ? "#a8c7ff" : (Math.random() > 0.92 ? "#ffe9b0" : "#ffffff")
+        r,
+        baseAlpha,
+        blur,
+        color,
+        twinkleSpeed: Math.random() * 0.012 + 0.003,
+        phase: Math.random() * Math.PI * 2
       });
     }
   }
 
   function spawnMeteor() {
-    const startX = Math.random() * (width * 1.2) - width * 0.1;
-    const startY = Math.random() * (height * 0.45);
-    const speed = Math.random() * 8 + 8;
-    const angle = Math.PI / 4 + (Math.random() * 0.22 - 0.11);
-    const length = Math.random() * 120 + 80;
+    const startX = Math.random() * width * 0.8 + width * 0.1;
+    const startY = Math.random() * height * 0.35;
+    const angle = Math.PI * 0.22 + (Math.random() * 0.08 - 0.04); // 更平缓的角度
+    const speed = Math.random() * 7 + 9;
+    const length = Math.random() * 140 + 90;
 
     meteors.push({
       x: startX,
       y: startY,
       vx: Math.cos(angle) * speed,
       vy: Math.sin(angle) * speed,
+      angle,
       length,
       life: 1,
-      decay: Math.random() * 0.012 + 0.008
+      decay: Math.random() * 0.011 + 0.008
     });
   }
 
@@ -356,17 +384,15 @@ function initStarrySky() {
     for (let i = 0; i < stars.length; i++) {
       const s = stars[i];
       s.phase += s.twinkleSpeed;
-      const alpha = s.baseAlpha + Math.sin(s.phase) * 0.25;
-      const clampedAlpha = Math.max(0.08, Math.min(1, alpha));
+      const alpha = Math.max(0.08, Math.min(1, s.baseAlpha + Math.sin(s.phase) * 0.2));
 
       ctx.beginPath();
       ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
       ctx.fillStyle = s.color;
-      ctx.globalAlpha = clampedAlpha;
-
-      if (s.r > 1.1) {
+      ctx.globalAlpha = alpha;
+      if (s.blur > 0) {
         ctx.shadowColor = s.color;
-        ctx.shadowBlur = 6;
+        ctx.shadowBlur = s.blur;
       } else {
         ctx.shadowBlur = 0;
       }
@@ -375,8 +401,9 @@ function initStarrySky() {
     ctx.shadowBlur = 0;
     ctx.globalAlpha = 1;
 
+    // 流星偶发（约 6~12 秒一次）
     meteorTimer++;
-    if (meteorTimer > 180 && Math.random() < 0.025) {
+    if (meteorTimer > 300 && Math.random() < 0.02) {
       spawnMeteor();
       meteorTimer = 0;
     }
@@ -387,32 +414,32 @@ function initStarrySky() {
       m.y += m.vy;
       m.life -= m.decay;
 
-      if (m.life <= 0 || m.x > width + 150 || m.y > height + 150) {
+      if (m.life <= 0 || m.x > width + 200 || m.y > height + 200) {
         meteors.splice(i, 1);
         continue;
       }
 
-      const tailX = m.x - Math.cos(Math.PI / 4) * m.length;
-      const tailY = m.y - Math.sin(Math.PI / 4) * m.length;
+      const tailX = m.x - Math.cos(m.angle) * m.length;
+      const tailY = m.y - Math.sin(m.angle) * m.length;
 
       const grad = ctx.createLinearGradient(m.x, m.y, tailX, tailY);
       grad.addColorStop(0, `rgba(255, 255, 255, ${m.life})`);
-      grad.addColorStop(0.3, `rgba(170, 215, 255, ${m.life * 0.75})`);
-      grad.addColorStop(1, "rgba(120, 170, 255, 0)");
+      grad.addColorStop(0.25, `rgba(190, 220, 255, ${m.life * 0.65})`);
+      grad.addColorStop(1, "rgba(140, 180, 255, 0)");
 
       ctx.beginPath();
       ctx.strokeStyle = grad;
-      ctx.lineWidth = 2;
+      ctx.lineWidth = 1.6;
       ctx.lineCap = "round";
       ctx.moveTo(m.x, m.y);
       ctx.lineTo(tailX, tailY);
       ctx.stroke();
 
       ctx.beginPath();
-      ctx.arc(m.x, m.y, 1.8, 0, Math.PI * 2);
+      ctx.arc(m.x, m.y, 1.6, 0, Math.PI * 2);
       ctx.fillStyle = `rgba(255, 255, 255, ${m.life})`;
-      ctx.shadowColor = "#8ec5ff";
-      ctx.shadowBlur = 10;
+      ctx.shadowColor = "#9cc5ff";
+      ctx.shadowBlur = 8;
       ctx.fill();
       ctx.shadowBlur = 0;
     }
