@@ -159,6 +159,9 @@ function render() {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
+// ==========================================
+// 📄 精简分页：最多3个数字 + 省略号 + 最后一页
+// ==========================================
 function renderPagination(totalPages) {
   const container = $("pagination");
   if (!container) return;
@@ -182,19 +185,40 @@ function renderPagination(totalPages) {
     }
   }
 
-  if (cur > 1) container.appendChild(createBtn("‹", () => goTo(cur - 1)));
+  // 上一页
+  container.appendChild(createBtn("‹", () => goTo(cur - 1), "page-btn-new", cur === 1));
 
+  // 生成显示的数字序列：首页、当前附近最多3个、末页，其余用省略号
   const pages = [];
-  if (totalPages <= 7) {
+  if (totalPages <= 4) {
     for (let i = 1; i <= totalPages; i++) pages.push(i);
   } else {
+    // 第一页
+    pages.push(1);
+
+    if (cur > 3) pages.push("...");
+
+    // 中间最多保留 3 个（含当前页）
+    let start = Math.max(2, cur - 1);
+    let end = Math.min(totalPages - 1, cur + 1);
+
+    // 如果当前页靠前或靠后，微调让中间凑齐
     if (cur <= 3) {
-      pages.push(1, 2, 3, 4, "...", totalPages);
+      start = 2;
+      end = 4;
     } else if (cur >= totalPages - 2) {
-      pages.push(1, "...", totalPages - 3, totalPages - 2, totalPages - 1, totalPages);
-    } else {
-      pages.push(1, "...", cur - 1, cur, cur + 1, "...", totalPages);
+      start = totalPages - 3;
+      end = totalPages - 1;
     }
+
+    for (let i = start; i <= end; i++) {
+      pages.push(i);
+    }
+
+    if (end < totalPages - 1) pages.push("...");
+
+    // 最后一页
+    pages.push(totalPages);
   }
 
   pages.forEach((p) => {
@@ -212,8 +236,10 @@ function renderPagination(totalPages) {
     }
   });
 
+  // 下一页
   container.appendChild(createBtn("›", () => goTo(cur + 1), "page-btn-new", cur === totalPages));
 
+  // 跳转
   const jumpBtn = document.createElement("button");
   jumpBtn.className = "page-jump";
   jumpBtn.textContent = "跳转 >>";
@@ -277,8 +303,16 @@ function openModal(it) {
   }
     
   const link = $("m-link");
-  if (it.link) { link.href = it.link; link.hidden = false; } 
-  else { link.hidden = true; }
+  if (link) {
+    if (it.link) {
+      link.href = it.link;
+      link.hidden = false;
+      link.style.display = "inline-flex"; // 使用紧凑按钮
+    } else {
+      link.hidden = true;
+      link.style.display = "none";
+    }
+  }
   
   $("modal").hidden = false;
   document.body.style.overflow = "hidden";
@@ -294,9 +328,7 @@ function escapeHtml(s = "") {
 }
 function escapeAttr(s = "") { return escapeHtml(s); }
 
-// ==========================================
-// 🌌 更真实的深空星空（稀疏、层次感、微光、偶发流星）
-// ==========================================
+// 🌌 深邃星空
 function initStarrySky() {
   const canvas = $("matrix-bg");
   if (!canvas) return;
@@ -314,40 +346,27 @@ function initStarrySky() {
 
   function initStars() {
     stars = [];
-    // 降低密度：面积/9000，让夜空更空灵真实
     const count = Math.floor((width * height) / 9000);
     for (let i = 0; i < count; i++) {
       const tier = Math.random();
       let r, baseAlpha, blur;
       if (tier > 0.92) {
-        // 少数亮星
-        r = Math.random() * 1.1 + 1.2;
-        baseAlpha = 0.85;
-        blur = 6;
+        r = Math.random() * 1.1 + 1.2; baseAlpha = 0.85; blur = 6;
       } else if (tier > 0.6) {
-        // 中等星
-        r = Math.random() * 0.8 + 0.7;
-        baseAlpha = 0.65;
-        blur = 3;
+        r = Math.random() * 0.8 + 0.7; baseAlpha = 0.65; blur = 3;
       } else {
-        // 背景微星
-        r = Math.random() * 0.5 + 0.3;
-        baseAlpha = 0.35;
-        blur = 0;
+        r = Math.random() * 0.5 + 0.3; baseAlpha = 0.35; blur = 0;
       }
 
       const colorRoll = Math.random();
       let color = "#ffffff";
-      if (colorRoll > 0.82) color = "#a9c8ff"; // 冷蓝
-      else if (colorRoll > 0.72) color = "#ffeed4"; // 暖白
+      if (colorRoll > 0.82) color = "#a9c8ff";
+      else if (colorRoll > 0.72) color = "#ffeed4";
 
       stars.push({
         x: Math.random() * width,
         y: Math.random() * height,
-        r,
-        baseAlpha,
-        blur,
-        color,
+        r, baseAlpha, blur, color,
         twinkleSpeed: Math.random() * 0.012 + 0.003,
         phase: Math.random() * Math.PI * 2
       });
@@ -357,18 +376,14 @@ function initStarrySky() {
   function spawnMeteor() {
     const startX = Math.random() * width * 0.8 + width * 0.1;
     const startY = Math.random() * height * 0.35;
-    const angle = Math.PI * 0.22 + (Math.random() * 0.08 - 0.04); // 更平缓的角度
+    const angle = Math.PI * 0.22 + (Math.random() * 0.08 - 0.04);
     const speed = Math.random() * 7 + 9;
     const length = Math.random() * 140 + 90;
 
     meteors.push({
-      x: startX,
-      y: startY,
-      vx: Math.cos(angle) * speed,
-      vy: Math.sin(angle) * speed,
-      angle,
-      length,
-      life: 1,
+      x: startX, y: startY,
+      vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed,
+      angle, length, life: 1,
       decay: Math.random() * 0.011 + 0.008
     });
   }
@@ -401,7 +416,6 @@ function initStarrySky() {
     ctx.shadowBlur = 0;
     ctx.globalAlpha = 1;
 
-    // 流星偶发（约 6~12 秒一次）
     meteorTimer++;
     if (meteorTimer > 300 && Math.random() < 0.02) {
       spawnMeteor();
