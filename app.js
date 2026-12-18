@@ -329,7 +329,7 @@ function escapeHtml(s = "") {
 function escapeAttr(s = "") { return escapeHtml(s); }
 
 // 🌌 深邃星空
-function initStarrySky() {
+//function initStarrySky() {
   const canvas = $("matrix-bg");
   if (!canvas) return;
   const ctx = canvas.getContext("2d");
