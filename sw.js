@@ -1,7 +1,10 @@
-const CACHE = "viewer-v73";
+const CACHE = "viewer-v74";
 const CORE = [
   "./",
   "./index.html",
+  "./home.css",
+  "./home.js",
+  "./game.html",
   "./style.css",
   "./app.js",
   "./manifest.json",
@@ -27,7 +30,6 @@ self.addEventListener("fetch", (e) => {
   if (req.method !== "GET") return;
 
   const url = new URL(req.url);
-  // 只处理本站同源请求，放过 giscus.app 等第三方
   if (url.origin !== location.origin) return;
 
   e.respondWith(
