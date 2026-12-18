@@ -31,7 +31,7 @@ html, body {
   align-items: center;
 }
 
-/* ================= 顶部个人卡片（更通透） ================= */
+/* 顶部个人卡片 */
 .hero-card {
   width: 100%;
   max-width: 780px;
@@ -61,7 +61,6 @@ html, body {
   border-color: rgba(170, 195, 255, 0.35);
   box-shadow: 0 24px 60px rgba(60, 90, 200, 0.2);
 }
-
 @keyframes hero-aura-rotate {
   0% { transform: rotate(0deg); }
   100% { transform: rotate(360deg); }
@@ -78,7 +77,6 @@ html, body {
   justify-content: center;
   z-index: 2;
 }
-
 .avatar-glow {
   position: absolute;
   inset: -6px;
@@ -94,12 +92,10 @@ html, body {
   animation: avatar-spin 5s linear infinite;
   opacity: 0.75;
 }
-
 @keyframes avatar-spin {
   0% { transform: rotate(0deg); }
   100% { transform: rotate(360deg); }
 }
-
 .avatar {
   position: relative;
   z-index: 2;
@@ -133,7 +129,6 @@ html, body {
   filter: drop-shadow(0 0 12px rgba(180, 205, 255, 0.45));
   animation: name-flow 4s linear infinite;
 }
-
 @keyframes name-flow {
   0% { background-position: 0% center; }
   100% { background-position: 220% center; }
@@ -147,7 +142,6 @@ html, body {
   color: #b4c2ff;
   letter-spacing: 1px;
 }
-
 .hero-hint {
   position: relative;
   z-index: 2;
@@ -157,7 +151,7 @@ html, body {
   letter-spacing: 1.5px;
 }
 
-/* ================= 标题 ================= */
+/* 标题 */
 .section-title {
   margin: 36px 0 20px;
   font-size: 12px;
@@ -166,7 +160,7 @@ html, body {
   text-align: center;
 }
 
-/* ================= 更透明的小卡片 ================= */
+/* 9 个小卡片网格 */
 .project-grid {
   width: 100%;
   max-width: 780px;
@@ -174,7 +168,6 @@ html, body {
   grid-template-columns: repeat(3, 1fr);
   gap: 14px;
 }
-
 .project-card {
   position: relative;
   display: flex;
@@ -193,7 +186,6 @@ html, body {
   transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
   overflow: hidden;
 }
-
 .project-card::before {
   content: "";
   position: absolute;
@@ -212,26 +204,23 @@ html, body {
   border-color: rgba(175, 200, 255, 0.38);
   box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
 }
-
 .project-icon {
   font-size: 26px;
   margin-bottom: 8px;
   filter: drop-shadow(0 0 8px rgba(140, 170, 255, 0.35));
 }
-
 .project-card h3 {
   margin: 0 0 4px;
   font-size: 14px;
   color: #fff;
 }
-
 .project-card p {
   margin: 0;
   font-size: 11px;
   color: #93a3c7;
 }
 
-/* ================= 底部社交 ================= */
+/* 底部社交 */
 .social-row {
   margin-top: 30px;
   display: flex;
@@ -239,7 +228,6 @@ html, body {
   flex-wrap: wrap;
   justify-content: center;
 }
-
 .social-btn {
   padding: 8px 16px;
   border-radius: 9px;
@@ -267,7 +255,6 @@ html, body {
   .avatar { width: 70px; height: 70px; font-size: 28px; }
   .avatar-wrap { width: 78px; height: 78px; }
 }
-
 @media (max-width: 420px) {
   .project-grid { grid-template-columns: 1fr; }
 }
