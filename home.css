@@ -31,18 +31,18 @@ html, body {
   align-items: center;
 }
 
-/* ================= 顶部个人卡片 ================= */
+/* ================= 顶部个人卡片（更通透） ================= */
 .hero-card {
   width: 100%;
   max-width: 780px;
   padding: 34px 22px 28px;
   border-radius: 20px;
-  background: rgba(15, 21, 38, 0.62);
-  border: 1px solid rgba(150, 175, 255, 0.14);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: rgba(12, 18, 34, 0.36);
+  border: 1px solid rgba(160, 190, 255, 0.18);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   text-align: center;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.35);
   transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
   position: relative;
   overflow: hidden;
@@ -51,15 +51,15 @@ html, body {
   content: "";
   position: absolute;
   inset: -40%;
-  background: conic-gradient(from 0deg, transparent 0%, rgba(140, 158, 255, 0.14) 20%, rgba(230, 195, 103, 0.18) 45%, transparent 70%);
+  background: conic-gradient(from 0deg, transparent 0%, rgba(140, 158, 255, 0.1) 20%, rgba(230, 195, 103, 0.14) 45%, transparent 70%);
   animation: hero-aura-rotate 9s linear infinite;
   pointer-events: none;
   z-index: 0;
 }
 .hero-card:hover {
   transform: translateY(-4px);
-  border-color: rgba(160, 185, 255, 0.3);
-  box-shadow: 0 24px 60px rgba(60, 90, 200, 0.18);
+  border-color: rgba(170, 195, 255, 0.35);
+  box-shadow: 0 24px 60px rgba(60, 90, 200, 0.2);
 }
 
 @keyframes hero-aura-rotate {
@@ -85,14 +85,14 @@ html, body {
   border-radius: 50%;
   background: conic-gradient(
     from 0deg,
-    rgba(140, 158, 255, 0.9),
-    rgba(230, 195, 103, 0.9),
-    rgba(199, 146, 234, 0.9),
-    rgba(140, 158, 255, 0.9)
+    rgba(140, 158, 255, 0.85),
+    rgba(230, 195, 103, 0.85),
+    rgba(199, 146, 234, 0.85),
+    rgba(140, 158, 255, 0.85)
   );
   filter: blur(8px);
   animation: avatar-spin 5s linear infinite;
-  opacity: 0.85;
+  opacity: 0.75;
 }
 
 @keyframes avatar-spin {
@@ -106,15 +106,15 @@ html, body {
   width: 84px;
   height: 84px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #8c9eff 0%, #c792ea 100%);
+  background: linear-gradient(135deg, rgba(140, 158, 255, 0.9) 0%, rgba(199, 146, 234, 0.9) 100%);
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 34px;
   font-weight: bold;
   color: #fff;
-  box-shadow: 0 0 22px rgba(140, 158, 255, 0.45);
-  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 0 22px rgba(140, 158, 255, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.3);
 }
 
 /* 姓名流光 */
@@ -144,7 +144,7 @@ html, body {
   z-index: 2;
   margin: 0 0 10px;
   font-size: 14px;
-  color: #a8b6ff;
+  color: #b4c2ff;
   letter-spacing: 1px;
 }
 
@@ -153,7 +153,7 @@ html, body {
   z-index: 2;
   margin: 0;
   font-size: 12px;
-  color: #7c8eb8;
+  color: #8b9cc4;
   letter-spacing: 1.5px;
 }
 
@@ -162,11 +162,11 @@ html, body {
   margin: 36px 0 20px;
   font-size: 12px;
   letter-spacing: 4px;
-  color: #7c89ab;
+  color: #8b97b8;
   text-align: center;
 }
 
-/* ================= 紧凑小卡片 ================= */
+/* ================= 更透明的小卡片 ================= */
 .project-grid {
   width: 100%;
   max-width: 780px;
@@ -184,10 +184,10 @@ html, body {
   text-align: center;
   padding: 18px 12px;
   border-radius: 14px;
-  background: rgba(15, 21, 38, 0.58);
-  border: 1px solid rgba(150, 175, 255, 0.12);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  background: rgba(12, 18, 34, 0.34);
+  border: 1px solid rgba(160, 190, 255, 0.14);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   text-decoration: none;
   color: #e8edf9;
   transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
@@ -200,7 +200,7 @@ html, body {
   top: 0; left: 12%; right: 12%;
   height: 2px;
   border-radius: 2px;
-  opacity: 0.9;
+  opacity: 0.85;
 }
 .accent-blue::before { background: linear-gradient(90deg, transparent, #6f8cff, transparent); }
 .accent-green::before { background: linear-gradient(90deg, transparent, #3dd6b5, transparent); }
@@ -208,9 +208,9 @@ html, body {
 
 .project-card:hover {
   transform: translateY(-4px);
-  background: rgba(26, 34, 58, 0.78);
-  border-color: rgba(165, 190, 255, 0.32);
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.55);
+  background: rgba(28, 38, 66, 0.58);
+  border-color: rgba(175, 200, 255, 0.38);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
 }
 
 .project-icon {
@@ -228,7 +228,7 @@ html, body {
 .project-card p {
   margin: 0;
   font-size: 11px;
-  color: #8b99bb;
+  color: #93a3c7;
 }
 
 /* ================= 底部社交 ================= */
@@ -243,20 +243,21 @@ html, body {
 .social-btn {
   padding: 8px 16px;
   border-radius: 9px;
-  background: rgba(16, 24, 44, 0.68);
-  border: 1px solid rgba(150, 175, 255, 0.16);
-  color: #cdd8f5;
+  background: rgba(14, 22, 42, 0.42);
+  border: 1px solid rgba(160, 190, 255, 0.2);
+  color: #d6e0f8;
   text-decoration: none;
   font-size: 12px;
   letter-spacing: 1px;
   transition: all 0.25s ease;
+  backdrop-filter: blur(6px);
 }
 .social-btn:hover {
-  background: rgba(45, 60, 100, 0.75);
-  border-color: rgba(165, 190, 255, 0.4);
+  background: rgba(45, 60, 100, 0.58);
+  border-color: rgba(175, 200, 255, 0.45);
   color: #fff;
   transform: translateY(-2px);
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
 }
 
 @media (max-width: 700px) {
