@@ -16,7 +16,16 @@ async function init() {
     state.data = await res.json();
   } catch (err) {
     console.error(err);
-    $("grid").innerHTML = `<p class="empty">数据加载失败：${err.message}</p>`;
+    // 如果 JS 加载失败，保留静态 HTML 内容，不清空，只在顶部加个提示
+    const grid = $("grid");
+    if (grid) {
+      const tip = document.createElement("p");
+      tip.className = "empty";
+      tip.style.color = "#ffb84d";
+      tip.style.padding = "10px";
+      tip.textContent = "动态数据加载失败，当前显示静态列表。请检查网络后刷新。";
+      grid.prepend(tip);
+    }
     return;
   }
 
@@ -134,7 +143,7 @@ function render() {
     card.className = "card";
     card.innerHTML = `
       ${it.thumb
-        ? `<img class="card-thumb" src="${escapeAttr(it.thumb)}" alt="cover" loading="lazy" />`
+        ? `<img class="card-thumb" src="${escapeAttr(it.thumb)}" alt="${escapeAttr(it.title)}" loading="lazy" />`
         : `<div class="card-thumb"></div>`}
       <div class="card-body">
         <h3>${escapeHtml(it.title)}</h3>
