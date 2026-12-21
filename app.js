@@ -16,22 +16,11 @@ async function init() {
     state.data = await res.json();
   } catch (err) {
     console.error(err);
-    // 如果 JS 加载失败，保留静态 HTML 内容，不清空，只在顶部加个提示
-    const grid = $("grid");
-    if (grid) {
-      const tip = document.createElement("p");
-      tip.className = "empty";
-      tip.style.color = "#ffb84d";
-      tip.style.padding = "10px";
-      tip.textContent = "动态数据加载失败，当前显示静态列表。请检查网络后刷新。";
-      grid.prepend(tip);
-    }
     return;
   }
 
   state.items = state.data.items || [];
 
-  // 分类切换
   document.querySelectorAll(".nav-item[data-cat]").forEach(link => {
     link.addEventListener("click", (e) => {
       e.preventDefault();
@@ -43,7 +32,6 @@ async function init() {
     });
   });
 
-  // 关于我们弹窗
   const aboutBtn = $("about-btn");
   if (aboutBtn) {
     aboutBtn.addEventListener("click", (e) => {
@@ -55,7 +43,6 @@ async function init() {
   if ($("about-close")) $("about-close").addEventListener("click", closeAboutModal);
   if ($("about-backdrop")) $("about-backdrop").addEventListener("click", closeAboutModal);
 
-  // 复制邮箱
   if ($("copy-email-btn")) {
     $("copy-email-btn").addEventListener("click", () => {
       const email = "shannxi@yeah.net";
@@ -71,7 +58,6 @@ async function init() {
     });
   }
 
-  // 搜索
   if ($("search")) {
     $("search").addEventListener("input", (e) => {
       state.keyword = e.target.value.trim().toLowerCase();
@@ -80,7 +66,6 @@ async function init() {
     });
   }
 
-  // 弹窗关闭
   if ($("modal-close")) $("modal-close").addEventListener("click", closeModal);
   if ($("modal-backdrop")) $("modal-backdrop").addEventListener("click", closeModal);
 
@@ -91,9 +76,14 @@ async function init() {
     }
   });
 
-  if ($("site-main-title")) {
-    // 标题解码可以留给 home.js 或简单跳过
-  }
+  // 给预渲染卡片绑定点击事件（只绑一次）
+  document.querySelectorAll("#grid .card").forEach(card => {
+    const id = card.getAttribute("data-id");
+    card.addEventListener("click", () => {
+      const it = state.items.find(x => String(x.id) === String(id));
+      if (it) openModal(it);
+    });
+  });
 
   render();
 }
@@ -133,29 +123,18 @@ function render() {
 
   const startIdx = (state.currentPage - 1) * state.pageSize;
   const pageItems = allItems.slice(startIdx, startIdx + state.pageSize);
+  const visibleIds = new Set(pageItems.map(it => String(it.id)));
+
+  // 控制预渲染卡片显示/隐藏
+  grid.querySelectorAll(".card").forEach(card => {
+    const id = String(card.getAttribute("data-id"));
+    card.style.display = visibleIds.has(id) ? "flex" : "none";
+  });
 
   if ($("count-text")) $("count-text").textContent = `共 ${allItems.length} 项`;
   if ($("empty")) $("empty").hidden = allItems.length !== 0;
 
-  grid.innerHTML = "";
-  pageItems.forEach((it) => {
-    const card = document.createElement("article");
-    card.className = "card";
-    card.innerHTML = `
-      ${it.thumb
-        ? `<img class="card-thumb" src="${escapeAttr(it.thumb)}" alt="${escapeAttr(it.title)}" loading="lazy" />`
-        : `<div class="card-thumb"></div>`}
-      <div class="card-body">
-        <h3>${escapeHtml(it.title)}</h3>
-        <p>${escapeHtml(it.intro || "")}</p>
-      </div>
-    `;
-    card.addEventListener("click", () => openModal(it));
-    grid.appendChild(card);
-  });
-
   renderPagination(totalPages);
-  window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
 function renderPagination(totalPages) {
@@ -189,13 +168,10 @@ function renderPagination(totalPages) {
   } else {
     pages.push(1);
     if (cur > 3) pages.push("...");
-
     let start = Math.max(2, cur - 1);
     let end = Math.min(totalPages - 1, cur + 1);
-
     if (cur <= 3) { start = 2; end = 4; }
     else if (cur >= totalPages - 2) { start = totalPages - 3; end = totalPages - 1; }
-
     for (let i = start; i <= end; i++) pages.push(i);
     if (end < totalPages - 1) pages.push("...");
     pages.push(totalPages);
@@ -223,7 +199,6 @@ function renderPagination(totalPages) {
   jumpBtn.textContent = "跳转 >>";
   jumpBtn.addEventListener("click", () => {
     jumpBtn.style.display = "none";
-
     const box = document.createElement("span");
     box.className = "jump-box";
     box.innerHTML = `
@@ -231,12 +206,10 @@ function renderPagination(totalPages) {
       <button class="jump-go">Go</button>
     `;
     container.appendChild(box);
-
     const input = box.querySelector(".jump-input");
     const goBtn = box.querySelector(".jump-go");
     input.focus();
     input.select();
-
     const doJump = () => {
       let val = parseInt(input.value, 10);
       if (isNaN(val)) val = cur;
@@ -244,7 +217,6 @@ function renderPagination(totalPages) {
       state.currentPage = val;
       render();
     };
-
     goBtn.addEventListener("click", doJump);
     input.addEventListener("keydown", (e) => {
       if (e.key === "Enter") doJump();
@@ -268,8 +240,7 @@ function openModal(it) {
   }
 
   $("m-tags").innerHTML = (it.tags || [])
-    .map((t) => `<span class="tag">${escapeHtml(t)}</span>`)
-    .join("");
+    .map((t) => `<span class="tag">${escapeHtml(t)}</span>`).join("");
 
   const galleryContainer = $("m-gallery");
   galleryContainer.innerHTML = "";
@@ -317,7 +288,6 @@ function escapeHtml(s = "") {
     "'": "&#39;"
   }[c]));
 }
-function escapeAttr(s = "") { return escapeHtml(s); }
 
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
