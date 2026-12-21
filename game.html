@@ -68,129 +68,22 @@
           <span class="panel-extra" id="count-text">共 15 项</span>
         </div>
       </div>
-      <div class="panel-body">
-        <!-- 静态预置列表：供搜索引擎爬虫直接抓取，JS 加载后会接管覆盖 -->
+            <div class="panel-body">
+        <!-- 预渲染列表：由 Eleventy 根据 items.json 自动生成 -->
         <div id="grid" class="item-grid">
-          <article class="card">
-            <div class="card-thumb"></div>
+          {% for it in items.items %}
+          <article class="card" data-id="{{ it.id }}">
+            {% if it.thumb %}
+              <img class="card-thumb" src="{{ it.thumb }}" alt="{{ it.title }}" loading="lazy" />
+            {% else %}
+              <div class="card-thumb"></div>
+            {% endif %}
             <div class="card-body">
-              <h3>阿尼玛</h3>
-              <p>《Anima》是一款第三人称动作 RPG，讲述了两个交织的命运：一位神秘的少女与传说中的怪物，以及一个被诅咒、永远流浪的永生灵魂。</p>
-              <a href="https://cloud.189.cn/t/eIFvmurqMrqq" target="_blank" rel="noopener noreferrer">查看下载链接</a>
+              <h3>{{ it.title }}</h3>
+              <p>{{ it.intro }}</p>
             </div>
           </article>
-          <article class="card">
-            <div class="card-thumb"></div>
-            <div class="card-body">
-              <h3>博德之门3</h3>
-              <p>《博德之门3》以史诗级叙事、深度策略战斗与高自由度探索，重新定义了CRPG的标杆。支持环境互动、非线性叙事与战术深度。</p>
-              <a href="https://cloud.189.cn/t/eYBFrqayqmqq" target="_blank" rel="noopener noreferrer">查看下载链接</a>
-            </div>
-          </article>
-          <article class="card">
-            <div class="card-thumb"></div>
-            <div class="card-body">
-              <h3>黑神话悟空 Black Myth: Wukong</h3>
-              <p>《黑神话：悟空》是以中国四大名著《西游记》为背景设定的西游题材单机动作角色扮演游戏，玩家将扮演“天命人”踏上西游之路。</p>
-              <a href="https://cloud.189.cn/t/AzqEvyEfEf2i" target="_blank" rel="noopener noreferrer">查看下载链接</a>
-            </div>
-          </article>
-          <article class="card">
-            <div class="card-thumb"></div>
-            <div class="card-body">
-              <h3>鬼泣5 Devil May Cry V</h3>
-              <p>《鬼泣5》是动作游戏经典系列新作，尼禄、但丁与V三位主角迎战恶魔之王尤里曾，拥有华丽的连招与爽快的战斗体验。</p>
-              <a href="https://cloud.189.cn/t/AZvYruI7n6Rn" target="_blank" rel="noopener noreferrer">查看下载链接</a>
-            </div>
-          </article>
-          <article class="card">
-            <div class="card-thumb"></div>
-            <div class="card-body">
-              <h3>荒野大镖客2 Red Dead Redemption 2</h3>
-              <p>《荒野大镖客2》是Rockstar Games发行的动作冒险开放世界游戏，讲述亚瑟·摩根和范德林德帮派在19世纪美国西部的亡命之旅。</p>
-              <a href="https://cloud.189.cn/t/fAZfqiqieM3q" target="_blank" rel="noopener noreferrer">查看下载链接</a>
-            </div>
-          </article>
-          <article class="card">
-            <div class="card-thumb"></div>
-            <div class="card-body">
-              <h3>碧蓝幻想Relink</h3>
-              <p>《碧蓝幻想Relink》是Cygames开发的角色扮演动作游戏，玩家带领性格迥异的角色们在空之世界展开冒险。</p>
-              <a href="https://cloud.189.cn/t/aQzaamZF3Qvq" target="_blank" rel="noopener noreferrer">查看下载链接</a>
-            </div>
-          </article>
-          <article class="card">
-            <div class="card-thumb"></div>
-            <div class="card-body">
-              <h3>尼尔：机械纪元 NieR: Automata</h3>
-              <p>《尼尔：机械纪元》是由史克威尔艾尼克斯与白金工作室联合开发的动作冒险游戏，讲述被机械生命体赶出地球的人类反攻的故事。</p>
-              <a href="https://cloud.189.cn/t/N32eUzF3mUji" target="_blank" rel="noopener noreferrer">查看下载链接</a>
-            </div>
-          </article>
-          <article class="card">
-            <div class="card-thumb"></div>
-            <div class="card-body">
-              <h3>女神异闻录5：皇家版 Persona 5 The Royal</h3>
-              <p>《女神异闻录5皇家版》是ATLUS旗下角色扮演游戏的加强版，追加第3学期、新角色、新强敌以及更多乐曲。</p>
-              <a href="https://cloud.189.cn/t/R7zuEjQfqyAr" target="_blank" rel="noopener noreferrer">查看下载链接</a>
-            </div>
-          </article>
-          <article class="card">
-            <div class="card-thumb"></div>
-            <div class="card-body">
-              <h3>怪物猎人：崛起 Monster Hunter Rise</h3>
-              <p>《怪物猎人：崛起》为狩猎掀起全新风潮，玩家可在全新原野中自由驰骋，对抗未知的全新怪物。</p>
-              <a href="https://cloud.189.cn/t/zEZnQbniqiae" target="_blank" rel="noopener noreferrer">查看下载链接</a>
-            </div>
-          </article>
-          <article class="card">
-            <div class="card-thumb"></div>
-            <div class="card-body">
-              <h3>刺客信条 枭雄</h3>
-              <p>《刺客信条：枭雄》背景设定在1868年工业革命巅峰的伦敦，玩家将操控雅各和伊薇·弗莱姐弟，为底层群众而战。</p>
-              <a href="https://cloud.189.cn/t/jamQFf3YFNza" target="_blank" rel="noopener noreferrer">查看下载链接</a>
-            </div>
-          </article>
-          <article class="card">
-            <div class="card-thumb"></div>
-            <div class="card-body">
-              <h3>暗黑破坏神2重制版 Diablo II Remastered</h3>
-              <p>《暗黑破坏神 II：狱火重生》是经典动作角色扮演游戏《暗黑破坏神II》的重制版本，支持4K画质与共享进度。</p>
-              <a href="https://cloud.189.cn/t/beEBFv2mqqii" target="_blank" rel="noopener noreferrer">查看下载链接</a>
-            </div>
-          </article>
-          <article class="card">
-            <div class="card-thumb"></div>
-            <div class="card-body">
-              <h3>Hades</h3>
-              <p>《哈迪斯》由Supergiant Games打造，融合独特手绘美术与快节奏硬核动作玩法，是一款高口碑 Roguelike 地牢游戏。</p>
-              <a href="https://cloud.189.cn/t/uai2yqJBF7Rb" target="_blank" rel="noopener noreferrer">查看下载链接</a>
-            </div>
-          </article>
-          <article class="card">
-            <div class="card-thumb"></div>
-            <div class="card-body">
-              <h3>Hades 2</h3>
-              <p>《哈迪斯2》是备受好评的地下城类动作游戏续作，玩家将在冥界之外战斗，驾驭黑暗巫术，对抗时之泰坦。</p>
-              <a href="https://cloud.189.cn/t/RJFNVr3qIZJ3" target="_blank" rel="noopener noreferrer">查看下载链接</a>
-            </div>
-          </article>
-          <article class="card">
-            <div class="card-thumb"></div>
-            <div class="card-body">
-              <h3>古剑奇谭三</h3>
-              <p>《古剑奇谭三：梦付千秋星垂野》是上海烛龙研发的3D全即时制单机角色扮演游戏，以写实唯美风格描绘广阔山川河岳。</p>
-              <a href="https://cloud.189.cn/t/jQrMVr3UFNna" target="_blank" rel="noopener noreferrer">查看下载链接</a>
-            </div>
-          </article>
-          <article class="card">
-            <div class="card-thumb"></div>
-            <div class="card-body">
-              <h3>帝国时代2 Age of Empires II</h3>
-              <p>《帝国时代2高清版》包含原版及征服者全部单机战役，经典即时战略游戏，支持Steam平台在线对战。</p>
-              <a href="https://cloud.189.cn/t/QRF7viqYz26z" target="_blank" rel="noopener noreferrer">查看下载链接</a>
-            </div>
-          </article>
+          {% endfor %}
         </div>
         <p id="empty" class="empty" hidden>没有找到相关资源</p>
         <div id="pagination" class="pagination"></div>
