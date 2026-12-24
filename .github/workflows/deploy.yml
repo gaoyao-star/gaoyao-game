@@ -31,7 +31,10 @@ jobs:
 
       - name: Build with Eleventy
         run: npm run build
-
+        
+      - name: Generate IndexNow key file
+        run: echo "${{ secrets.INDEXNOW_KEY }}" > _site/${{ secrets.INDEXNOW_KEY }}.txt
+      
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
