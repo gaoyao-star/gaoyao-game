@@ -368,37 +368,6 @@ html, body {
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
-
-/* 下载按钮另起一行，避免被挤压成竖条 */
-.card-link-row {
-  display: flex;
-  justify-content: flex-end;
-  margin-top: 0;
-  padding-left: 0;
-  width: 100%;
-}
-
-.card-download-link {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 4px 12px;
-  font-size: 12px;
-  font-weight: bold;
-  color: #fff9e6;
-  text-decoration: none;
-  border-radius: 6px;
-  background: linear-gradient(135deg, rgba(185, 130, 50, 0.85) 0%, rgba(120, 78, 25, 0.92) 100%);
-  border: 1px solid rgba(255, 224, 150, 0.45);
-  white-space: nowrap;
-  transition: all 0.2s ease;
-}
-
-.card-download-link:hover {
-  border-color: rgba(255, 235, 180, 0.9);
-  transform: translateY(-1px);
-}
-
 /* 分页 */
 .pagination {
   display: flex;
