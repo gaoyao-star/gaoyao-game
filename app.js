@@ -76,15 +76,6 @@ async function init() {
     }
   });
 
-  // 给预渲染卡片绑定点击事件（只绑一次）
-  document.querySelectorAll("#grid .card").forEach(card => {
-    const id = card.getAttribute("data-id");
-    card.addEventListener("click", () => {
-      const it = state.items.find(x => String(x.id) === String(id));
-      if (it) openModal(it);
-    });
-  });
-
   render();
 }
 
