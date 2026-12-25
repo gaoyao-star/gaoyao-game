@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <!-- 深空蓝紫底 -->
+    <radialGradient id="bgGrad" cx="50%" cy="42%" r="70%">
+      <stop offset="0%" stop-color="#10182f"/>
+      <stop offset="65%" stop-color="#080d1c"/>
+      <stop offset="100%" stop-color="#04070f"/>
+    </radialGradient>
+
+    <!-- 手柄紫粉渐变 -->
+    <linearGradient id="padGrad" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#a66bff"/>
+      <stop offset="50%" stop-color="#8a4df5"/>
+      <stop offset="100%" stop-color="#6d2fd8"/>
+    </linearGradient>
+
+    <!-- 柔和发光 -->
+    <filter id="softGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="10" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- 圆角方形深色背景 -->
+  <rect width="256" height="256" rx="56" fill="url(#bgGrad)"/>
+
+  <!-- 朦胧紫色光晕 -->
+  <circle cx="128" cy="132" r="72" fill="#8a4df5" opacity="0.16" filter="url(#softGlow)"/>
+
+  <!-- 游戏手柄主体 -->
+  <g filter="url(#softGlow)">
+    <!-- 左右握把 -->
+    <path d="M86 88
+             C58 90 42 118 46 154
+             C50 182 72 190 90 172
+             L102 158
+             L128 154
+             L154 158
+             L166 172
+             C184 190 206 182 210 154
+             C214 118 198 90 170 88 Z"
+          fill="url(#padGrad)"/>
+
+    <!-- 中间高光区域 -->
+    <ellipse cx="128" cy="114" rx="42" ry="20" fill="#ffffff" opacity="0.1"/>
+
+    <!-- 左侧十字键（浅紫） -->
+    <rect x="74" y="110" width="11" height="30" rx="5" fill="#cfc1ff" opacity="0.85"/>
+    <rect x="64" y="120" width="31" height="10" rx="5" fill="#cfc1ff" opacity="0.85"/>
+
+    <!-- 中间两颗小圆键 -->
+    <circle cx="114" cy="144" r="6" fill="#b79dff" opacity="0.85"/>
+    <circle cx="142" cy="144" r="6" fill="#b79dff" opacity="0.85"/>
+
+    <!-- 右侧彩色功能键 -->
+    <circle cx="174" cy="105" r="7" fill="#ffd65c"/>
+    <circle cx="188" cy="118" r="7" fill="#ff6b7a"/>
+    <circle cx="174" cy="131" r="7" fill="#4fd1ff"/>
+    <circle cx="160" cy="118" r="7" fill="#4be08f"/>
+
+    <!-- 顶部小点 -->
+    <circle cx="128" cy="94" r="3.5" fill="#fff3c4" opacity="0.9"/>
+  </g>
+</svg>
