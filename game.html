@@ -76,21 +76,28 @@ permalink: /game.html
       </div>
             <div class="panel-body">
         <!-- 预渲染列表：由 Eleventy 根据 items.json 自动生成 -->
-        <div id="grid" class="item-grid">
-          {% for it in items.items %}
-          <article class="card" data-id="{{ it.id }}">
-            {% if it.thumb %}
-              <img class="card-thumb" src="{{ it.thumb }}" alt="{{ it.title }}" loading="lazy" />
-            {% else %}
-              <div class="card-thumb"></div>
-            {% endif %}
-            <div class="card-body">
-              <h3>{{ it.title }}</h3>
-              <p>{{ it.intro }}</p>
-            </div>
-          </article>
-          {% endfor %}
-        </div>
+    <div id="grid" class="item-grid">
+  {% for it in items.items %}
+  <article class="card" data-id="{{ it.id }}">
+    <a class="card-main-link" href="games/{{ it.id }}.html">
+      {% if it.thumb %}
+        <img class="card-thumb" src="{{ it.thumb }}" alt="{{ it.title }}" loading="lazy" />
+      {% else %}
+        <div class="card-thumb"></div>
+      {% endif %}
+      <div class="card-body">
+        <h3>{{ it.title }}</h3>
+        <p>{{ it.intro }}</p>
+      </div>
+    </a>
+    {% if it.link %}
+    <div class="card-link-row">
+      <a class="card-download-link" href="{{ it.link }}" target="_blank" rel="nofollow noopener noreferrer">前往下载 →</a>
+    </div>
+    {% endif %}
+  </article>
+  {% endfor %}
+</div>
         <p id="empty" class="empty" hidden>没有找到相关资源</p>
         <div id="pagination" class="pagination"></div>
       </div>
