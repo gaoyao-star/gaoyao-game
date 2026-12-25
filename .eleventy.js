@@ -17,7 +17,7 @@ module.exports = function(eleventyConfig) {
   eleventyConfig.addPassthroughCopy("icons");
   eleventyConfig.addPassthroughCopy("images");
   eleventyConfig.addPassthroughCopy("thumbs");
-  eleventyConfig.addPassthroughCopy("sitemap.xml");
+  
   
   eleventyConfig.ignores.add("_site/**");
   eleventyConfig.ignores.add("node_modules/**");
