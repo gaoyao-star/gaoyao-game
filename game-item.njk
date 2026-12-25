@@ -1,0 +1,58 @@
+---
+pagination:
+  data: items.items
+  size: 1
+  alias: item
+permalink: "/games/{{ item.id }}.html"
+layout: false
+---
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>{{ item.title }} - 高尧的资源网站</title>
+  <meta name="description" content="{{ item.intro | truncate(120) }}" />
+  <link rel="stylesheet" href="../home.css" />
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+  <canvas id="galaxy-canvas"></canvas>
+
+  <main class="main-container">
+    <div class="panel">
+      <div class="panel-header">
+        <span class="panel-title">▌ {{ item.title }}</span>
+        <a href="../game.html" style="color:#e6c367;text-decoration:none;font-size:13px;">← 返回资源站</a>
+      </div>
+      <div class="panel-body">
+        {% if item.image or item.thumb %}
+        <img src="../{{ item.image or item.thumb }}" alt="{{ item.title }}" style="width:100%;border-radius:10px;margin-bottom:16px;" />
+        {% endif %}
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;">
+          {% for tag in item.tags %}
+          <span class="tag">{{ tag }}</span>
+          {% endfor %}
+        </div>
+        <p class="modal-desc">{{ item.intro }}</p>
+
+        {% if item.gallery and item.gallery.length %}
+        <div class="m-gallery">
+          {% for src in item.gallery %}
+          <img src="../{{ src }}" alt="{{ item.title }} 截图" loading="lazy" />
+          {% endfor %}
+        </div>
+        {% endif %}
+
+        {% if item.link %}
+        <div class="modal-actions">
+          <a class="btn-compact" href="{{ item.link }}" target="_blank" rel="nofollow noopener noreferrer">前往下载 / 查看 →</a>
+        </div>
+        {% endif %}
+      </div>
+    </div>
+  </main>
+
+  <script src="../home.js"></script>
+</body>
+</html>
