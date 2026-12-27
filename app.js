@@ -10,6 +10,12 @@ const state = {
 const $ = (id) => document.getElementById(id);
 
 async function init() {
+    // 先同步隐藏第 1 页之后的卡片，避免首屏一次性加载 200 多张图
+  document.querySelectorAll("#grid .card").forEach((card, index) => {
+    if (index >= state.pageSize) {
+      card.style.display = "none";
+    }
+  });
   try {
     const res = await fetch("items.json", { cache: "no-cache" });
     if (!res.ok) throw new Error("items.json 加载失败");
