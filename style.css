@@ -892,3 +892,22 @@ html, body {
   .about-content h2 { font-size: 22px; }
   .email-link { font-size: 18px; }
 }
+#game-panel {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  overflow: visible;
+}
+
+#game-panel .panel-body {
+  padding: 0;
+}
+
+.game-count-row {
+  text-align: right;
+  margin-top: 12px;
+  color: #8a95ad;
+  font-size: 12px;
+}
