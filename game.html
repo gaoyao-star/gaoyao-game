@@ -76,37 +76,46 @@ permalink: /game.html
   <article class="card" data-id="{{ it.id }}">
     <a class="card-main-link" href="games/{{ it.id }}.html">
           {% if it.thumb_cdn %}
-            <img class="card-thumb"
-                 src="{{ it.thumb_cdn }}"
-                 data-fallback="{{ it.thumb }}"
-                 onerror="this.onerror=null;this.src=this.dataset.fallback;"
-                 alt="{{ it.title }}"
-                 loading="lazy"
-                 referrerpolicy="no-referrer" />
-          {% elif it.thumb %}
-            <img class="card-thumb"
-                 src="{{ it.thumb }}"
-                 alt="{{ it.title }}"
-                 loading="lazy" />
-          {% else %}
-            <div class="card-thumb"></div>
-          {% endif %}
-      <div class="card-body">
-        <h3>{{ it.title }}</h3>
-        <p>{{ it.intro }}</p>
-      </div>
-    </a>
-  </article>
-  {% endfor %}
-</div>
-        <div class="panel" id="game-panel">
-  <div class="panel-body">
-    <div id="grid" class="item-grid"></div>
+    <div class="panel" id="game-panel">
+      <div class="panel-body">
+        <div id="grid" class="item-grid">
+          {% for it in items.items %}
+          <article class="card" data-id="{{ it.id }}">
+            <a class="card-main-link" href="games/{{ it.id }}.html">
+              {% if it.thumb_cdn %}
+                <img class="card-thumb"
+                     src="{{ it.thumb_cdn }}"
+                     data-fallback="{{ it.thumb }}"
+                     onerror="this.onerror=null;this.src=this.dataset.fallback;"
+                     alt="{{ it.title }}"
+                     loading="lazy"
+                     referrerpolicy="no-referrer" />
+              {% elif it.thumb %}
+                <img class="card-thumb"
+                     src="{{ it.thumb }}"
+                     alt="{{ it.title }}"
+                     loading="lazy" />
+              {% else %}
+                <div class="card-thumb"></div>
+              {% endif %}
+              <div class="card-body">
+                <h3>{{ it.title }}</h3>
+                <p>{{ it.intro }}</p>
+              </div>
+            </a>
+          </article>
+          {% endfor %}
+        </div>
+
         <p id="empty" class="empty" hidden>没有找到相关资源</p>
+
+        <div class="game-count-row">
+          <span class="panel-extra" id="count-text">共 0 项</span>
+        </div>
+
         <div id="pagination" class="pagination"></div>
       </div>
     </div>
-
     <div class="panel friend-links-panel">
       <div class="panel-header">
         <span class="panel-title">▌ 友情链接 / 常用资源站</span>
