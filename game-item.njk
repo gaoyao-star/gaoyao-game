@@ -31,7 +31,7 @@ layout: false
       </div>
       <div class="panel-body">
         {% if item.image or item.thumb %}
-        <img src="../{{ item.image or item.thumb }}" alt="{{ item.title }}" style="width:100%;border-radius:10px;margin-bottom:16px;" />
+        <img src="../{{ item.image or item.thumb }}" alt="{{ item.title }}" loading="lazy" style="width:100%;border-radius:10px;margin-bottom:16px;" />
         {% endif %}
         <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;">
           {% for tag in item.tags %}
