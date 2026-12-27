@@ -10,14 +10,15 @@ permalink: /game.html
   <meta name="description" content="高尧的资源网站游戏分享专区，整理多款热门单机与休闲游戏的详细介绍、版本说明及下载链接，分类清晰，持续更新。">
   <title>游戏分享与下载 - 高尧的资源网站</title>
   <meta name="google-site-verification" content="NmCvOtRLswWqa8N2WE1BSs3xyzIRx9PtcYtl3_G79CE" />
+
   <link rel="icon" type="image/png" sizes="192x192" href="icons/game-icon-192.png" />
   <link rel="shortcut icon" href="favicon.ico" />
   <link rel="apple-touch-icon" href="icons/game-icon-192.png" />
   <link rel="manifest" href="manifest.json" />
-  <link rel="apple-touch-icon" href="icons/icon-192.png" />
-  <!-- 使用首页的银河背景样式 -->
+
   <link rel="stylesheet" href="home.css" />
   <link rel="stylesheet" href="style.css" />
+
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -30,7 +31,7 @@ permalink: /game.html
 </head>
 <body>
 
-  <!-- 🌌 与首页一致的银河流星画布 -->
+  <!-- 🌌 银河 + 流星背景画布 -->
   <canvas id="galaxy-canvas"></canvas>
 
   <header class="site-header">
@@ -67,15 +68,7 @@ permalink: /game.html
   </nav>
 
   <main class="main-container">
-    <div class="panel">
-
-            <div class="panel-body">
-        <!-- 预渲染列表：由 Eleventy 根据 items.json 自动生成 -->
-    <div id="grid" class="item-grid">
-  {% for it in items.items %}
-  <article class="card" data-id="{{ it.id }}">
-    <a class="card-main-link" href="games/{{ it.id }}.html">
-          {% if it.thumb_cdn %}
+    <!-- 资源列表（透明面板，无顶部标题条） -->
     <div class="panel" id="game-panel">
       <div class="panel-body">
         <div id="grid" class="item-grid">
@@ -116,6 +109,8 @@ permalink: /game.html
         <div id="pagination" class="pagination"></div>
       </div>
     </div>
+
+    <!-- 友情链接 -->
     <div class="panel friend-links-panel">
       <div class="panel-header">
         <span class="panel-title">▌ 友情链接 / 常用资源站</span>
@@ -162,6 +157,7 @@ permalink: /game.html
       </div>
     </div>
 
+    <!-- 留言板 -->
     <div class="panel comments-panel">
       <div class="panel-header">
         <span class="panel-title">▌ 留言板 / 讨论区</span>
@@ -217,24 +213,23 @@ permalink: /game.html
     </div>
   </div>
 
-  <!-- Giscus 留言板脚本（绑定 Discussion #5） -->
-<script src="https://giscus.app/client.js"
-        data-repo="gaoyao-star/gaoyao-game"
-        data-repo-id="R_kgDOWMY_Ag"
-        data-category="General"
-        data-category-id="DIC_kwDOWMY_As4DNgyy"
-        data-mapping="pathname"
-        data-strict="0"
-        data-reactions-enabled="1"
-        data-emit-metadata="0"
-        data-input-position="bottom"
-        data-theme="transparent_dark"
-        data-lang="zh-CN"
-        crossorigin="anonymous"
-        async>
-</script>
+  <!-- Giscus 留言板脚本 -->
+  <script src="https://giscus.app/client.js"
+          data-repo="gaoyao-star/gaoyao-game"
+          data-repo-id="R_kgDOWMY_Ag"
+          data-category="General"
+          data-category-id="DIC_kwDOWMY_As4DNgyy"
+          data-mapping="pathname"
+          data-strict="0"
+          data-reactions-enabled="1"
+          data-emit-metadata="0"
+          data-input-position="bottom"
+          data-theme="transparent_dark"
+          data-lang="zh-CN"
+          crossorigin="anonymous"
+          async>
+  </script>
 
-  <!-- 先加载首页背景脚本 home.js（负责 galaxy-canvas 银河流星），再加载资源站逻辑 app.js -->
   <script src="home.js"></script>
   <script src="app.js"></script>
 </body>
