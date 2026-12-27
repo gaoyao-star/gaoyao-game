@@ -80,11 +80,22 @@ permalink: /game.html
   {% for it in items.items %}
   <article class="card" data-id="{{ it.id }}">
     <a class="card-main-link" href="games/{{ it.id }}.html">
-      {% if it.thumb %}
-        <img class="card-thumb" src="{{ it.thumb }}" alt="{{ it.title }}" loading="lazy" />
-      {% else %}
-        <div class="card-thumb"></div>
-      {% endif %}
+          {% if it.thumb_cdn %}
+            <img class="card-thumb"
+                 src="{{ it.thumb_cdn }}"
+                 data-fallback="{{ it.thumb }}"
+                 onerror="this.onerror=null;this.src=this.dataset.fallback;"
+                 alt="{{ it.title }}"
+                 loading="lazy"
+                 referrerpolicy="no-referrer" />
+          {% elif it.thumb %}
+            <img class="card-thumb"
+                 src="{{ it.thumb }}"
+                 alt="{{ it.title }}"
+                 loading="lazy" />
+          {% else %}
+            <div class="card-thumb"></div>
+          {% endif %}
       <div class="card-body">
         <h3>{{ it.title }}</h3>
         <p>{{ it.intro }}</p>
