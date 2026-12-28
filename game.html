@@ -73,7 +73,7 @@ permalink: /game.html
       <div class="panel-body">
         <div id="grid" class="item-grid">
           {% for it in items.items %}
-          <article class="card" data-id="{{ it.id }}"{% if loop.index > 20 %} style="display:none"{% endif %}>
+          <article class="card" data-id="{{ it.id }}"{% if loop.index > 18 %} style="display:none"{% endif %}>
             <a class="card-main-link" href="games/{{ it.id }}.html">
               {% if it.thumb_cdn %}
                 <img class="card-thumb"
