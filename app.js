@@ -4,7 +4,7 @@ const state = {
   category: "全部",
   keyword: "",
   currentPage: 1,
-  pageSize: 18
+  pageSize: 20
 };
 
 const $ = (id) => document.getElementById(id);
