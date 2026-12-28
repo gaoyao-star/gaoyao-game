@@ -7,7 +7,9 @@
   --text-light: #e6c367;
   --text-muted: #8a95ad;
   --radius: 8px;
-  --container-width: 1440px;
+
+  /* 4 × 260 + 3 × 28 = 1124 */
+  --container-width: 1124px;
 }
 
 * { box-sizing: border-box; }
@@ -245,7 +247,7 @@ html, body {
 .main-container {
   max-width: var(--container-width);
   margin: 12px auto 36px auto;
-  padding: 0 16px;
+  padding: 0;
   position: relative;
   z-index: 1;
 }
@@ -299,20 +301,20 @@ html, body {
   font-size: 12px;
 }
 
-/* 暗金典藏图鉴海报墙：卡片缩小，4列但最大260宽 */
+/* 暗金图鉴海报墙：4×260 + 3×28 = 1124，贴边为0 */
 .item-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 28px 6px;
+  grid-template-columns: repeat(4, 260px);
+  gap: 36px 28px;
   justify-content: center;
   counter-reset: game-card;
 }
 
 .card {
   position: relative;
-  width: 100%;
+  width: 260px;
   max-width: 260px;
-  margin: 0 auto;
+  margin: 0;
   aspect-ratio: 3 / 4;
   padding: 5px;
   border-radius: 14px;
@@ -772,16 +774,42 @@ html, body {
 .comments-panel .panel-body { padding: 14px 18px; min-height: 140px; }
 .giscus { width: 100%; margin-top: -8px; }
 
-@media (max-width: 1200px) {
-  .item-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+/* 小于 1160px 时，容器自动加一点左右边距，防止贴屏幕边 */
+@media (max-width: 1160px) {
+  .main-container {
+    padding: 0 12px;
+  }
+}
+
+@media (max-width: 1140px) {
+  .item-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 30px 18px;
+  }
+  .card {
+    width: 100%;
+    max-width: 260px;
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 1000px) {
+  .item-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px 14px;
+  }
 }
 
 @media (max-width: 820px) {
   .item-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 28px 6px;
+    gap: 22px 10px;
   }
-  .card { border-radius: 12px; padding: 4px; max-width: none; }
+  .card {
+    border-radius: 12px;
+    padding: 4px;
+    max-width: none;
+  }
   .card-body { padding: 24px 8px 8px; }
   .card-body h3 { font-size: 13px; }
   .card::before { top: 9px; left: 9px; font-size: 9px; padding: 1px 6px; }
