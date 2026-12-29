@@ -835,3 +835,53 @@ html, body {
   .about-content h2 { font-size: 22px; }
   .email-link { font-size: 18px; }
 }
+/* 主下载 + 多个备用下载 */
+.download-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.download-main {
+  flex: 1 1 240px;
+  justify-content: center;
+}
+
+.btn-backup {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1 1 170px;
+  padding: 7px 14px;
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 0.5px;
+  color: #cbd5e6;
+  text-decoration: none;
+  border-radius: 6px;
+  background: rgba(16, 22, 38, 0.72);
+  border: 1px solid rgba(140, 170, 235, 0.28);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  transition: all 0.25s ease;
+  white-space: nowrap;
+}
+
+.btn-backup:hover {
+  transform: translateY(-2px);
+  color: #fff;
+  border-color: rgba(230, 195, 103, 0.65);
+  box-shadow: 0 4px 14px rgba(201, 160, 80, 0.2);
+}
+
+@media (max-width: 600px) {
+  .download-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .download-main,
+  .btn-backup {
+    width: 100%;
+  }
+}
