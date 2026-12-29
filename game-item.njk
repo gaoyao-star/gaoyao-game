@@ -13,10 +13,11 @@ layout: false
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>{{ item.title }} - 高尧的资源网站</title>
   <meta name="description" content="{{ item.intro | truncate(120) }}" />
-<link rel="icon" type="image/png" sizes="192x192" href="../icons/game-icon-192.png" />
-<link rel="shortcut icon" href="../favicon.ico" />
-<link rel="apple-touch-icon" href="../icons/game-icon-192.png" />
-  
+
+  <link rel="icon" type="image/png" sizes="192x192" href="../icons/game-icon-192.png" />
+  <link rel="shortcut icon" href="../favicon.ico" />
+  <link rel="apple-touch-icon" href="../icons/game-icon-192.png" />
+
   <link rel="stylesheet" href="../home.css" />
   <link rel="stylesheet" href="../style.css" />
 </head>
@@ -31,13 +32,18 @@ layout: false
       </div>
       <div class="panel-body">
         {% if item.image or item.thumb %}
-        <img src="../{{ item.image or item.thumb }}" alt="{{ item.title }}" loading="lazy" style="width:100%;border-radius:10px;margin-bottom:16px;" />
+        <img src="../{{ item.image or item.thumb }}"
+             alt="{{ item.title }}"
+             loading="lazy"
+             style="width:100%;border-radius:10px;margin-bottom:16px;" />
         {% endif %}
+
         <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;">
           {% for tag in item.tags %}
           <span class="tag">{{ tag }}</span>
           {% endfor %}
         </div>
+
         <p class="modal-desc">{{ item.intro }}</p>
 
         {% if item.gallery and item.gallery.length %}
@@ -48,9 +54,38 @@ layout: false
         </div>
         {% endif %}
 
-        {% if item.link %}
-        <div class="modal-actions">
-          <a class="btn-compact" href="{{ item.link }}" target="_blank" rel="nofollow noopener noreferrer">前往下载 / 查看 →</a>
+        {% if item.link or item.backup_link or (item.backup_links and item.backup_links.length) %}
+        <div class="download-actions">
+          {% if item.link %}
+          <a class="btn-compact download-main"
+             href="{{ item.link }}"
+             target="_blank"
+             rel="nofollow noopener noreferrer">
+            主下载地址 · 天翼网盘 →
+          </a>
+          {% endif %}
+
+          {% if item.backup_link %}
+          <a class="btn-backup"
+             href="{{ item.backup_link }}"
+             target="_blank"
+             rel="nofollow noopener noreferrer">
+            备用下载地址 →
+          </a>
+          {% endif %}
+
+          {% if item.backup_links and item.backup_links.length %}
+            {% for b in item.backup_links %}
+              {% set bUrl = b.url or b %}
+              {% set bName = b.name or ("备用下载地址 " ~ loop.index) %}
+              <a class="btn-backup"
+                 href="{{ bUrl }}"
+                 target="_blank"
+                 rel="nofollow noopener noreferrer">
+                {{ bName }} →
+              </a>
+            {% endfor %}
+          {% endif %}
         </div>
         {% endif %}
       </div>
