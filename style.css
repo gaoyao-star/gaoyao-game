@@ -895,6 +895,19 @@ html, body {
     font-size: 13px;
   }
 }
+.game-description {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px dashed rgba(201, 160, 80, 0.22);
+}
+
+.description-title {
+  margin: 0 0 10px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #e6c367;
+  text-shadow: 0 0 8px rgba(201, 160, 80, 0.3);
+}
 .game-requirements {
   margin-top: 18px;
   padding-top: 14px;
