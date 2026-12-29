@@ -44,8 +44,23 @@ layout: false
           {% endfor %}
         </div>
 
-        <p class="modal-desc">{{ item.intro }}</p>
+        {% if item.intro %}
+<p class="modal-desc">{{ item.intro }}</p>
+{% endif %}
 
+{% if item.description %}
+<div class="game-description">
+  <h3 class="description-title">▌ 游戏详细介绍</h3>
+  <p class="modal-desc">{{ item.description }}</p>
+</div>
+{% endif %}
+
+{% if item.min_req %}
+<div class="game-requirements">
+  <h3 class="description-title">▌ 最低配置要求</h3>
+  <p class="modal-desc">{{ item.min_req }}</p>
+</div>
+{% endif %}
         {% if item.gallery and item.gallery.length %}
         <div class="m-gallery">
           {% for src in item.gallery %}
