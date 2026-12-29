@@ -30,6 +30,7 @@ layout: false
         <span class="panel-title">▌ {{ item.title }}</span>
         <a href="../game.html" style="color:#e6c367;text-decoration:none;font-size:13px;">← 返回资源站</a>
       </div>
+
       <div class="panel-body">
         {% if item.image or item.thumb %}
         <img src="../{{ item.image or item.thumb }}"
@@ -38,69 +39,81 @@ layout: false
              style="width:100%;border-radius:10px;margin-bottom:16px;" />
         {% endif %}
 
-        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;">
+        {% if item.tags and item.tags.length %}
+        <div class="detail-tags">
           {% for tag in item.tags %}
           <span class="tag">{{ tag }}</span>
           {% endfor %}
         </div>
+        {% endif %}
 
         {% if item.intro %}
-<p class="modal-desc">{{ item.intro }}</p>
-{% endif %}
+        <div class="game-section">
+          <h3 class="description-title">▌ 游戏简介</h3>
+          <p class="modal-desc">{{ item.intro }}</p>
+        </div>
+        {% endif %}
 
-{% if item.description %}
-<div class="game-description">
-  <h3 class="description-title">▌ 游戏详细介绍</h3>
-  <p class="modal-desc">{{ item.description }}</p>
-</div>
-{% endif %}
+        {% if item.description %}
+        <div class="game-section">
+          <h3 class="description-title">▌ 游戏详细介绍</h3>
+          <p class="modal-desc">{{ item.description }}</p>
+        </div>
+        {% endif %}
 
-{% if item.min_req %}
-<div class="game-requirements">
-  <h3 class="description-title">▌ 最低配置要求</h3>
-  <p class="modal-desc">{{ item.min_req }}</p>
-</div>
-{% endif %}
+        {% if item.min_req %}
+        <div class="game-section">
+          <h3 class="description-title">▌ 最低配置要求</h3>
+          <p class="modal-desc">{{ item.min_req }}</p>
+        </div>
+        {% endif %}
+
         {% if item.gallery and item.gallery.length %}
-        <div class="m-gallery">
-          {% for src in item.gallery %}
-          <img src="../{{ src }}" alt="{{ item.title }} 截图" loading="lazy" />
-          {% endfor %}
+        <div class="game-section">
+          <h3 class="description-title">▌ 游戏截图</h3>
+          <div class="m-gallery">
+            {% for src in item.gallery %}
+            <img src="../{{ src }}" alt="{{ item.title }} 截图" loading="lazy" />
+            {% endfor %}
+          </div>
         </div>
         {% endif %}
 
         {% if item.link or item.backup_link or (item.backup_links and item.backup_links.length) %}
-        <div class="download-actions">
-          {% if item.link %}
-          <a class="btn-compact download-main"
-             href="{{ item.link }}"
-             target="_blank"
-             rel="nofollow noopener noreferrer">
-            主下载地址 →
-          </a>
-          {% endif %}
+        <div class="game-section download-section">
+          <h3 class="description-title">▌ 下载地址</h3>
+          <div class="download-actions">
+            {% if item.link %}
+            <a class="btn-compact download-main"
+               href="{{ item.link }}"
+               target="_blank"
+               rel="nofollow noopener noreferrer">
+              主下载地址 · 天翼网盘 →
+            </a>
+            {% endif %}
 
-          {% if item.backup_link %}
-          <a class="btn-backup"
-             href="{{ item.backup_link }}"
-             target="_blank"
-             rel="nofollow noopener noreferrer">
-            备用下载地址 →
-          </a>
-          {% endif %}
+            {% if item.backup_link %}
+            <a class="btn-backup"
+               href="{{ item.backup_link }}"
+               target="_blank"
+               rel="nofollow noopener noreferrer">
+              备用下载地址 →
+            </a>
+            {% endif %}
 
-          {% if item.backup_links and item.backup_links.length %}
-            {% for b in item.backup_links %}
-              {% set bUrl = b.url or b %}
-              {% set bName = b.name or ("备用下载地址 " ~ loop.index) %}
-              <a class="btn-backup"
-                 href="{{ bUrl }}"
-                 target="_blank"
-                 rel="nofollow noopener noreferrer">
-                {{ bName }} →
-              </a>
-            {% endfor %}
-          {% endif %}
+            {% if item.backup_links and item.backup_links.length %}
+              {% for b in item.backup_links %}
+                {% set bUrl = b.url or b %}
+                {% set bName = b.name or ("备用下载地址 " ~ loop.index) %}
+                <a class="btn-backup"
+                   href="{{ bUrl }}"
+                   target="_blank"
+                   rel="nofollow noopener noreferrer">
+                  {{ bName }} →
+                </a>
+              {% endfor %}
+            {% endif %}
+          </div>
         </div>
         {% endif %}
       </div>
