@@ -28,7 +28,7 @@ layout: false
     <div class="panel">
       <div class="panel-header">
         <span class="panel-title">▌ {{ item.title }}</span>
-        <a href="../game.html" style="color:#e6c367;text-decoration:none;font-size:13px;">← 返回资源站</a>
+        <a href="../game.html" class="back-link">← 返回资源站</a>
       </div>
 
       <div class="panel-body">
@@ -36,7 +36,7 @@ layout: false
         <img src="../{{ item.image or item.thumb }}"
              alt="{{ item.title }}"
              loading="lazy"
-             style="width:100%;border-radius:10px;margin-bottom:16px;" />
+             class="detail-main-image" />
         {% endif %}
 
         {% if item.tags and item.tags.length %}
@@ -50,7 +50,7 @@ layout: false
         {% if item.intro %}
         <div class="game-section">
           <h3 class="description-title">▌ 游戏简介</h3>
-          <p class="modal-desc">{{ item.intro }}</p>
+          <p class="modal-desc" id="intro-text">{{ item.intro }}</p>
         </div>
         {% endif %}
 
@@ -82,13 +82,18 @@ layout: false
         {% if item.link or item.backup_link or (item.backup_links and item.backup_links.length) %}
         <div class="game-section download-section">
           <h3 class="description-title">▌ 下载地址</h3>
+
+          <div class="download-access-code" id="download-access-code" hidden>
+            访问码：<span id="access-code-value"></span>
+          </div>
+
           <div class="download-actions">
             {% if item.link %}
             <a class="btn-compact download-main"
                href="{{ item.link }}"
                target="_blank"
                rel="nofollow noopener noreferrer">
-              主下载地址 · 天翼网盘 →
+              主下载地址 →
             </a>
             {% endif %}
 
@@ -121,5 +126,27 @@ layout: false
   </main>
 
   <script src="../home.js"></script>
+  <script>
+    // 从简介中提取“访问码：xxxx”，从正文移除，单独显示在下载区
+    (function extractAccessCode() {
+      const introEl = document.getElementById("intro-text");
+      const codeBox = document.getElementById("download-access-code");
+      const codeValue = document.getElementById("access-code-value");
+      if (!introEl || !codeBox || !codeValue) return;
+
+      let text = introEl.textContent || "";
+      const match = text.match(/访问码[:：]\s*([A-Za-z0-9_-]+)/);
+      if (match) {
+        codeValue.textContent = match[1];
+        codeBox.hidden = false;
+
+        text = text.replace(/访问码[:：]\s*[A-Za-z0-9_-]+\s*/g, "");
+        text = text.replace(/^\s*游戏简介[:：]?\s*/m, "");
+        text = text.replace(/\n{3,}/g, "\n\n").trim();
+
+        introEl.textContent = text;
+      }
+    })();
+  </script>
 </body>
 </html>
