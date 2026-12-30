@@ -7,8 +7,6 @@
   --text-light: #e6c367;
   --text-muted: #8a95ad;
   --radius: 8px;
-
-  /* 4 × 260 + 3 × 28 = 1124 */
   --container-width: 1124px;
 }
 
@@ -282,6 +280,38 @@ html, body {
 .panel-extra { color: #8a95ad; font-size: 12px; }
 .panel-body { padding: 16px; }
 
+.back-link {
+  color: #e6c367;
+  text-decoration: none;
+  font-size: 13px;
+}
+
+.detail-main-image {
+  width: 100%;
+  border-radius: 10px;
+  margin-bottom: 16px;
+}
+
+/* 标签弱化 */
+.detail-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.tag,
+.detail-tags .tag {
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #8f9ab0;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  line-height: 1.5;
+  letter-spacing: 0.3px;
+}
+
 /* 资源列表面板透明化 */
 #game-panel {
   background: transparent;
@@ -301,7 +331,6 @@ html, body {
   font-size: 12px;
 }
 
-/* 暗金图鉴海报墙：4×260 + 3×28 = 1124，贴边为0 */
 .item-grid {
   display: grid;
   grid-template-columns: repeat(4, 260px);
@@ -678,15 +707,21 @@ html, body {
   flex-wrap: wrap;
 }
 
-.tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; }
+.tags,
+.detail-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
 
 .tag {
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  color: #ccc;
-  padding: 4px 12px;
-  border-radius: 100px;
-  font-size: 12px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #8f9ab0;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  line-height: 1.5;
 }
 
 .btn-compact {
@@ -710,7 +745,14 @@ html, body {
 
 .btn-compact:hover { transform: translateY(-2px); border-color: rgba(255, 235, 180, 0.9); }
 
-.modal-desc { margin: 0 0 20px 0; color: #cbd5e6; line-height: 1.8; font-size: 14px; white-space: pre-wrap; letter-spacing: 0.5px; }
+.modal-desc {
+  margin: 0;
+  color: #cbd5e6;
+  line-height: 1.8;
+  font-size: 14px;
+  white-space: pre-wrap;
+  letter-spacing: 0.5px;
+}
 
 .m-gallery { display: flex; flex-direction: column; gap: 12px; margin-bottom: 10px; }
 .m-gallery img { width: 100%; height: auto; display: block; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.08); box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5); }
@@ -719,6 +761,96 @@ html, body {
 
 @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
 @keyframes slideUp { from { transform: translateY(30px); } to { transform: translateY(0); opacity: 1; } }
+
+/* 详情页统一模块 */
+.game-section {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px dashed rgba(201, 160, 80, 0.22);
+}
+
+.game-section:first-of-type {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: none;
+}
+
+.description-title {
+  margin: 0 0 10px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #e6c367;
+  text-shadow: 0 0 8px rgba(201, 160, 80, 0.3);
+  letter-spacing: 0.5px;
+}
+
+/* 访问码 */
+.download-access-code {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 12px;
+  padding: 6px 12px;
+  border-radius: 6px;
+  background: rgba(201, 160, 80, 0.08);
+  border: 1px solid rgba(201, 160, 80, 0.25);
+  color: #d8c08a;
+  font-size: 13px;
+}
+
+#access-code-value {
+  color: #f5df9a;
+  font-family: "Consolas", monospace;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.download-section .download-actions {
+  margin-top: 0;
+}
+
+/* 主下载 + 备用下载 */
+.download-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.download-main {
+  flex: 1 1 240px;
+  min-height: 44px;
+  padding: 10px 18px;
+  justify-content: center;
+}
+
+.btn-backup {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1 1 170px;
+  min-height: 42px;
+  padding: 9px 14px;
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 0.5px;
+  color: #d6e0f5;
+  text-decoration: none;
+  border-radius: 8px;
+  background: rgba(16, 22, 38, 0.72);
+  border: 1px solid rgba(140, 170, 235, 0.28);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  transition: all 0.25s ease;
+  white-space: nowrap;
+}
+
+.btn-backup:hover {
+  transform: translateY(-2px);
+  color: #fff;
+  border-color: rgba(230, 195, 103, 0.65);
+  box-shadow: 0 4px 14px rgba(201, 160, 80, 0.2);
+}
 
 /* 关于我们 */
 .about-modal { position: fixed; inset: 0; z-index: 1000; display: flex; align-items: center; justify-content: center; padding: 20px; }
@@ -774,7 +906,6 @@ html, body {
 .comments-panel .panel-body { padding: 14px 18px; min-height: 140px; }
 .giscus { width: 100%; margin-top: -8px; }
 
-/* 小于 1160px 时，容器自动加一点左右边距，防止贴屏幕边 */
 @media (max-width: 1160px) {
   .main-container {
     padding: 0 12px;
@@ -830,86 +961,22 @@ html, body {
   .modal-body { padding: 16px 18px 20px 18px; }
   .modal-title { font-size: 19px; }
 
-  .friend-grid { grid-template-columns: 1fr; }
-  .about-card { padding: 25px 20px; }
-  .about-content h2 { font-size: 22px; }
-  .email-link { font-size: 18px; }
-}
-/* 下载按钮区域 */
-.download-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px;
-  margin-top: 18px;
-}
-
-.download-main {
-  flex: 1 1 240px;
-  min-height: 44px;
-  padding: 10px 18px;
-  justify-content: center;
-}
-
-.btn-backup {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex: 1 1 170px;
-  min-height: 42px;
-  padding: 9px 14px;
-  font-size: 13px;
-  font-weight: bold;
-  letter-spacing: 0.5px;
-  color: #d6e0f5;
-  text-decoration: none;
-  border-radius: 8px;
-  background: rgba(16, 22, 38, 0.72);
-  border: 1px solid rgba(140, 170, 235, 0.28);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
-  transition: all 0.25s ease;
-  white-space: nowrap;
-}
-
-.btn-backup:hover {
-  transform: translateY(-2px);
-  color: #fff;
-  border-color: rgba(230, 195, 103, 0.65);
-  box-shadow: 0 4px 14px rgba(201, 160, 80, 0.2);
-}
-
-/* 手机端：紧凑竖排，不再被 flex-basis 拉高 */
-@media (max-width: 600px) {
   .download-actions {
     flex-direction: column;
     align-items: stretch;
     gap: 8px;
   }
-
   .download-main,
   .btn-backup {
-    flex: 0 0 auto;   /* 关键：取消 flex-basis 高度 */
+    flex: 0 0 auto;
     width: 100%;
     min-height: 42px;
     padding: 10px 14px;
     font-size: 13px;
   }
-}
-.game-description {
-  margin-top: 18px;
-  padding-top: 14px;
-  border-top: 1px dashed rgba(201, 160, 80, 0.22);
-}
 
-.description-title {
-  margin: 0 0 10px;
-  font-size: 15px;
-  font-weight: 700;
-  color: #e6c367;
-  text-shadow: 0 0 8px rgba(201, 160, 80, 0.3);
-}
-.game-requirements {
-  margin-top: 18px;
-  padding-top: 14px;
-  border-top: 1px dashed rgba(201, 160, 80, 0.22);
+  .friend-grid { grid-template-columns: 1fr; }
+  .about-card { padding: 25px 20px; }
+  .about-content h2 { font-size: 22px; }
+  .email-link { font-size: 18px; }
 }
