@@ -41,6 +41,10 @@
       { "name": "备用下载地址 2", "url": "https://fitgirl-repacks.site/dark-envoy/" }
     ],
     "category": "游戏",
+    "ratings": {
+  "steam": { "label": "褒贬不一", "percent": 62 },
+  "metacritic": 68
+},
     "tags": ["动作", "单机"],
     "date": "2024-11-15"
   },
@@ -58,6 +62,10 @@
       { "name": "备用下载地址 1", "url": "https://fitgirl-repacks.site/shadows-awakening-v1-1/" }
     ],
     "category": "游戏",
+    "ratings": {
+  "steam": { "label": "特别好评", "percent": 84 },
+  "metacritic": 70
+},
     "tags": ["动作", "单机"],
     "date": "2024-11-15"
   },
@@ -75,6 +83,9 @@
       { "name": "备用下载地址 1", "url": "https://fitgirl-repacks.site/aksun/" }
     ],
     "category": "游戏",
+    "ratings": {
+  "steam": { "label": "特别好评", "percent": 90 }
+},
     "tags": ["动作", "单机"],
     "date": "2026-12-09"
   },
@@ -93,6 +104,11 @@
       { "name": "备用下载地址 2", "url": "https://fitgirl-repacks.site/octopath-traveler-2-pc/" }
     ],
     "category": "游戏",
+    "ratings": {
+  "steam": { "label": "特别好评", "percent": 91 },
+  "metacritic": 84,
+  "ign": 8.0
+},
     "tags": ["动作", "单机"],
     "date": "2026-12-09"
   },
@@ -111,6 +127,11 @@
       { "name": "备用下载地址 2", "url": "https://fitgirl-repacks.site/granblue-fantasy-relink/" }
     ],
     "category": "游戏",
+    "ratings": {
+  "steam": { "label": "特别好评", "percent": 88 },
+  "metacritic": 80,
+  "ign": 8.0
+},
     "tags": ["动作", "单机"],
     "date": "2026-12-09"
   },
@@ -128,6 +149,9 @@
       { "name": "备用下载地址 1", "url": "https://fitgirl-repacks.site/wars-and-roses/" }
     ],
     "category": "游戏",
+    "ratings": {
+  "steam": { "label": "褒贬不一", "percent": 65 }
+},
     "tags": ["动作", "单机"],
     "date": "2026-12-09"
   },
@@ -146,6 +170,11 @@
       { "name": "备用下载地址 2", "url": "https://fitgirl-repacks.site/baldurs-gate-3/" }
     ],
     "category": "游戏",
+    "ratings": {
+  "steam": { "label": "好评如潮", "percent": 96 },
+  "metacritic": 96,
+  "ign": 10
+},
     "tags": ["动作", "单机"],
     "date": "2026-12-09"
   },
@@ -164,6 +193,9 @@
       { "name": "备用下载地址 2", "url": "https://fitgirl-repacks.site/crimson-moon/" }
     ],
     "category": "游戏",
+    "ratings": {
+  "steam": { "label": "特别好评", "percent": 88 }
+},
     "tags": ["动作", "单机"],
     "date": "2026-12-09"
   },
@@ -181,6 +213,10 @@
       { "name": "备用下载地址 1", "url": "https://playzip.com/download/533" }
     ],
     "category": "游戏",
+    "ratings": {
+  "steam": { "label": "好评如潮", "percent": 96 },
+  "metacritic": 88
+},
     "tags": ["动作", "单机"],
     "date": "2026-12-09"
   },
@@ -195,6 +231,10 @@
     "image": "images/nvwushen.webp",
     "link": "https://cloud.189.cn/t/zym6rqEFbmYj",
     "category": "游戏",
+    "ratings": {
+  "steam": { "label": "特别好评", "percent": 85 },
+  "metacritic": 72
+},
     "tags": ["动作", "单机"],
     "date": "2026-12-09"
   },
@@ -213,6 +253,11 @@
       { "name": "备用下载地址 2", "url": "https://fitgirl-repacks.site/bloodstained-ritual-of-the-night/" }
     ],
     "category": "游戏",
+    "ratings": {
+  "steam": { "label": "特别好评", "percent": 90 },
+  "metacritic": 83,
+  "ign": 8.0
+},
     "tags": ["动作", "单机"],
     "date": "2026-12-09"
   },
@@ -231,6 +276,11 @@
       { "name": "备用下载地址 2", "url": "https://fitgirl-repacks.site/assassins-creed-syndicate-gold-edition/" }
     ],
     "category": "游戏",
+    "ratings": {
+  "steam": { "label": "特别好评", "percent": 84 },
+  "metacritic": 76,
+  "ign": 8.2
+},
     "tags": ["动作", "单机"],
     "date": "2026-12-09"
   },
@@ -248,6 +298,10 @@
       { "name": "备用下载地址 1", "url": "https://playzip.com/download/1954" }
     ],
     "category": "游戏",
+    "ratings": {
+  "steam": { "label": "褒贬不一", "percent": 64 },
+  "metacritic": 65
+},
     "tags": ["动作", "单机"],
     "date": "2026-12-09"
   },
@@ -266,6 +320,9 @@
       { "name": "备用下载地址 2", "url": "https://fitgirl-repacks.site/duskfade/" }
     ],
     "category": "游戏",
+    "ratings": {
+  "steam": { "label": "特别好评", "percent": 90 }
+},
     "tags": ["动作", "单机"],
     "date": "2026-12-09"
   },
@@ -283,6 +340,9 @@
       { "name": "备用下载地址 1", "url": "https://playzip.com/download/2822" }
     ],
     "category": "游戏",
+    "ratings": {
+  "steam": { "label": "褒贬不一", "percent": 68 }
+},
     "tags": ["动作", "单机"],
     "date": "2026-12-09"
   },
@@ -300,6 +360,10 @@
       { "name": "备用下载地址 1", "url": "https://fitgirl-repacks.site/sword-art-online-alicization-lycoris/" }
     ],
     "category": "游戏",
+    "ratings": {
+  "steam": { "label": "褒贬不一", "percent": 60 },
+  "metacritic": 62
+},
     "tags": ["动作", "单机"],
     "date": "2026-12-09"
   },
@@ -318,6 +382,10 @@
       { "name": "备用下载地址 2", "url": "https://fitgirl-repacks.site/horizon-zero-dawn-remastered/" }
     ],
     "category": "游戏",
+    "ratings": {
+  "steam": { "label": "特别好评", "percent": 87 },
+  "metacritic": 84
+},
     "tags": ["动作", "单机"],
     "date": "2026-12-09"
   },
@@ -336,6 +404,11 @@
       { "name": "备用下载地址 2", "url": "https://fitgirl-repacks.site/dnf-duel/" }
     ],
     "category": "游戏",
+    "ratings": {
+  "steam": { "label": "褒贬不一", "percent": 63 },
+  "metacritic": 79,
+  "ign": 8.0
+},
     "tags": ["动作", "单机"],
     "date": "2026-12-09"
   },
@@ -354,6 +427,10 @@
       { "name": "备用下载地址 2", "url": "https://fitgirl-repacks.site/age-of-empires-2-definitive-edition/" }
     ],
     "category": "游戏",
+    "ratings": {
+  "steam": { "label": "特别好评", "percent": 94 },
+  "metacritic": 78
+},
     "tags": ["动作", "单机"],
     "date": "2026-12-09"
   },
@@ -372,6 +449,10 @@
       { "name": "备用下载地址 2", "url": "https://fitgirl-repacks.site/age-of-empires-3-definitive-edition/" }
     ],
     "category": "游戏",
+    "ratings": {
+  "steam": { "label": "特别好评", "percent": 85 },
+  "metacritic": 75
+},
     "tags": ["动作", "单机"],
     "date": "2026-12-09"
   },
@@ -390,6 +471,10 @@
       { "name": "备用下载地址 2", "url": "https://fitgirl-repacks.site/the-first-berserker-khazan/" }
     ],
     "category": "游戏",
+    "ratings": {
+  "steam": { "label": "特别好评", "percent": 90 },
+  "metacritic": 78
+},
     "tags": ["动作", "单机"],
     "date": "2026-12-09"
   },
@@ -407,6 +492,10 @@
       { "name": "备用下载地址 1", "url": "https://fitgirl-repacks.site/verdun-tannenberg/" }
     ],
     "category": "游戏",
+    "ratings": {
+  "steam": { "label": "特别好评", "percent": 82 },
+  "metacritic": 70
+},
     "tags": ["动作", "单机"],
     "date": "2026-12-09"
   },
@@ -425,6 +514,10 @@
       { "name": "备用下载地址 2", "url": "https://fitgirl-repacks.site/tales-of-berseria-remastered/" }
     ],
     "category": "游戏",
+    "ratings": {
+  "steam": { "label": "特别好评", "percent": 88 },
+  "metacritic": 79
+},
     "tags": ["动作", "单机"],
     "date": "2026-12-09"
   },
@@ -443,6 +536,11 @@
       { "name": "备用下载地址 2", "url": "https://fitgirl-repacks.site/grand-theft-auto-iv-complete-edition/" }
     ],
     "category": "游戏",
+    "ratings": {
+  "steam": { "label": "特别好评", "percent": 85 },
+  "metacritic": 98,
+  "ign": 10
+},
     "tags": ["动作", "单机"],
     "date": "2026-12-09"
   },
@@ -461,6 +559,10 @@
       { "name": "备用下载地址 2", "url": "https://fitgirl-repacks.site/gta-5-enhanced/" }
     ],
     "category": "游戏",
+    "ratings": {
+  "steam": { "label": "特别好评", "percent": 85 },
+  "metacritic": 97
+},
     "tags": ["动作", "单机"],
     "date": "2026-12-09"
   },
@@ -478,6 +580,9 @@
       { "name": "备用下载地址 1", "url": "https://playzip.com/download/2835" }
     ],
     "category": "游戏",
+    "ratings": {
+  "steam": { "label": "特别好评", "percent": 92 }
+},
     "tags": ["动作", "单机"],
     "date": "2026-12-09"
   },
@@ -495,6 +600,10 @@
       { "name": "备用下载地址 1", "url": "https://fitgirl-repacks.site/gujian-3/" }
     ],
     "category": "游戏",
+    "ratings": {
+  "steam": { "label": "特别好评", "percent": 90 },
+  "metacritic": 82
+},
     "tags": ["动作", "单机"],
     "date": "2026-12-09"
   },
@@ -513,6 +622,10 @@
       { "name": "备用下载地址 2", "url": "https://fitgirl-repacks.site/monster-hunter-rise-pc/" }
     ],
     "category": "游戏",
+    "ratings": {
+  "steam": { "label": "褒贬不一", "percent": 84 },
+  "metacritic": 88
+},
     "tags": ["动作", "单机"],
     "date": "2026-12-09"
   },
@@ -531,6 +644,10 @@
       { "name": "备用下载地址 2", "url": "https://fitgirl-repacks.site/halo-campaign-evolved/" }
     ],
     "category": "游戏",
+    "ratings": {
+  "steam": { "label": "特别好评", "percent": 88 },
+  "metacritic": 94
+},
     "tags": ["动作", "单机"],
     "date": "2026-12-09"
   },
@@ -549,6 +666,10 @@
       { "name": "备用下载地址 2", "url": "https://fitgirl-repacks.site/bright-memory-infinite/" }
     ],
     "category": "游戏",
+    "ratings": {
+  "steam": { "label": "特别好评", "percent": 86 },
+  "metacritic": 72
+},
     "tags": ["动作", "单机"],
     "date": "2026-12-09"
   },
@@ -567,6 +688,10 @@
       { "name": "备用下载地址 2", "url": "https://fitgirl-repacks.site/clair-obscur-expedition-33/" }
     ],
     "category": "游戏",
+    "ratings": {
+  "steam": { "label": "好评如潮", "percent": 95 },
+  "metacritic": 92
+},
     "tags": ["动作", "单机"],
     "date": "2026-12-09"
   },
@@ -584,6 +709,9 @@
       { "name": "备用下载地址 1", "url": "https://playzip.com/download/3790" }
     ],
     "category": "游戏",
+    "ratings": {
+  "steam": { "label": "特别好评", "percent": 88 }
+},
     "tags": ["动作", "单机"],
     "date": "2026-12-09"
   },
@@ -602,6 +730,10 @@
       { "name": "备用下载地址 2", "url": "https://fitgirl-repacks.site/devil-may-cry-5/" }
     ],
     "category": "游戏",
+    "ratings": {
+  "steam": { "label": "特别好评", "percent": 96 },
+  "metacritic": 85
+},
     "tags": ["动作", "单机"],
     "date": "2026-12-09"
   },
@@ -620,6 +752,9 @@
       { "name": "备用下载地址 2", "url": "https://fitgirl-repacks.site/tale-of-immortal/" }
     ],
     "category": "游戏",
+    "ratings": {
+  "steam": { "label": "褒贬不一", "percent": 68 }
+},
     "tags": ["动作", "单机"],
     "date": "2026-12-09"
   },
@@ -638,6 +773,9 @@
       { "name": "备用下载地址 2", "url": "https://fitgirl-repacks.site/onimusha-way-of-the-sword/" }
     ],
     "category": "游戏",
+    "ratings": {
+  "metacritic": 85
+},
     "tags": ["动作", "单机"],
     "date": "2026-12-09"
   },
@@ -652,6 +790,10 @@
     "image": "images/huojuzhiguang2.webp",
     "link": "https://cloud.189.cn/t/A7VjymqIvaA3",
     "category": "游戏",
+    "ratings": {
+  "steam": { "label": "特别好评", "percent": 91 },
+  "metacritic": 88
+},
     "tags": ["动作", "单机"],
     "date": "2026-12-09"
   },
@@ -669,6 +811,10 @@
       { "name": "备用下载地址 1", "url": "https://fitgirl-repacks.site/torchlight-3/" }
     ],
     "category": "游戏",
+    "ratings": {
+  "steam": { "label": "褒贬不一", "percent": 50 },
+  "metacritic": 55
+},
     "tags": ["动作", "单机"],
     "date": "2026-12-09"
   },
@@ -687,6 +833,10 @@
       { "name": "备用下载地址 2", "url": "https://fitgirl-repacks.site/diablo-ii-resurrected-pc/" }
     ],
     "category": "游戏",
+    "ratings": {
+  "steam": { "label": "特别好评", "percent": 85 },
+  "metacritic": 80
+},
     "tags": ["动作", "单机"],
     "date": "2026-12-09"
   },
@@ -705,6 +855,10 @@
       { "name": "备用下载地址 2", "url": "https://fitgirl-repacks.site/hades/" }
     ],
     "category": "游戏",
+    "ratings": {
+  "steam": { "label": "好评如潮", "percent": 97 },
+  "metacritic": 93
+},
     "tags": ["动作", "单机"],
     "date": "2026-12-09"
   },
@@ -723,6 +877,11 @@
       { "name": "备用下载地址 2", "url": "https://fitgirl-repacks.site/hades-2/" }
     ],
     "category": "游戏",
+    "ratings": {
+  "steam": { "label": "好评如潮", "percent": 95 },
+  "metacritic": 94,
+  "ign": 10
+},
     "tags": ["动作", "单机"],
     "date": "2026-12-09"
   },
@@ -740,6 +899,10 @@
       { "name": "备用下载地址 1", "url": "https://fitgirl-repacks.site/metal-slug-attack-reloaded/" }
     ],
     "category": "游戏",
+    "ratings": {
+  "steam": { "label": "特别好评", "percent": 90 },
+  "metacritic": 78
+},
     "tags": ["动作", "单机"],
     "date": "2026-12-09"
   },
@@ -758,6 +921,10 @@
       { "name": "备用下载地址 2", "url": "https://fitgirl-repacks.site/black-myth-wukong/" }
     ],
     "category": "游戏",
+    "ratings": {
+  "steam": { "label": "好评如潮", "percent": 96 },
+  "metacritic": 82
+},
     "tags": ["动作", "单机"],
     "date": "2026-12-09"
   },
@@ -776,6 +943,10 @@
       { "name": "备用下载地址 2", "url": "https://fitgirl-repacks.site/command-conquer-red-alert-3/" }
     ],
     "category": "游戏",
+    "ratings": {
+  "steam": { "label": "特别好评", "percent": 86 },
+  "metacritic": 79
+},
     "tags": ["动作", "单机"],
     "date": "2026-12-09"
   },
@@ -790,6 +961,9 @@
     "image": "images/hongjing2.webp",
     "link": "https://cloud.189.cn/t/7nii22aM7NZb",
     "category": "游戏",
+    "ratings": {
+  "steam": { "label": "特别好评", "percent": 92 }
+},
     "tags": ["动作", "单机"],
     "date": "2026-12-09"
   },
@@ -804,6 +978,10 @@
     "image": "images/hongjingchongzhiban.webp",
     "link": "https://fitgirl-repacks.site/command-conquer-remastered-collection/",
     "category": "游戏",
+    "ratings": {
+  "steam": { "label": "特别好评", "percent": 90 },
+  "metacritic": 84
+},
     "tags": ["动作", "单机"],
     "date": "2026-12-09"
   },
@@ -822,6 +1000,10 @@
       { "name": "备用下载地址 2", "url": "https://fitgirl-repacks.site/red-dead-redemption-2/" }
     ],
     "category": "游戏",
+    "ratings": {
+  "steam": { "label": "特别好评", "percent": 92 },
+  "metacritic": 97
+},
     "tags": ["动作", "单机"],
     "date": "2026-12-09"
   },
@@ -840,6 +1022,10 @@
       { "name": "备用下载地址 2", "url": "https://fitgirl-repacks.site/contra-operation-galuga/" }
     ],
     "category": "游戏",
+    "ratings": {
+  "steam": { "label": "特别好评", "percent": 85 },
+  "metacritic": 75
+},
     "tags": ["动作", "单机"],
     "date": "2026-12-09"
   },
@@ -857,6 +1043,10 @@
       { "name": "备用下载地址 1", "url": "https://fitgirl-repacks.site/the-dungeon-of-naheulbeuk-the-amulet-of-chaos/" }
     ],
     "category": "游戏",
+    "ratings": {
+  "steam": { "label": "特别好评", "percent": 88 },
+  "metacritic": 80
+},
     "tags": ["回合制", "单机"],
     "date": "2026-12-09"
   },
@@ -874,6 +1064,10 @@
       { "name": "备用下载地址 1", "url": "https://playzip.com/download/416" }
     ],
     "category": "游戏",
+    "ratings": {
+  "steam": { "label": "特别好评", "percent": 92 },
+  "metacritic": 80
+},
     "tags": ["动作", "单机"],
     "date": "2026-12-09"
   },
@@ -892,6 +1086,7 @@
       { "name": "备用下载地址 2", "url": "https://fitgirl-repacks.site/street-fighter-v-champion-edition/" }
     ],
     "category": "游戏",
+    
     "tags": ["动作", "单机"],
     "date": "2026-12-09"
   },
