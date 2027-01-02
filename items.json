@@ -1086,7 +1086,11 @@
       { "name": "备用下载地址 2", "url": "https://fitgirl-repacks.site/street-fighter-v-champion-edition/" }
     ],
     "category": "游戏",
-    
+    "ratings": {
+  "steam": { "label": "褒贬不一", "percent": 68 },
+  "metacritic": 74,
+  "ign": 8.0
+},
     "tags": ["动作", "单机"],
     "date": "2026-12-09"
   },
@@ -1105,6 +1109,11 @@
       { "name": "备用下载地址 2", "url": "https://fitgirl-repacks.site/need-for-speed-heat/" }
     ],
     "category": "游戏",
+    "ratings": {
+  "steam": { "label": "特别好评", "percent": 84 },
+  "metacritic": 72,
+  "ign": 8.0
+},
     "tags": ["动作", "单机"],
     "date": "2026-12-09"
   },
@@ -1123,6 +1132,10 @@
       { "name": "备用下载地址 2", "url": "https://fitgirl-repacks.site/stellar-blade/" }
     ],
     "category": "游戏",
+    "ratings": {
+  "steam": { "label": "特别好评", "percent": 92 },
+  "metacritic": 86
+},
     "tags": ["动作", "单机"],
     "date": "2026-12-09"
   },
@@ -1155,6 +1168,11 @@
       { "name": "备用下载地址 2", "url": "https://fitgirl-repacks.site/tales-of-berseria-remastered/" }
     ],
     "category": "游戏",
+    "ratings": {
+  "steam": { "label": "特别好评", "percent": 91 },
+  "metacritic": 80,
+  "ign": 8.8
+},
     "tags": ["动作", "单机"],
     "date": "2026-12-09"
   },
@@ -1173,6 +1191,11 @@
       { "name": "备用下载地址 2", "url": "https://fitgirl-repacks.site/kunitsu-gami-path-of-the-goddess/" }
     ],
     "category": "游戏",
+    "ratings": {
+  "steam": { "label": "特别好评", "percent": 92 },
+  "metacritic": 80,
+  "ign": 8.0
+},
     "tags": ["动作", "单机"],
     "date": "2026-12-09"
   },
@@ -1191,6 +1214,10 @@
       { "name": "备用下载地址 2", "url": "https://fitgirl-repacks.site/kaku-ancient-seal/" }
     ],
     "category": "游戏",
+    "ratings": {
+  "steam": { "label": "特别好评", "percent": 78 },
+  "metacritic": 74
+},
     "tags": ["动作", "单机"],
     "date": "2026-12-09"
   },
@@ -1209,6 +1236,11 @@
       { "name": "备用下载地址 2", "url": "https://fitgirl-repacks.site/pathfinder-wrath-of-the-righteous/" }
     ],
     "category": "游戏",
+    "ratings": {
+  "steam": { "label": "特别好评", "percent": 83 },
+  "metacritic": 83,
+  "ign": 8.0
+},
     "tags": ["动作", "单机"],
     "date": "2026-12-09"
   },
@@ -1227,6 +1259,10 @@
       { "name": "备用下载地址 2", "url": "https://fitgirl-repacks.site/kena-bridge-of-spirits/" }
     ],
     "category": "游戏",
+    "ratings": {
+  "steam": { "label": "特别好评", "percent": 92 },
+  "metacritic": 83
+},
     "tags": ["动作", "单机"],
     "date": "2026-12-09"
   },
@@ -1259,6 +1295,10 @@
       { "name": "备用下载地址 2", "url": "https://fitgirl-repacks.site/trails-in-the-sky-1st-chapter/" }
     ],
     "category": "游戏",
+    "ratings": {
+  "steam": { "label": "好评如潮", "percent": 97 },
+  "metacritic": 91
+},
     "tags": ["动作", "单机"],
     "date": "2026-12-09"
   },
@@ -1277,6 +1317,10 @@
       { "name": "备用下载地址 2", "url": "https://fitgirl-repacks.site/trails-in-the-sky-2nd-chapter/" }
     ],
     "category": "游戏",
+    "ratings": {
+  "steam": { "label": "特别好评", "percent": 96 },
+  "metacritic": 92
+},
     "tags": ["动作", "单机"],
     "date": "2026-12-09"
   },
@@ -1295,6 +1339,9 @@
       { "name": "备用下载地址 2", "url": "https://fitgirl-repacks.site/blades-of-fire/" }
     ],
     "category": "游戏",
+    "ratings": {
+  "metacritic": 69
+},
     "tags": ["动作", "单机"],
     "date": "2026-12-09"
   },
@@ -1313,6 +1360,10 @@
       { "name": "备用下载地址 2", "url": "https://fitgirl-repacks.site/atelier-ryza/" }
     ],
     "category": "游戏",
+    "ratings": {
+  "steam": { "label": "特别好评", "percent": 86 },
+  "metacritic": 80
+},
     "tags": ["动作", "单机"],
     "date": "2026-12-09"
   },
@@ -1331,6 +1382,9 @@
       { "name": "备用下载地址 2", "url": "https://fitgirl-repacks.site/atelier-ryza-2/" }
     ],
     "category": "游戏",
+    "ratings": {
+  "steam": { "label": "特别好评", "percent": 90 }
+},
     "tags": ["动作", "单机"],
     "date": "2026-12-09"
   },
@@ -1349,6 +1403,10 @@
       { "name": "备用下载地址 2", "url": "https://fitgirl-repacks.site/atelier-ryza-3-alchemist-of-the-end-the-secret-key/" }
     ],
     "category": "游戏",
+    "ratings": {
+  "steam": { "label": "特别好评", "percent": 87 },
+  "metacritic": 85
+},
     "tags": ["动作", "单机"],
     "date": "2026-12-09"
   },
@@ -1363,6 +1421,9 @@
     "image": "images/laonvyouxi.webp",
     "link": "https://cloud.189.cn/t/RVBvYnMVjuei",
     "category": "游戏",
+    "ratings": {
+  "steam": { "label": "多半好评", "percent": 79 }
+},
     "tags": ["动作", "单机"],
     "date": "2026-12-09"
   },
@@ -1380,6 +1441,9 @@
       { "name": "备用下载地址 1", "url": "https://fitgirl-repacks.site/bayonetta-3/" }
     ],
     "category": "游戏",
+    "ratings": {
+  "metacritic": 88
+},
     "tags": ["动作", "单机"],
     "date": "2026-12-09"
   },
@@ -1562,6 +1626,10 @@
       { "name": "备用下载地址 2", "url": "https://fitgirl-repacks.site/conan-exiles-enhanced/" }
     ],
     "category": "游戏",
+    "ratings": {
+  "steam": { "label": "特别好评", "percent": 82 },
+  "metacritic": 72
+},
     "tags": ["动作", "破解版"],
     "date": "2026-12-09"
   },
@@ -1580,6 +1648,9 @@
       { "name": "备用下载地址 2", "url": "https://fitgirl-repacks.site/dragonkin-the-banished/" }
     ],
     "category": "游戏",
+    "ratings": {
+  "metacritic": 48
+},
     "tags": ["游戏", "破解版"],
     "date": "2026-12-09"
   },
@@ -1598,6 +1669,9 @@
       { "name": "备用下载地址 2", "url": "https://fitgirl-repacks.site/dragonsword-awakening/" }
     ],
     "category": "游戏",
+    "ratings": {
+  "metacritic": 60
+},
     "tags": ["游戏", "破解版"],
     "date": "2026-12-09"
   },
@@ -1616,6 +1690,10 @@
       { "name": "备用下载地址 2", "url": "https://fitgirl-repacks.site/dragons-dogma-2-de/" }
     ],
     "category": "游戏",
+    "ratings": {
+  "steam": { "label": "特别好评", "percent": 89 },
+  "metacritic": 85
+},
     "tags": ["动作游戏ACT", "破解版"],
     "date": "2026-12-09"
   },
@@ -1634,6 +1712,9 @@
       { "name": "备用下载地址 2", "url": "https://fitgirl-repacks.site/wuchang-fallen-feathers/" }
     ],
     "category": "游戏",
+    "ratings": {
+  "metacritic": 74
+},
     "tags": ["动作游戏ACT", "破解版"],
     "date": "2026-12-09"
   },
@@ -1652,6 +1733,10 @@
       { "name": "备用下载地址 2", "url": "https://fitgirl-repacks.site/sims-4-deluxe-edition/" }
     ],
     "category": "游戏",
+    "ratings": {
+  "steam": { "label": "特别好评", "percent": 86 },
+  "metacritic": 70
+},
     "tags": ["模拟游戏", "破解版"],
     "date": "2026-12-09"
   },
@@ -1670,6 +1755,9 @@
       { "name": "备用下载地址 2", "url": "https://fitgirl-repacks.site/realm-of-ink/" }
     ],
     "category": "游戏",
+    "ratings": {
+  "metacritic": 84
+},
     "tags": ["动作游戏ACT", "破解版"],
     "date": "2026-12-09"
   },
@@ -1688,6 +1776,7 @@
       { "name": "备用下载地址 2", "url": "https://fitgirl-repacks.site/nba-2k21/" }
     ],
     "category": "游戏",
+    
     "tags": ["体育竞技SPG", "破解版"],
     "date": "2026-12-09"
   },
