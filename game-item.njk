@@ -60,7 +60,7 @@ layout: false
           <p class="modal-desc">{{ item.description }}</p>
         </div>
         {% endif %}
-{% if it.ratings and it.ratings | length %}
+{% if item.ratings and item.ratings | length %}
 <div class="rating-section">
   <div class="rating-title">
     <span class="rating-title-bar"></span>
@@ -68,7 +68,7 @@ layout: false
   </div>
 
   <div class="rating-row">
-    {% for key, val in it.ratings %}
+    {% for key, val in item.ratings %}
       {% if val %}
         <div class="rating-pill rating-{{ key | lower }}">
           <span class="rating-platform">
@@ -85,10 +85,13 @@ layout: false
           </span>
 
           <span class="rating-value">
-            {% if val.label %}{{ val.label }}{% endif %}
-            {% if val.score %} {{ val.score }}{% endif %}
-            {% if val.percent %} {{ val.percent }}%{% endif %}
-            {% if not val.label and not val.score and not val.percent %}{{ val }}{% endif %}
+            {% if val is object %}
+              {% if val.label %}{{ val.label }}{% endif %}
+              {% if val.percent %} {{ val.percent }}%{% endif %}
+              {% if val.score %} {{ val.score }}{% endif %}
+            {% else %}
+              {{ val }}
+            {% endif %}
           </span>
         </div>
       {% endif %}
