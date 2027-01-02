@@ -976,3 +976,82 @@ html, body {
   .about-content h2 { font-size: 22px; }
   .email-link { font-size: 18px; }
 }
+.rating-section {
+  margin: 20px 0;
+}
+
+.rating-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #e8c56b; /* 接近你截图里的金色标题 */
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.rating-title-bar {
+  display: inline-block;
+  width: 6px;
+  height: 18px;
+  border-radius: 2px;
+  background: #e8c56b;
+}
+
+.rating-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.rating-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  line-height: 1.4;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(232, 197, 107, 0.28);
+  color: #eaeaea;
+  backdrop-filter: blur(6px);
+}
+
+.rating-platform {
+  font-weight: 700;
+  color: #e8c56b;
+}
+
+.rating-value {
+  color: #f5f5f5;
+}
+
+/* 各平台轻微区分颜色 */
+.rating-steam {
+  border-color: rgba(102, 192, 244, 0.45);
+}
+.rating-steam .rating-platform {
+  color: #66c0f4;
+}
+
+.rating-metacritic {
+  border-color: rgba(255, 204, 51, 0.45);
+}
+.rating-metacritic .rating-platform {
+  color: #ffcc33;
+}
+
+.rating-ign {
+  border-color: rgba(255, 80, 80, 0.45);
+}
+.rating-ign .rating-platform {
+  color: #ff6b6b;
+}
+
+.rating-epic {
+  border-color: rgba(220, 220, 220, 0.35);
+}
+.rating-epic .rating-platform {
+  color: #ffffff;
+}
