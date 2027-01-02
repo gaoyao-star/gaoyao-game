@@ -18,6 +18,11 @@
       { "name": "备用下载地址 2", "url": "https://fitgirl-repacks.site/anima-gate-of-memories-1-and-2-remaster/" }
     ],
     "category": "游戏",
+    "ratings": {
+  "steam": { "label": "褒贬不一", "percent": 69 },
+  "metacritic": 69,
+  "ign": 6.6
+},
     "tags": ["动作", "单机"],
     "date": "2024-10-01"
   },
