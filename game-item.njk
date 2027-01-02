@@ -85,10 +85,12 @@ layout: false
           </span>
 
           <span class="rating-value">
-            {% if val is object %}
-              {% if val.label %}{{ val.label }}{% endif %}
-              {% if val.percent %} {{ val.percent }}%{% endif %}
-              {% if val.score %} {{ val.score }}{% endif %}
+           <span class="rating-value">
+  {% if val.label %}{{ val.label }}{% endif %}
+  {% if val.percent %} {{ val.percent }}%{% endif %}
+  {% if val.score %} {{ val.score }}{% endif %}
+  {% if not val.label and not val.percent and not val.score %}{{ val }}{% endif %}
+</span>
             {% else %}
               {{ val }}
             {% endif %}
