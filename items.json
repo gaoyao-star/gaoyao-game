@@ -1776,7 +1776,10 @@
       { "name": "备用下载地址 2", "url": "https://fitgirl-repacks.site/nba-2k21/" }
     ],
     "category": "游戏",
-    
+    "ratings": {
+  "steam": { "label": "特别差评", "percent": 15 },
+  "metacritic": 67
+},
     "tags": ["体育竞技SPG", "破解版"],
     "date": "2026-12-09"
   },
@@ -1795,6 +1798,10 @@
       { "name": "备用下载地址 2", "url": "https://fitgirl-repacks.site/nier-automata/" }
     ],
     "category": "游戏",
+    "ratings": {
+  "steam": { "label": "特别好评", "percent": 87 },
+  "metacritic": 84
+},
     "tags": ["体育竞技SPG", "破解版"],
     "date": "2026-12-09"
   },
@@ -1844,6 +1851,10 @@
       { "name": "备用下载地址 2", "url": "https://fitgirl-repacks.site/persona-5-royal-pc/" }
     ],
     "category": "游戏",
+    "ratings": {
+  "steam": { "label": "好评如潮", "percent": 96 },
+  "metacritic": 95
+},
     "tags": ["角色扮演RPG", "破解版"],
     "date": "2026-12-09"
   },
@@ -1862,6 +1873,11 @@
       { "name": "备用下载地址 2", "url": "https://fitgirl-repacks.site/prototype/" }
     ],
     "category": "游戏",
+    "ratings": {
+  "steam": { "label": "特别好评", "percent": 80 },
+  "metacritic": 79,
+  "ign": 7.5
+},
     "tags": ["动作游戏ACT", "破解版"],
     "date": "2026-12-09"
   },
@@ -1880,6 +1896,10 @@
       { "name": "备用下载地址 2", "url": "https://fitgirl-repacks.site/prototype-2/" }
     ],
     "category": "游戏",
+    "ratings": {
+  "steam": { "label": "多半好评", "percent": 74 },
+  "metacritic": 76
+},
     "tags": ["动作游戏ACT", "破解版"],
     "date": "2026-12-09"
   },
@@ -1916,6 +1936,10 @@
       { "name": "备用下载地址 2", "url": "https://fitgirl-repacks.site/tales-of-arise/" }
     ],
     "category": "游戏",
+    "ratings": {
+  "steam": { "label": "特别好评", "percent": 87 },
+  "metacritic": 87
+},
     "tags": ["角色扮演RPG", "破解版"],
     "date": "2026-12-09"
   },
@@ -1934,6 +1958,10 @@
       { "name": "备用下载地址 2", "url": "https://fitgirl-repacks.site/age-of-wonders-4/" }
     ],
     "category": "游戏",
+    "ratings": {
+  "steam": { "label": "特别好评", "percent": 80 },
+  "metacritic": 84
+},
     "tags": ["策略战棋SLG", "破解版"],
     "date": "2026-12-09"
   },
@@ -1952,6 +1980,10 @@
       { "name": "备用下载地址 2", "url": "https://fitgirl-repacks.site/total-war-three-kingdoms/" }
     ],
     "category": "游戏",
+    "ratings": {
+  "metacritic": 83,
+  "ign": 9.3
+},
     "tags": ["即时战略RTS", "破解版"],
     "date": "2026-12-09"
   },
@@ -1970,6 +2002,10 @@
       { "name": "备用下载地址 2", "url": "https://fitgirl-repacks.site/the-king-of-fighters-13-global-match/" }
     ],
     "category": "游戏",
+    "ratings": {
+  "steam": { "label": "特别好评", "percent": 94 },
+  "metacritic": 80
+},
     "tags": ["格斗游戏FTG", "破解版"],
     "date": "2026-12-09"
   },
@@ -1984,6 +2020,10 @@
     "image": "images/quanhuang14.webp",
     "link": "https://fitgirl-repacks.site/the-king-of-fighters-xiv-steam-edition/",
     "category": "游戏",
+    "ratings": {
+  "steam": { "label": "特别好评", "percent": 90 },
+  "metacritic": 80
+},
     "tags": ["格斗游戏FTG", "破解版"],
     "date": "2026-12-09"
   },
@@ -2002,6 +2042,10 @@
       { "name": "备用下载地址 2", "url": "https://fitgirl-repacks.site/the-king-of-fighters-15/" }
     ],
     "category": "游戏",
+    "ratings": {
+  "steam": { "label": "多半好评", "percent": 78 },
+  "metacritic": 71
+},
     "tags": ["格斗游戏FTG", "破解版"],
     "date": "2026-12-09"
   },
@@ -2020,6 +2064,7 @@
       { "name": "备用下载地址 2", "url": "https://fitgirl-repacks.site/stellaris-galaxy-edition/" }
     ],
     "category": "游戏",
+    "ratings": { "steam": { "label": "特别好评", "percent": 85 }, "metacritic": 78 },
     "tags": ["策略战棋SLG", "破解版"],
     "date": "2026-12-09"
   },
@@ -2038,6 +2083,7 @@
       { "name": "备用下载地址 2", "url": "https://fitgirl-repacks.site/ryse-son-of-rome-legendary-edition/" }
     ],
     "category": "游戏",
+    "ratings": { "metacritic": 6.9 },
     "tags": ["动作游戏ACT", "破解版"],
     "date": "2026-12-09"
   },
@@ -2055,6 +2101,7 @@
       { "name": "备用下载地址 1", "url": "https://fitgirl-repacks.site/let-it-die-offline-edition/" }
     ],
     "category": "游戏",
+    "ratings": { "steam": { "label": "多半好评", "percent": 75 }, "metacritic": 72 },
     "tags": ["动作游戏ACT", "破解版"],
     "date": "2026-12-09"
   },
@@ -2073,6 +2120,7 @@
       { "name": "备用下载地址 2", "url": "https://fitgirl-repacks.site/yakuza-kiwami/" }
     ],
     "category": "游戏",
+    "ratings": { "steam": { "label": "特别好评", "percent": 92 }, "metacritic": 80 },
     "tags": ["动作游戏ACT", "破解版"],
     "date": "2026-12-09"
   },
@@ -2091,6 +2139,7 @@
       { "name": "备用下载地址 2", "url": "https://fitgirl-repacks.site/yakuza-kiwami-2/" }
     ],
     "category": "游戏",
+    "ratings": { "steam": { "label": "特别好评", "percent": 94 }, "metacritic": 82 },
     "tags": ["动作游戏ACT", "破解版"],
     "date": "2026-12-09"
   },
@@ -2109,6 +2158,7 @@
       { "name": "备用下载地址 2", "url": "https://fitgirl-repacks.site/yakuza-0-directors-cut/" }
     ],
     "category": "游戏",
+    "ratings": { "steam": { "label": "特别好评", "percent": 86 }, "metacritic": 86 },
     "tags": ["动作游戏ACT", "破解版"],
     "date": "2026-12-09"
   },
@@ -2127,6 +2177,7 @@
       { "name": "备用下载地址 2", "url": "https://fitgirl-repacks.site/nioh-complete-edition/" }
     ],
     "category": "游戏",
+    "ratings": { "steam": { "label": "多半好评", "percent": 78 }, "metacritic": 84, "ign": 9.6 },
     "tags": ["角色扮演RPG", "破解版"],
     "date": "2026-12-09"
   },
@@ -2145,6 +2196,7 @@
       { "name": "备用下载地址 2", "url": "https://fitgirl-repacks.site/solasta-crown-of-the-magister/" }
     ],
     "category": "游戏",
+    "ratings": { "steam": { "label": "特别好评", "percent": 86 }, "metacritic": 78 },
     "tags": ["策略战棋SLG", "破解版"],
     "date": "2026-12-09"
   },
@@ -2162,6 +2214,7 @@
       { "name": "备用下载地址 1", "url": "https://fitgirl-repacks.site/legend-zelda-breath-wild/" }
     ],
     "category": "游戏",
+    "ratings": { "metacritic": 98, "ign": 10 },
     "tags": ["动作游戏ACT", "破解版"],
     "date": "2026-12-09"
   },
@@ -2179,6 +2232,7 @@
       { "name": "备用下载地址 1", "url": "https://fitgirl-repacks.site/legend-of-zelda-ocarina-of-time/" }
     ],
     "category": "游戏",
+    "ratings": { "metacritic": 96 },
     "tags": ["冒险游戏AVG", "破解版"],
     "date": "2026-12-09"
   },
@@ -2196,6 +2250,7 @@
       { "name": "备用下载地址 1", "url": "https://fitgirl-repacks.site/the-legend-of-zelda-tears-of-the-kingdom/" }
     ],
     "category": "游戏",
+    "ratings": { "metacritic": 97, "ign": 10 },
     "tags": ["动作游戏AC", "破解版"],
     "date": "2026-12-09"
   },
@@ -2214,6 +2269,7 @@
       { "name": "备用下载地址 2", "url": "https://fitgirl-repacks.site/cyberpunk-2077/" }
     ],
     "category": "游戏",
+    "ratings": { "steam": { "label": "特别好评", "percent": 87 }, "metacritic": 86 },
     "tags": ["动作游戏ACT", "破解版"],
     "date": "2026-12-09"
   },
@@ -2232,6 +2288,7 @@
       { "name": "备用下载地址 2", "url": "https://fitgirl-repacks.site/romance-of-the-three-kingdoms-14/" }
     ],
     "category": "游戏",
+    "ratings": { "steam": { "label": "褒贬不一", "percent": 63 }, "metacritic": 58 },
     "tags": ["策略战棋SLG", "破解版"],
     "date": "2026-12-09"
   },
@@ -2250,6 +2307,7 @@
       { "name": "备用下载地址 2", "url": "https://fitgirl-repacks.site/hitman-2/" }
     ],
     "category": "游戏",
+    "ratings": { "steam": { "label": "特别好评", "percent": 85 }, "metacritic": 83, "ign": 7.7 },
     "tags": ["第三人称射击TPS", "破解版"],
     "date": "2026-12-09"
   },
@@ -2268,6 +2326,9 @@
       { "name": "备用下载地址 2", "url": "https://fitgirl-repacks.site/senran-kagura-estival-versus-13-dlcs/" }
     ],
     "category": "游戏",
+    "ratings": {
+  "steam": { "label": "特别好评", "percent": 94 }
+},
     "tags": ["动作游戏ACT", "破解版"],
     "date": "2026-12-09"
   },
@@ -2303,6 +2364,10 @@
       { "name": "备用下载地址 1", "url": "https://playzip.com/download/215" }
     ],
     "category": "游戏",
+    "ratings": {
+  "steam": { "label": "好评如潮", "percent": 96 },
+  "metacritic": 85
+},
     "tags": ["动作游戏ACT", "破解版"],
     "date": "2026-12-09"
   },
@@ -2321,6 +2386,11 @@
       { "name": "备用下载地址 2", "url": "https://fitgirl-repacks.site/dead-or-alive-6-last-round/" }
     ],
     "category": "游戏",
+    "ratings": {
+  "steam": { "label": "多半差评", "percent": 28 },
+  "metacritic": 68,
+  "ign": 6.0
+},
     "tags": ["格斗游戏FTG", "破解版"],
     "date": "2026-12-09"
   },
@@ -2338,6 +2408,11 @@
       { "name": "备用下载地址 1", "url": "https://fitgirl-repacks.site/trials-of-mana/" }
     ],
     "category": "游戏",
+    "ratings": {
+  "steam": { "label": "特别好评", "percent": 89 },
+  "metacritic": 77,
+  "ign": 8.0
+},
     "tags": ["角色扮演RPG", "破解版"],
     "date": "2026-12-09"
   },
@@ -2356,6 +2431,10 @@
       { "name": "备用下载地址 2", "url": "https://fitgirl-repacks.site/asterigos-curse-of-the-stars/" }
     ],
     "category": "游戏",
+    "ratings": {
+  "steam": { "label": "特别好评", "percent": 80 },
+  "metacritic": 76
+},
     "tags": ["角色扮演RPG", "破解版"],
     "date": "2026-12-09"
   },
@@ -2374,6 +2453,11 @@
       { "name": "备用下载地址 2", "url": "https://fitgirl-repacks.site/call-of-duty-modern-warfare-2-campaign-remastered/" }
     ],
     "category": "游戏",
+    "ratings": {
+  "steam": { "label": "褒贬不一", "percent": 66 },
+  "metacritic": 70,
+  "ign": 7.0
+},
     "tags": ["第一人称射击FPS", "破解版"],
     "date": "2026-12-09"
   },
@@ -2392,6 +2476,10 @@
       { "name": "备用下载地址 2", "url": "https://fitgirl-repacks.site/call-of-duty-modern-warfare-4/" }
     ],
     "category": "游戏",
+    "ratings": {
+  "steam": { "label": "特别好评", "percent": 93 },
+  "ign": 9.4
+},
     "tags": ["第一人称射击FPS", "破解版"],
     "date": "2026-12-09"
   },
@@ -2410,6 +2498,9 @@
       { "name": "备用下载地址 2", "url": "https://fitgirl-repacks.site/call-of-duty-black-ops-cold-war/" }
     ],
     "category": "游戏",
+    "ratings": {
+  "steam": { "label": "特别好评", "percent": 90 }
+},
     "tags": ["第一人称射击FPS", "破解版"],
     "date": "2026-12-09"
   },
@@ -2428,6 +2519,9 @@
       { "name": "备用下载地址 2", "url": "https://fitgirl-repacks.site/call-of-duty-black-ops-2/" }
     ],
     "category": "游戏",
+    "ratings": {
+  "steam": { "label": "特别好评", "percent": 86 }
+},
     "tags": ["第一人称射击FPS", "破解版"],
     "date": "2026-12-09"
   },
@@ -2445,6 +2539,9 @@
       { "name": "备用下载地址 1", "url": "https://playzip.com/download/1597" }
     ],
     "category": "游戏",
+    "ratings": {
+  "steam": { "label": "褒贬不一", "percent": 62 }
+},
     "tags": ["第一人称射击FPS", "破解版"],
     "date": "2026-12-09"
   },
