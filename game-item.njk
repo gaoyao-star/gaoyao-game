@@ -60,47 +60,42 @@ layout: false
           <p class="modal-desc">{{ item.description }}</p>
         </div>
         {% endif %}
-{% if item.ratings and item.ratings | length %}
-<div class="rating-section">
-  <div class="rating-title">
-    <span class="rating-title-bar"></span>
-    <span>游戏评分 / 媒体评价</span>
-  </div>
+        {% if item.ratings and item.ratings | length %}
+        <div class="rating-section">
+          <div class="rating-title">
+            <span class="rating-title-bar"></span>
+            <span>游戏评分 / 媒体评价</span>
+          </div>
 
-  <div class="rating-row">
-    {% for key, val in item.ratings %}
-      {% if val %}
-        <div class="rating-pill rating-{{ key | lower }}">
-          <span class="rating-platform">
-            {% if key == "steam" %}Steam
-            {% elif key == "metacritic" %}Metacritic
-            {% elif key == "ign" %}IGN
-            {% elif key == "epic" %}Epic
-            {% elif key == "opencritic" %}OpenCritic
-            {% elif key == "psn" %}PlayStation
-            {% elif key == "xbox" %}Xbox
-            {% elif key == "switch" %}Switch
-            {% elif key == "taptap" %}TapTap
-            {% else %}{{ key }}{% endif %}
-          </span>
+          <div class="rating-row">
+            {% for key, val in item.ratings %}
+              {% if val %}
+                <div class="rating-pill rating-{{ key | lower }}">
+                  <span class="rating-platform">
+                    {% if key == "steam" %}Steam
+                    {% elif key == "metacritic" %}Metacritic
+                    {% elif key == "ign" %}IGN
+                    {% elif key == "epic" %}Epic
+                    {% elif key == "opencritic" %}OpenCritic
+                    {% elif key == "psn" %}PlayStation
+                    {% elif key == "xbox" %}Xbox
+                    {% elif key == "switch" %}Switch
+                    {% elif key == "taptap" %}TapTap
+                    {% else %}{{ key }}{% endif %}
+                  </span>
 
-          <span class="rating-value">
-           <span class="rating-value">
-  {% if val.label %}{{ val.label }}{% endif %}
-  {% if val.percent %} {{ val.percent }}%{% endif %}
-  {% if val.score %} {{ val.score }}{% endif %}
-  {% if not val.label and not val.percent and not val.score %}{{ val }}{% endif %}
-</span>
-            {% else %}
-              {{ val }}
-            {% endif %}
-          </span>
+                  <span class="rating-value">
+                    {% if val.label %}{{ val.label }}{% endif %}
+                    {% if val.percent %} {{ val.percent }}%{% endif %}
+                    {% if val.score %} {{ val.score }}{% endif %}
+                    {% if not val.label and not val.percent and not val.score %}{{ val }}{% endif %}
+                  </span>
+                </div>
+              {% endif %}
+            {% endfor %}
+          </div>
         </div>
-      {% endif %}
-    {% endfor %}
-  </div>
-</div>
-{% endif %}
+        {% endif %}
         {% if item.min_req %}
         <div class="game-section">
           <h3 class="description-title">▌ 最低配置要求</h3>
